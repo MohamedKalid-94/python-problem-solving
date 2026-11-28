@@ -1,593 +1,101 @@
 """
-=========================================================
-Phase 12 : Problem Solving Patterns
-
-Topic : Two Pointer Pattern
-
-Covered:
-
-1. What is Two Pointer Pattern?
-2. Left and Right Pointer
-3. Reverse Array
-4. Pair Sum Problem
-5. Remove Duplicates
-6. Palindrome Checking
-7. Two Pointer on Sorted Data
-8. Real-World Applications
-
-=========================================================
+Two Pointer Pattern: two indexes move through the data, so no nested loop is needed.
+Needs sorted data for the "sum" problems. Time O(n), space O(1).
 """
 
 
-def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
-
-
-
-# ---------------------------------------------------------
-# 1. Two Pointer Definition
-# ---------------------------------------------------------
-
-def two_pointer_definition():
-
-    separator(
-        "1. Two Pointer Pattern Definition"
-    )
-
-
-    print(
-        """
-Two Pointer Pattern uses two variables
-to track positions in a data structure.
-
-Usually used with:
-
-- Arrays
-- Lists
-- Strings
-- Sorted data
-
-
-Instead of using nested loops:
-
-O(n²)
-
-Two pointers reduce complexity:
-
-O(n)
-
-
-Common pointer styles:
-
-1. Left and Right Pointer
-
-2. Slow and Fast Pointer
-
-
-Example:
-
-Left  → Start
-
-Right → End
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 2. Basic Two Pointer Example
-# ---------------------------------------------------------
-
-def basic_two_pointer_example():
-
-    separator(
-        "2. Basic Two Pointer Movement"
-    )
-
-
-    numbers = [
-
-        10,
-        20,
-        30,
-        40,
-        50
-
-    ]
-
-
-    left = 0
-
-    right = len(numbers) - 1
-
-
+def reverse_in_place(numbers):
+    left, right = 0, len(numbers) - 1
     while left < right:
-
-        print(
-            numbers[left],
-            numbers[right]
-        )
-
-
+        numbers[left], numbers[right] = numbers[right], numbers[left]
         left += 1
-
         right -= 1
+    return numbers
 
 
-
-# ---------------------------------------------------------
-# 3. Reverse Array
-# ---------------------------------------------------------
-
-def reverse_array_example():
-
-    separator(
-        "3. Reverse Array using Two Pointers"
-    )
-
-
-    numbers = [
-
-        1,
-        2,
-        3,
-        4,
-        5
-
-    ]
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
+def is_palindrome(text):
+    left, right = 0, len(text) - 1
     while left < right:
-
-        numbers[left], numbers[right] = (
-
-            numbers[right],
-            numbers[left]
-
-        )
-
-
-        left += 1
-
-        right -= 1
-
-
-
-    print(
-        "Reversed:",
-        numbers
-    )
-
-
-
-# ---------------------------------------------------------
-# 4. Palindrome Checking
-# ---------------------------------------------------------
-
-def palindrome_example():
-
-    separator(
-        "4. Palindrome Checking"
-    )
-
-
-    text = "madam"
-
-
-    left = 0
-
-    right = len(text)-1
-
-
-    is_palindrome = True
-
-
-    while left < right:
-
         if text[left] != text[right]:
-
-            is_palindrome = False
-
-            break
-
-
+            return False
         left += 1
-
         right -= 1
+    return True
 
 
-
-    print(
-        "Palindrome:",
-        is_palindrome
-    )
-
-
-
-# ---------------------------------------------------------
-# 5. Pair Sum Problem
-# ---------------------------------------------------------
-
-def pair_sum_example():
-
-    separator(
-        "5. Pair Sum Problem"
-    )
-
-
-    numbers = [
-
-        1,
-        2,
-        3,
-        4,
-        6
-
-    ]
-
-
-    target = 6
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
-    result = None
-
-
+def pair_sum_sorted(numbers, target):
+    left, right = 0, len(numbers) - 1
     while left < right:
-
-        current_sum = (
-
-            numbers[left]
-            +
-            numbers[right]
-
-        )
-
-
-        if current_sum == target:
-
-            result = (
-
-                numbers[left],
-                numbers[right]
-
-            )
-
-            break
-
-
-        elif current_sum < target:
-
-            left += 1
-
-
+        current = numbers[left] + numbers[right]
+        if current == target:
+            return left, right
+        elif current < target:
+            left += 1                      # need a bigger sum
         else:
-
-            right -= 1
-
-
-
-    print(
-        "Pair:",
-        result
-    )
+            right -= 1                     # need a smaller sum
+    return None
 
 
-
-# ---------------------------------------------------------
-# 6. Remove Duplicates
-# ---------------------------------------------------------
-
-def remove_duplicates_example():
-
-    separator(
-        "6. Remove Duplicates from Sorted Array"
-    )
-
-
-    numbers = [
-
-        1,
-        1,
-        2,
-        2,
-        3
-
-    ]
-
-
+def remove_duplicates_sorted(numbers):     # slow = last unique, fast = scanner
+    if not numbers:
+        return 0
     slow = 0
-
-
     for fast in range(1, len(numbers)):
-
         if numbers[fast] != numbers[slow]:
-
             slow += 1
-
             numbers[slow] = numbers[fast]
+    return slow + 1                        # new length; numbers[:length] are unique
 
 
-
-    result = numbers[:slow+1]
-
-
-    print(
-        "Unique Values:",
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 7. Move Zeroes
-# ---------------------------------------------------------
-
-def move_zeroes_example():
-
-    separator(
-        "7. Move Zeroes"
-    )
-
-
-    numbers = [
-
-        0,
-        1,
-        0,
-        3,
-        12
-
-    ]
-
-
+def move_zeros(numbers):
     position = 0
-
-
     for number in numbers:
-
         if number != 0:
-
-            numbers[position] = number
-
+            numbers[position] = number     # write non-zeros to the front
             position += 1
-
-
-
     while position < len(numbers):
-
-        numbers[position] = 0
-
+        numbers[position] = 0              # fill the rest with zeros
         position += 1
+    return numbers
 
 
-
-    print(
-        numbers
-    )
-
-
-
-# ---------------------------------------------------------
-# 8. Fast and Slow Pointer
-# ---------------------------------------------------------
-
-def fast_slow_pointer_example():
-
-    separator(
-        "8. Fast and Slow Pointer"
-    )
-
-
-    values = [
-
-        1,
-        2,
-        3,
-        4,
-        5
-
-    ]
-
-
-    slow = 0
-
-    fast = 0
-
-
-    while fast < len(values):
-
-        print(
-            "Slow:",
-            values[slow],
-            "Fast:",
-            values[fast]
-        )
-
-
-        slow += 1
-
-        fast += 2
-
-
-
-# ---------------------------------------------------------
-# 9. Sorted Array Intersection
-# ---------------------------------------------------------
-
-def intersection_example():
-
-    separator(
-        "9. Sorted Array Intersection"
-    )
-
-
-    array1 = [
-
-        1,
-        2,
-        4,
-        6
-
-    ]
-
-
-    array2 = [
-
-        2,
-        3,
-        4,
-        7
-
-    ]
-
-
-    i = 0
-
-    j = 0
-
-
+def intersection_sorted(a, b):
+    i = j = 0
     result = []
-
-
-    while (
-        i < len(array1)
-        and
-        j < len(array2)
-    ):
-
-
-        if array1[i] == array2[j]:
-
-            result.append(array1[i])
-
+    while i < len(a) and j < len(b):
+        if a[i] == b[j]:
+            result.append(a[i])
             i += 1
-
             j += 1
-
-
-        elif array1[i] < array2[j]:
-
+        elif a[i] < b[j]:
             i += 1
-
-
         else:
-
             j += 1
+    return result
 
 
-
-    print(
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 10. AI Real-World Example
-# ---------------------------------------------------------
-
-def ai_real_world_example():
-
-    separator(
-        "10. Real-World Example - Similarity Matching"
-    )
-
-
-    scores = [
-
-        0.10,
-        0.30,
-        0.50,
-        0.90
-
-    ]
-
-
-    threshold = 0.80
-
-
-    left = 0
-
-    right = len(scores)-1
-
-
-    matched = []
-
-
-    while left <= right:
-
-
-        if scores[right] >= threshold:
-
-            matched.append(
-                scores[right]
-            )
-
-
-        right -= 1
-
-
-
-    print(
-        "Matching Scores:",
-        matched
-    )
-
-
-    print(
-        """
-AI Engineering Usage:
-
-- Vector similarity filtering
-- Sorted search optimization
-- Data comparison
-- Duplicate removal
-- Efficient array processing
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# Main Function
-# ---------------------------------------------------------
-
-def main():
-
-    two_pointer_definition()
-
-    basic_two_pointer_example()
-
-    reverse_array_example()
-
-    palindrome_example()
-
-    pair_sum_example()
-
-    remove_duplicates_example()
-
-    move_zeroes_example()
-
-    fast_slow_pointer_example()
-
-    intersection_example()
-
-    ai_real_world_example()
-
+def middle_index(values):                  # fast moves 2 steps, slow moves 1
+    if not values:
+        return None
+    slow = fast = 0
+    while fast + 1 < len(values):
+        slow += 1
+        fast += 2
+    return slow
 
 
 if __name__ == "__main__":
-
-    main()
+    assert reverse_in_place([1, 2, 3, 4, 5]) == [5, 4, 3, 2, 1]
+    assert is_palindrome("madam") is True
+    assert is_palindrome("abca") is False
+    assert pair_sum_sorted([1, 2, 3, 4, 6], 6) == (1, 3)
+    assert pair_sum_sorted([1, 2, 3], 10) is None
+    data = [1, 1, 2, 2, 3]
+    length = remove_duplicates_sorted(data)
+    assert length == 3 and data[:length] == [1, 2, 3]
+    assert remove_duplicates_sorted([]) == 0
+    assert move_zeros([0, 1, 0, 3, 12]) == [1, 3, 12, 0, 0]
+    assert intersection_sorted([1, 2, 4, 6], [2, 3, 4, 7]) == [2, 4]
+    assert middle_index([1, 2, 3, 4, 5]) == 2
+    assert middle_index([1, 2, 3, 4]) == 2
+    print("Two pointer pattern: all checks passed")

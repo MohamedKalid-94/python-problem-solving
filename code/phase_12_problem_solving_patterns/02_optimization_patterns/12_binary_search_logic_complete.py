@@ -1,664 +1,100 @@
 """
-=========================================================
-Phase 12 : Problem Solving Patterns
-
-Topic : Binary Search Logic
-
-Covered:
-
-1. What is Binary Search?
-2. Searching in Sorted Data
-3. Iterative Binary Search
-4. Recursive Binary Search
-5. Finding First Occurrence
-6. Finding Last Occurrence
-7. Search Space Reduction
-8. Real-World Applications
-
-=========================================================
+Binary Search: sorted data, throw away half of the range every step.
+Time O(log n), space O(1) (the recursive version uses O(log n) stack).
 """
 
 
-def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
-
-
-
-# ---------------------------------------------------------
-# 1. Binary Search Definition
-# ---------------------------------------------------------
-
-def binary_search_definition():
-
-    separator(
-        "1. Binary Search Definition"
-    )
-
-
-    print(
-        """
-Binary Search is an efficient searching
-algorithm used on sorted data.
-
-Idea:
-
-Check middle element
-
-        ↓
-
-If target is smaller:
-
-Search left half
-
-
-If target is larger:
-
-Search right half
-
-
-Complexity:
-
-Linear Search:
-
-O(n)
-
-
-Binary Search:
-
-O(log n)
-
-
-Requirement:
-
-Data must be sorted.
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 2. Iterative Binary Search
-# ---------------------------------------------------------
-
-def iterative_binary_search():
-
-    separator(
-        "2. Iterative Binary Search"
-    )
-
-
-    numbers = [
-
-        10,
-        20,
-        30,
-        40,
-        50,
-        60
-
-    ]
-
-
-    target = 40
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
-    result = -1
-
-
+def binary_search(numbers, target):
+    left, right = 0, len(numbers) - 1
     while left <= right:
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
+        middle = (left + right) // 2
         if numbers[middle] == target:
-
-            result = middle
-
-            break
-
-
-        elif numbers[middle] < target:
-
-            left = middle + 1
-
-
-        else:
-
-            right = middle - 1
-
-
-
-    print(
-        "Found Index:",
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 3. Recursive Binary Search
-# ---------------------------------------------------------
-
-def recursive_binary_search():
-
-    separator(
-        "3. Recursive Binary Search"
-    )
-
-
-    numbers = [
-
-        5,
-        10,
-        15,
-        20,
-        25
-
-    ]
-
-
-    target = 20
-
-
-    def search(left, right):
-
-        if left > right:
-
-            return -1
-
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
-        if numbers[middle] == target:
-
             return middle
-
-
-
         elif numbers[middle] < target:
-
-            return search(
-                middle + 1,
-                right
-            )
-
-
+            left = middle + 1
         else:
-
-            return search(
-                left,
-                middle - 1
-            )
+            right = middle - 1
+    return -1
 
 
-
-    result = search(
-        0,
-        len(numbers)-1
-    )
-
-
-    print(
-        "Found Index:",
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 4. Find First Occurrence
-# ---------------------------------------------------------
-
-def first_occurrence_example():
-
-    separator(
-        "4. First Occurrence"
-    )
+def binary_search_recursive(numbers, target, left=0, right=None):
+    if right is None:
+        right = len(numbers) - 1
+    if left > right:
+        return -1
+    middle = (left + right) // 2
+    if numbers[middle] == target:
+        return middle
+    elif numbers[middle] < target:
+        return binary_search_recursive(numbers, target, middle + 1, right)
+    return binary_search_recursive(numbers, target, left, middle - 1)
 
 
-    numbers = [
-
-        1,
-        2,
-        2,
-        2,
-        3,
-        4
-
-    ]
-
-
-    target = 2
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
-    result = -1
-
-
+def first_occurrence(numbers, target):
+    left, right, result = 0, len(numbers) - 1, -1
     while left <= right:
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
+        middle = (left + right) // 2
         if numbers[middle] == target:
-
             result = middle
-
-            right = middle - 1
-
-
+            right = middle - 1                 # found one, keep looking LEFT
         elif numbers[middle] < target:
-
             left = middle + 1
-
-
         else:
-
             right = middle - 1
+    return result
 
 
-
-    print(
-        "First Position:",
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 5. Find Last Occurrence
-# ---------------------------------------------------------
-
-def last_occurrence_example():
-
-    separator(
-        "5. Last Occurrence"
-    )
-
-
-    numbers = [
-
-        1,
-        2,
-        2,
-        2,
-        3,
-        4
-
-    ]
-
-
-    target = 2
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
-    result = -1
-
-
+def last_occurrence(numbers, target):
+    left, right, result = 0, len(numbers) - 1, -1
     while left <= right:
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
+        middle = (left + right) // 2
         if numbers[middle] == target:
-
             result = middle
-
-            left = middle + 1
-
-
+            left = middle + 1                  # found one, keep looking RIGHT
         elif numbers[middle] < target:
-
             left = middle + 1
-
-
         else:
-
             right = middle - 1
+    return result
 
 
-
-    print(
-        "Last Position:",
-        result
-    )
-
-
-
-# ---------------------------------------------------------
-# 6. Search Insert Position
-# ---------------------------------------------------------
-
-def search_insert_position():
-
-    separator(
-        "6. Search Insert Position"
-    )
-
-
-    numbers = [
-
-        10,
-        20,
-        30,
-        50
-
-    ]
-
-
-    target = 40
-
-
-    left = 0
-
-    right = len(numbers)-1
-
-
+def insert_position(numbers, target):
+    left, right = 0, len(numbers) - 1
     while left <= right:
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
+        middle = (left + right) // 2
         if numbers[middle] == target:
-
-            print(
-                "Position:",
-                middle
-            )
-
-            return
-
-
+            return middle
         elif numbers[middle] < target:
-
             left = middle + 1
-
-
         else:
-
             right = middle - 1
+    return left                                # where it would go to stay sorted
 
 
-
-    print(
-        "Insert Position:",
-        left
-    )
-
-
-
-# ---------------------------------------------------------
-# 7. Binary Search on Answer
-# ---------------------------------------------------------
-
-def binary_search_answer_space():
-
-    separator(
-        "7. Binary Search on Answer"
-    )
-
-
-    print(
-        """
-Binary Search can be applied
-to possible answers.
-
-Example:
-
-Find minimum capacity,
-maximum speed,
-optimal value.
-
-
-Steps:
-
-1. Define search range
-
-2. Check middle answer
-
-3. Reduce search space
-
-
-Used in advanced problems.
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 8. Complexity Analysis
-# ---------------------------------------------------------
-
-def complexity_example():
-
-    separator(
-        "8. Complexity Analysis"
-    )
-
-
-    print(
-        """
-Array Size:
-
-1,000,000 elements
-
-
-Linear Search:
-
-May check all elements
-
-O(n)
-
-
-Binary Search:
-
-Only divides search area
-
-O(log n)
-
-
-Much faster for large sorted data.
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 9. Real-World Search Example
-# ---------------------------------------------------------
-
-def real_world_example():
-
-    separator(
-        "9. Real-World Example - Database Index"
-    )
-
-
-    print(
-        """
-Database indexes use similar ideas.
-
-Example:
-
-Finding user by ID.
-
-Without Index:
-
-Scan every row.
-
-
-With Index:
-
-Jump directly closer
-to required location.
-
-
-Benefits:
-
-- Faster queries
-- Less processing
-- Better scalability
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 10. AI Engineering Example
-# ---------------------------------------------------------
-
-def ai_real_world_example():
-
-    separator(
-        "10. AI Real-World Example - Similarity Ranking"
-    )
-
-
-    similarity_scores = [
-
-        0.10,
-        0.30,
-        0.60,
-        0.85,
-        0.95
-
-    ]
-
-
-    target = 0.85
-
-
-    left = 0
-
-    right = len(similarity_scores)-1
-
-
-    result = -1
-
-
+def int_sqrt(n):                               # binary search on the ANSWER, not on a list
+    left, right, answer = 0, n, 0
     while left <= right:
-
-
-        middle = (
-
-            left + right
-
-        ) // 2
-
-
-
-        if similarity_scores[middle] == target:
-
-            result = middle
-
-            break
-
-
-        elif similarity_scores[middle] < target:
-
+        middle = (left + right) // 2
+        if middle * middle <= n:
+            answer = middle                    # possible answer, try a bigger one
             left = middle + 1
-
-
         else:
-
             right = middle - 1
-
-
-
-    print(
-        "Similarity Index:",
-        result
-    )
-
-
-    print(
-        """
-AI Engineering Usage:
-
-- Sorted retrieval scores
-- Ranking systems
-- Search optimization
-- Large dataset queries
-- Recommendation systems
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# Main Function
-# ---------------------------------------------------------
-
-def main():
-
-    binary_search_definition()
-
-    iterative_binary_search()
-
-    recursive_binary_search()
-
-    first_occurrence_example()
-
-    last_occurrence_example()
-
-    search_insert_position()
-
-    binary_search_answer_space()
-
-    complexity_example()
-
-    real_world_example()
-
-    ai_real_world_example()
-
+    return answer
 
 
 if __name__ == "__main__":
-
-    main()
+    data = [10, 20, 30, 40, 50, 60]
+    assert binary_search(data, 40) == 3
+    assert binary_search(data, 35) == -1
+    assert binary_search([], 1) == -1
+    assert binary_search_recursive([5, 10, 15, 20, 25], 20) == 3
+    assert binary_search_recursive([5, 10], 7) == -1
+    assert first_occurrence([1, 2, 2, 2, 3, 4], 2) == 1
+    assert last_occurrence([1, 2, 2, 2, 3, 4], 2) == 3
+    assert first_occurrence([1, 2, 3], 9) == -1
+    assert insert_position([10, 20, 30, 50], 40) == 3
+    assert insert_position([10, 20, 30, 50], 5) == 0
+    assert insert_position([10, 20, 30, 50], 99) == 4
+    assert [int_sqrt(n) for n in (0, 1, 16, 17, 99)] == [0, 1, 4, 4, 9]
+    print("Binary search: all checks passed")

@@ -1,649 +1,82 @@
 """
-=========================================================
-Phase 12 : Problem Solving Patterns
-
-Topic : Graph Traversal Introduction
-
-Covered:
-
-1. What is Graph?
-2. Graph Terminology
-3. Graph Representation
-4. Adjacency List
-5. Adjacency Matrix
-6. Breadth First Search (BFS)
-7. Depth First Search (DFS)
-8. Connected Components
-9. Cycle Detection Concept
-10. Real-World Applications
-
-=========================================================
+Graph Traversal: a graph is a dict: node -> list of neighbors (adjacency list).
+BFS (queue) visits level by level. DFS (recursion/stack) goes deep first.
+Always keep a `visited` set, or cycles cause infinite loops. Time O(V + E).
 """
 
+from collections import deque
 
-def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
 
-
-
-# ---------------------------------------------------------
-# 1. Graph Definition
-# ---------------------------------------------------------
-
-def graph_definition():
-
-    separator(
-        "1. Graph Definition"
-    )
-
-
-    print(
-        """
-A Graph is a non-linear data structure
-containing:
-
-1. Nodes (Vertices)
-
-2. Connections (Edges)
-
-
-Example:
-
-    A ----- B
-
-    |
-
-    C
-
-
-A, B, C = Nodes
-
-Lines = Edges
-
-
-Types:
-
-1. Directed Graph
-
-A → B
-
-
-2. Undirected Graph
-
-A — B
-
-
-3. Weighted Graph
-
-Connection has cost.
-
-
-Used in:
-
-- Social networks
-- Maps
-- Recommendation systems
-- Knowledge graphs
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 2. Graph Terminology
-# ---------------------------------------------------------
-
-def graph_terms():
-
-    separator(
-        "2. Graph Terminology"
-    )
-
-
-    print(
-        """
-Vertex:
-
-A single node.
-
-
-Edge:
-
-Connection between nodes.
-
-
-Degree:
-
-Number of connections.
-
-
-Path:
-
-Sequence of connected nodes.
-
-
-Cycle:
-
-Path that returns to starting node.
-
-
-Neighbor:
-
-Connected node.
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 3. Adjacency List
-# ---------------------------------------------------------
-
-def adjacency_list_example():
-
-    separator(
-        "3. Graph Representation - Adjacency List"
-    )
-
-
-    graph = {
-
-        "A":[
-
-            "B",
-            "C"
-
-        ],
-
-        "B":[
-
-            "A",
-            "D"
-
-        ],
-
-        "C":[
-
-            "A"
-
-        ],
-
-        "D":[
-
-            "B"
-
-        ]
-
-    }
-
-
-    print(
-        graph
-    )
-
-
-
-# ---------------------------------------------------------
-# 4. Adjacency Matrix
-# ---------------------------------------------------------
-
-def adjacency_matrix_example():
-
-    separator(
-        "4. Graph Representation - Adjacency Matrix"
-    )
-
-
-    matrix = [
-
-        [0,1,1,0],
-
-        [1,0,0,1],
-
-        [1,0,0,0],
-
-        [0,1,0,0]
-
-    ]
-
-
-    print(
-        matrix
-    )
-
-
-    print(
-        """
-Matrix value:
-
-1 = Connection exists
-
-0 = No connection
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 5. Breadth First Search
-# ---------------------------------------------------------
-
-def bfs_example():
-
-    separator(
-        "5. Breadth First Search (BFS)"
-    )
-
-
-    from collections import deque
-
-
-    graph = {
-
-        "A":[
-
-            "B",
-            "C"
-
-        ],
-
-        "B":[
-
-            "D"
-
-        ],
-
-        "C":[
-
-            "E"
-
-        ],
-
-        "D":[],
-
-        "E":[]
-
-    }
-
-
-
-    queue = deque()
-
-
-    visited = []
-
-
-    queue.append(
-        "A"
-    )
-
-
+def bfs(graph, start):
+    queue = deque([start])
+    visited = {start}                      # mark when ADDED to the queue
+    order = []
     while queue:
-
-
         node = queue.popleft()
-
-
-        visited.append(node)
-
-
+        order.append(node)
         for neighbor in graph[node]:
-
             if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+    return order
 
-                queue.append(
-                    neighbor
-                )
 
-
-
-    print(
-        "BFS:",
-        visited
-    )
-
-
-    print(
-        """
-BFS uses:
-
-Queue
-
-FIFO
-
-
-Applications:
-
-- Shortest path
-- Level traversal
-- Network search
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 6. Depth First Search
-# ---------------------------------------------------------
-
-def dfs_example():
-
-    separator(
-        "6. Depth First Search (DFS)"
-    )
-
-
-    graph = {
-
-        "A":[
-
-            "B",
-            "C"
-
-        ],
-
-        "B":[
-
-            "D"
-
-        ],
-
-        "C":[
-
-            "E"
-
-        ],
-
-        "D":[],
-
-        "E":[]
-
-    }
-
-
-    visited = []
-
-
-    def dfs(node):
-
-        if node in visited:
-
-            return
-
-
-        visited.append(node)
-
-
-        for neighbor in graph[node]:
-
-            dfs(neighbor)
-
-
-
-    dfs("A")
-
-
-    print(
-        "DFS:",
-        visited
-    )
-
-
-    print(
-        """
-DFS uses:
-
-Recursion / Stack
-
-
-Applications:
-
-- Backtracking
-- Path finding
-- Tree traversal
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 7. Connected Components
-# ---------------------------------------------------------
-
-def connected_components_example():
-
-    separator(
-        "7. Connected Components"
-    )
-
-
-    graph = {
-
-        1:[2],
-
-        2:[1],
-
-        3:[4],
-
-        4:[3]
-
-    }
-
-
-    visited = set()
-
-
-    components = 0
-
-
+def dfs(graph, start):
+    visited, order = set(), []
 
     def explore(node):
-
+        if node in visited:
+            return
         visited.add(node)
-
-
+        order.append(node)
         for neighbor in graph[node]:
+            explore(neighbor)
 
+    explore(start)
+    return order
+
+
+def count_components(graph):               # groups of nodes connected to each other
+    visited, components = set(), 0
+
+    def explore(node):
+        visited.add(node)
+        for neighbor in graph[node]:
             if neighbor not in visited:
-
                 explore(neighbor)
 
-
-
     for node in graph:
-
-
         if node not in visited:
-
             explore(node)
-
-            components += 1
-
-
-
-    print(
-        "Components:",
-        components
-    )
-
-
-
-# ---------------------------------------------------------
-# 8. Cycle Detection Concept
-# ---------------------------------------------------------
-
-def cycle_detection_example():
-
-    separator(
-        "8. Cycle Detection Concept"
-    )
-
-
-    print(
-        """
-Cycle:
-
-A path that comes back
-to the starting node.
-
-
-Example:
-
-
-A → B → C → A
-
-
-Detection methods:
-
-- DFS visited tracking
-- BFS parent tracking
-
-
-Used in:
-
-- Dependency checking
-- Workflow validation
-- Network analysis
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 9. Graph Complexity
-# ---------------------------------------------------------
-
-def complexity_example():
-
-    separator(
-        "9. Graph Algorithm Complexity"
-    )
-
-
-    print(
-        """
-For graph:
-
-V = Number of vertices
-
-E = Number of edges
-
-
-BFS:
-
-Time:
-O(V + E)
-
-
-DFS:
-
-Time:
-O(V + E)
-
-
-Used for large networks.
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# 10. AI Real-World Example
-# ---------------------------------------------------------
-
-def ai_real_world_example():
-
-    separator(
-        "10. AI Engineering Example - Knowledge Graph"
-    )
-
-
-    knowledge_graph = {
-
-        "Python":[
-
-            "Programming",
-
-            "AI"
-
-        ],
-
-        "AI":[
-
-            "Machine Learning",
-
-            "LLM"
-
-        ]
-
-    }
-
-
-    print(
-        knowledge_graph
-    )
-
-
-    print(
-        """
-AI Engineering Usage:
-
-1. Knowledge Graphs
-
-Entity relationships.
-
-
-2. Recommendation Systems
-
-User-item connections.
-
-
-3. RAG Systems
-
-Document relationship graphs.
-
-
-4. Agent Planning
-
-State transition graphs.
-
-
-5. Social Network Analysis
-        """
-    )
-
-
-
-# ---------------------------------------------------------
-# Main Function
-# ---------------------------------------------------------
-
-def main():
-
-    graph_definition()
-
-    graph_terms()
-
-    adjacency_list_example()
-
-    adjacency_matrix_example()
-
-    bfs_example()
-
-    dfs_example()
-
-    connected_components_example()
-
-    cycle_detection_example()
-
-    complexity_example()
-
-    ai_real_world_example()
-
+            components += 1                # a new unvisited start = a new component
+    return components
+
+
+def has_cycle(graph):                      # undirected graph
+    visited = set()
+
+    def explore(node, parent):
+        visited.add(node)
+        for neighbor in graph[node]:
+            if neighbor not in visited:
+                if explore(neighbor, node):
+                    return True
+            elif neighbor != parent:       # visited and not where we came from = cycle
+                return True
+        return False
+
+    return any(explore(node, None) for node in graph if node not in visited)
 
 
 if __name__ == "__main__":
-
-    main()
+    tree = {"A": ["B", "C"], "B": ["D"], "C": ["E"], "D": [], "E": []}
+    assert bfs(tree, "A") == ["A", "B", "C", "D", "E"]
+    assert dfs(tree, "A") == ["A", "B", "D", "C", "E"]
+    diamond = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+    assert bfs(diamond, "A") == ["A", "B", "C", "D"]
+    assert dfs(diamond, "A") == ["A", "B", "D", "C"]
+    assert count_components({1: [2], 2: [1], 3: [4], 4: [3]}) == 2
+    assert count_components({}) == 0
+    assert has_cycle({1: [2, 3], 2: [1, 3], 3: [1, 2]}) is True
+    assert has_cycle({1: [2], 2: [1, 3], 3: [2]}) is False
+    print("Graph traversal: all checks passed")

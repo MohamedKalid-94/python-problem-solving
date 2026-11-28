@@ -1,488 +1,126 @@
-# Phase 12 — Problem Solving Patterns
-# Interview Questions & Answers
+# Interview Questions & Answers - Problem Solving Patterns
 
----
+## Beginner
 
-# 1. What are Problem Solving Patterns?
+### 1. What is the counter pattern?
+Add 1 to a variable (or dictionary entry) each time an item appears or a condition is true. `counter[item] = counter.get(item, 0) + 1`.
 
-## Answer:
+### 2. What is the difference between filter and transform?
+Filter keeps only some items (fewer items out). Transform changes every item (the same number of items out).
 
-Problem solving patterns are reusable techniques used to solve
-common programming problems efficiently.
+### 3. What is a frequency map and how does it find anagrams?
+A dictionary that maps each item to its count. Two words are anagrams if their frequency maps are equal.
 
-Instead of solving every problem from scratch, developers identify
-the pattern behind the problem and apply the correct algorithm.
+### 4. What is the difference between linear search and binary search?
+Linear search checks every item (O(n)) and works on any list. Binary search halves the range each step (O(log n)) but needs a **sorted** list.
 
-Common patterns:
+### 5. Why does the accumulator pattern need a correct start value?
+The start value must not change the answer: `0` for a sum, `1` for a product, `""` for text, `[]` for a list. A product that starts at `0` is always `0`.
 
-- Counter Pattern
-- Frequency Map
-- Two Pointer
-- Sliding Window
-- Prefix Sum
-- Binary Search
-- Stack
-- Queue
-- Recursion
-- Divide and Conquer
-- Greedy
-- Dynamic Programming
-- Graph Traversal
-- Tree Traversal
+### 6. What is a stack and what is a queue?
+A stack is last in, first out (`append` and `pop` on a list). A queue is first in, first out (`deque` with `append` and `popleft`).
 
-These patterns help improve:
+### 7. What are the two parts of every recursive function?
+A **base case** that stops the recursion and a **recursive case** that calls the function with a smaller input. Without a reachable base case you get `RecursionError`.
 
-- Problem solving speed
-- Code quality
-- Time complexity
-- Interview performance
+## Intermediate
 
+### 8. How does the two-pointer pattern avoid a nested loop?
+Two indexes move through the data, so each item is visited about once. For a pair-sum on a sorted list, a sum that is too small moves `left` up and a sum that is too big moves `right` down. That is O(n) instead of O(n²).
 
----
+### 9. What is the sliding window pattern?
+A window of items moves over the data. Instead of re-adding all `k` items for every position, add the new item and remove the old one (`window += numbers[i] - numbers[i - k]`). That is O(n) instead of O(n·k).
 
-# 2. How do you approach a coding problem in an interview?
+### 10. Fixed window vs variable window?
+Fixed: the size `k` is given (maximum sum of `k` items). Variable: the window grows with `right` and shrinks with `left` until a rule holds (longest substring without repeats).
 
-## Answer:
+### 11. Why does `shortest_subarray_with_sum` need positive numbers?
+Shrinking the window only reduces the total if every number is positive. With negative numbers, shrinking can increase the total, so the logic breaks. Use a prefix sum with a hash map instead.
 
-A structured approach:
+### 12. How do you answer many range-sum queries quickly?
+Build a prefix array once in O(n). Then any range sum is `prefix[right + 1] - prefix[left]` in O(1).
 
-### Step 1: Understand the problem
+### 13. How do you count subarrays whose sum equals `k`?
+Keep a running prefix sum and a dictionary of how many times each prefix sum has appeared. For each new prefix sum, add `seen.get(prefix_sum - k, 0)` to the answer. O(n), and it works with negative numbers.
 
-Ask:
+### 14. What is a difference array?
+A trick for adding a value to a whole range in O(1): `diff[l] += v; diff[r + 1] -= v`. A final running total gives the real array.
 
-- What is the input?
-- What is the expected output?
-- Are there constraints?
+### 15. How do you find the first and last position of a value in a sorted list?
+Use binary search, but when you find the target, save the index and keep searching **left** (first) or **right** (last).
 
+### 16. What is binary search on the answer?
+Instead of searching a list, you search the range of possible answers for the smallest or biggest value that works. `int_sqrt` looks for the biggest `x` with `x * x <= n`.
 
-### Step 2: Identify the pattern
+### 17. How does a monotonic stack find the next greater element?
+The stack keeps indexes whose answer is not known yet. When a new number is bigger than the number at the top, pop the index and record the new number as its answer. Each index is pushed and popped once, so it is O(n).
 
-Example:
+### 18. Why use `deque` and not a list for a queue?
+`deque.popleft()` is O(1). `list.pop(0)` is O(n) because every other item shifts.
 
-Finding duplicates:
+### 19. How do you check balanced brackets?
+Push every opener. For a closer, the top of the stack must be its matching opener, otherwise return `False`. At the end the stack must be empty.
 
-Use:
+## Advanced
 
-Frequency Map
+### 20. Why must BFS mark a node as visited when it is added to the queue?
+If you mark it only when it is taken out, two paths can add the same node before it is processed. On a diamond graph `A→B,C` and `B,C→D`, `D` is processed twice. On a cycle the loop never ends.
 
+### 21. Why is plain recursive Fibonacci slow, and how do you fix it?
+It recalculates the same values, so the calls grow as O(2ⁿ). Memoization (a cache) or tabulation (a table) calculates each value once: O(n).
 
-Searching sorted data:
+### 22. What is the difference between memoization and tabulation?
+Memoization is top-down: recursion plus a cache. Tabulation is bottom-up: fill a table from the smallest sub-problem to the answer. Tabulation avoids recursion depth limits.
 
-Use:
+### 23. When does greedy work, and when does it fail?
+It works when the best local choice is also part of a best overall answer, for example activity selection by earliest end time, or coin change with `[25, 10, 5, 1]`. It fails for coins `[4, 3, 1]` and amount 6: greedy gives 3 coins (`4, 1, 1`), the best is 2 (`3, 3`). Dynamic programming gets this right.
 
-Binary Search
+### 24. How do you solve activity selection?
+Sort by earliest **end** time. Take an activity if its start is at or after the end of the last chosen one (`start >= last_end`). Comparing the end instead of the start would pick overlapping activities.
 
+### 25. How do you know a problem needs dynamic programming?
+The same sub-problems repeat, and the best answer is built from best answers of smaller problems. Typical signs: minimum or maximum over choices, number of ways, and a plain recursive solution that is exponential.
 
-Continuous subarray:
+### 26. Why does the knapsack loop go through the capacity backwards?
+In a 1D table, going backwards means an item can only be used once (0/1 knapsack). Going forwards would let the same item be reused, which is the unbounded version.
 
-Use:
+### 27. How does Kadane's algorithm work?
+For each number, `current = max(number, current + number)`: extend the running subarray or start fresh at this number. Keep the best `current`. It is O(n) time and O(1) space.
 
-Sliding Window
+### 28. Why is merge sort stable here, and why does `<=` matter?
+In `merge`, when two items are equal the one from the **left** half must be taken first. With `<` the right one comes out first and the order of equal keys changes.
 
+### 29. What is the worst case of quick sort?
+O(n²). It happens with a bad pivot, for example the first item of an already sorted list. A random or median pivot makes it O(n log n) on average.
 
-### Step 3: Write simple solution
+### 30. BFS or DFS?
+BFS (queue) for the fewest steps in an unweighted graph and level order. DFS (recursion or stack) for components, cycles, paths and backtracking. Both are O(V + E).
 
-First create a working solution.
+### 31. How do you detect a cycle in an undirected graph?
+Run a DFS and pass the parent. If you meet a visited node that is **not the parent**, there is a cycle.
 
-### Step 4: Optimize
+### 32. What is the inorder traversal of a BST?
+The values in sorted order. In a BST every left value is smaller and every right value is bigger.
 
-Check:
+### 33. What is the time complexity of searching a BST?
+O(h), where h is the height: O(log n) for a balanced tree and O(n) for a skewed tree (values inserted in sorted order).
 
-- Time complexity
-- Space complexity
+### 34. Why is `reverse(text[1:]) + text[0]` slow for big strings, and how deep can recursion go?
+Slicing copies the text on every call, so it is O(n²) overall. Python's default recursion limit is about 1000, so deep recursion raises `RecursionError`. Use a loop or slicing like `text[::-1]`.
 
+### 35. Which pattern would you use for each problem? (pairs sum, longest substring without repeats, brackets, shortest path, minimum coins)
+Pair sum: hash map (unsorted) or two pointers (sorted). Longest substring: sliding window. Brackets: stack. Shortest path: BFS. Minimum coins: dynamic programming.
 
-### Step 5: Test edge cases
+### 36. How do you approach a problem you have never seen?
+Restate it, work a small example, say the brute force and its complexity, find the bottleneck, choose a pattern, code it, test edge cases (empty, one item, duplicates, negatives), then state the final complexity.
 
-Examples:
+## Practical Tasks
 
-- Empty input
-- Single element
-- Duplicate values
-- Large input
-
-
-
----
-
-# 3. What is the Counter Pattern?
-
-## Answer:
-
-Counter Pattern counts occurrences of values.
-
-Example:
-
-Input:
-
-
-[1,2,2,3,3,3]
-
-
-Output:
-
-
-1 -> 1
-2 -> 2
-3 -> 3
-
-
-Python:
-
-```python
-counter = {}
-
-for item in numbers:
-    counter[item] = counter.get(item,0)+1
-
-Used in:
-- Log analysis
-- Word frequency
-- Duplicate detection
-Time Complexity:
-
-O(n)
-4. What is Frequency Map?
-Answer:
-Frequency Map stores the count of each unique element.
-
-Example:
-
-Finding duplicate users:
-{"user1":3,"user2":1}
-
-
-Applications:
-- Data analysis
-- NLP
-- Search systems
-- Recommendation systems
-5. Explain Two Pointer Pattern.
-Answer:
-Two Pointer uses two indexes to process data efficiently.
-
-Example:
-
-Array:
-[1,2,3,4,5]
-
-Pointers:
-Left        Right
-
-1             5
-
-Common usage:
-- Reverse array
-- Palindrome checking
-- Pair sum
-- Removing duplicates
-Complexity:
-
-O(n)
-6. Difference between Two Pointer and Sliding Window?
-Answer:
-Two Pointer
-Used when comparing two positions.
-
-Examples:
-- Pair sum
-- Reverse array
-Sliding Window
-Used for continuous ranges.
-
-Examples:
-- Maximum subarray
-- Longest substring
-Both reduce nested loops.
-7. What is Sliding Window?
-Answer:
-Sliding Window maintains a moving range of elements.
-
-Example:
-
-Array:
-[1,2,3,4,5]
-
-Window size:
-
-3
-
-Windows:
-1 2 3
-
-2 3 4
-
-3 4 5
-
-Used in:
-- Analytics
-- Streaming data
-- Rate monitoring
-- LLM context management
-Complexity:
-
-O(n)
-8. What is Prefix Sum?
-Answer:
-Prefix Sum stores cumulative values.
-
-Example:
-
-Array:
-[2,4,6]
-
-Prefix:
-[0,2,6,12]
-
-Benefits:
-
-Range queries become faster.
-
-Without Prefix:
-
-O(n)
-
-With Prefix:
-
-O(1)
-9. Explain Binary Search.
-Answer:
-Binary Search finds elements in sorted data.
-
-Process:
-1. Find middle element
-2. Compare target
-3. Remove half of search space
-Example:
-[10,20,30,40,50]
-
-Target = 40
-
-Search:
-
-Middle = 30
-
-Go right.
-
-Complexity:
-
-O(log n)
-10. What is Stack?
-Answer:
-Stack follows:
-LIFO
-
-Last In First Out
-
-Operations:
-- Push
-- Pop
-- Peek
-Examples:
-- Function calls
-- Undo operation
-- Browser history
-- Expression checking
-11. What is Queue?
-Answer:
-Queue follows:
-FIFO
-
-First In First Out
-
-Operations:
-- Enqueue
-- Dequeue
-Examples:
-- Task scheduling
-- Message queues
-- BFS traversal
-12. Difference between Stack and Queue?
-Answer:
-Stack	Queue
-LIFO	FIFO
-Remove last item	Remove first item
-Uses push/pop	Uses enqueue/dequeue
-Function calls	Task processing
-
-
-13. Explain Recursion.
-Answer:
-Recursion is when a function calls itself.
-
-Every recursion requires:
-1. Base Case
-Stops execution.
-2. Recursive Case
-Calls function again.
-
-Example:
-
-Factorial:
-5!
-
-5 * 4 * 3 * 2 * 1
-
-Used in:
-- Trees
-- Graphs
-- Backtracking
-14. What is Divide and Conquer?
-Answer:
-Divide and Conquer breaks a large problem into smaller problems.
-
-Steps:
-1. Divide
-2. Solve
-3. Combine
-Examples:
-- Binary Search
-- Merge Sort
-- Quick Sort
-15. Explain Greedy Algorithm.
-Answer:
-Greedy chooses the best immediate option.
-
-Example:
-
-Selecting highest value first.
-
-Advantages:
-- Simple
-- Fast
-Limitations:
-
-May not always produce optimal solution.
-
-Examples:
-- Activity scheduling
-- Resource allocation
-16. What is Dynamic Programming?
-Answer:
-Dynamic Programming solves repeated subproblems
-and stores previous results.
-
-Two approaches:
-Memoization
-Top-down recursion + cache
-Tabulation
-Bottom-up table
-
-Used in:
-- Optimization
-- Path finding
-- Resource allocation
-17. Difference between Greedy and Dynamic Programming?
-Answer:
-Greedy	Dynamic Programming
-Local best choice	Considers previous results
-Faster	More computation
-Less memory	More memory
-Not always optimal	Usually optimal
-
-
-18. What is Graph Traversal?
-Answer:
-Graph traversal means visiting nodes of a graph.
-
-Two major algorithms:
-BFS
-Uses Queue.
-
-Used for:
-- Shortest path
-- Level traversal
-DFS
-Uses Stack/Recursion.
-
-Used for:
-- Deep exploration
-- Backtracking
-19. What is Tree Traversal?
-Answer:
-Tree traversal means visiting every node
-in a tree.
-
-Types:
-Preorder
-Root → Left → Right
-Inorder
-Left → Root → Right
-Postorder
-Left → Right → Root
-Level Order
-Uses BFS.
-20. How are these patterns used in AI Engineering?
-Answer:
-AI systems use these patterns everywhere.
-
-Examples:
-RAG Systems
-Hash Map:
-
-Metadata lookup
-
-Queue:
-
-Document processing
-
-Graph:
-
-Knowledge graph
-
-Sliding Window:
-
-Context management
-
-Binary Search:
-
-Ranking optimization
-
-Stack:
-
-Agent history
-
-Dynamic Programming:
-
-Optimization problems
-
-Graph Traversal:
-
-Relationship analysis
-21. How should I prepare coding interviews?
-Answer:
-Preparation strategy:
-Step 1
-Master basic data structures:
-- Lists
-- Dictionaries
-- Sets
-- Stack
-- Queue
-Step 2
-Practice patterns:
-- Two Pointer
-- Sliding Window
-- Binary Search
-- Recursion
-Step 3
-Solve problems repeatedly.
-Step 4
-Explain:
-- Approach
-- Complexity
-- Trade-offs
-Step 5
-Practice real-world scenarios.
-Final Interview Tip
-Do not memorize solutions.
-
-Learn to identify patterns.
-
-The interviewer is checking:
-- How you think
-- How you analyze problems
-- How you optimize solutions
-- How clearly you explain your approach
-A strong engineer can recognize patterns
-and apply them to new problems.
+1. Two Sum in O(n) with a dictionary, and explain why it is fast.
+2. Longest substring without repeating characters with a sliding window.
+3. Range sum queries with a prefix array.
+4. Binary search for the first occurrence in a sorted list with duplicates.
+5. Valid brackets with a stack.
+6. BFS shortest path with a visited set.
+7. Show a case where greedy coin change fails and fix it with DP.
+8. Print the preorder, inorder, postorder and level order of a small tree.
