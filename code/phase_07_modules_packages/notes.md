@@ -1,446 +1,199 @@
-# Python Modules & Packages Notes
+# Notes - Modules and Packages
 
-## 1. Introduction
+## 1. Importing
 
-Modules and packages help organize Python code into reusable and maintainable components.
+| Form | Example | Use as |
+|---|---|---|
+| import a module | `import math` | `math.sqrt(25)` |
+| import one name | `from math import factorial` | `factorial(5)` |
+| alias | `import datetime as dt` | `dt.datetime.now()` |
+| import several names | `from pathlib import Path` | `Path("a.txt")` |
 
-They are essential for:
+- Put imports at the top of the file in three groups, separated by a blank line: standard library, third-party packages, your own modules.
+- `from x import *` is discouraged: you cannot tell where a name comes from and it can overwrite your names.
+- An import inside a function (as in `module_alias`) works and runs when the function runs. Normally imports go at the top.
 
-- Backend development
-- Automation projects
-- Data science projects
-- AI/GenAI applications
+### Standard library modules used
 
+| Module | Examples |
+|---|---|
+| `math` | `sqrt(25)` = `5.0`, `pow(2, 5)` = `32.0`, `factorial(5)` = `120` |
+| `random` | `choice(list)`, `shuffle(list)` (changes the list in place) |
+| `datetime` | `datetime.date.today()`, `.year`, `datetime.datetime.now()` |
+| `os` | `os.getcwd()` current folder |
+| `pathlib` | `Path("sample.txt").name`, `.suffix` (`.txt`) |
 
-Basic idea:
+## 2. How Python Finds and Runs an Import
 
+1. Python looks in `sys.modules` (a cache). If the module is already there, it is reused.
+2. Otherwise it searches the folders in `sys.path`: the script's folder first, then the standard library, then `site-packages`.
+3. It runs the module's code **once** and stores it in `sys.modules`.
 
-Large Application
-|
-↓
-Small Reusable Modules
-|
-↓
-Packages
+So importing the same module twice does not run it twice. Python also saves compiled code in `__pycache__/`.
 
----
+- A file named `math.py` or `random.py` in your folder will **shadow** the real module. Avoid those names.
+- `import calculator` works in file 02 because the script's folder is on `sys.path`.
 
-# 2. Module
-
-## Definition
-
-A module is a single Python file (`.py`) containing reusable code.
-
-A module can contain:
-
-- Functions
-- Classes
-- Variables
-- Constants
-
-
-Example:
-
-
-calculator.py
-
-Content:
+## 3. Custom Modules
 
 ```python
-def add(a, b):
-    return a + b
+# calculator.py
+def divide(a, b):
+    if b == 0:
+        raise ValueError("Cannot divide by zero")
+    return a / b
+```
 
-Import:
+```python
 import calculator
+calculator.divide(20, 10)     # 2.0
+```
 
+- Any `.py` file is a module. The file name is the module name.
+- Put reusable functions in a module and import them instead of copying code.
+- `calculator.divide` raises `ValueError` for zero. Catch it with `try / except`.
+- Keep modules free of side effects: no printing or work at the top level, only definitions.
 
-Usage:
-calculator.add(10,20)
+## 4. Packages
 
-
-3. Types of Modules
-1. Built-in Modules
-Provided by Python.
-
-Examples:
-math
-os
-datetime
-json
-random
-pathlib
-logging
-
-Example:
-import mathprint(math.sqrt(25))
-
-
-2. Custom Modules
-Created by developers.
-
-Example:
-project/
-
-main.py
-calculator.py
-
-calculator.py:
-def add(a,b):    return a+b
-
-
-main.py:
-from calculator import add
-
-
-3. Third Party Modules
-Installed using pip.
-
-Examples:
-requests
-numpy
-pandas
-fastapi
-langchain
-
-Installation:
-pip install requests
-
-4. Import Statement
-Import Complete Module
-import math
-
-
-Usage:
-math.sqrt(16)
-
-
-Import Specific Function
-from math import sqrt
-
-
-Usage:
-sqrt(16)
-
-
-Import With Alias
-import datetime as dt
-
-
-Usage:
-dt.datetime.now()
-
-
-Benefits:
-- Shorter code
-- Better readability
-5. Module Search Process
-When importing:
-import module_name
-
-Python searches:
-1. Current directory
-
-2. Standard library
-
-3. Installed packages
-
-4. PYTHONPATH
-
-6. Package
-Definition
-A package is a folder containing multiple Python modules.
-
-Example:
+```
 utils/
-
 ├── __init__.py
 ├── math_utils.py
 └── string_utils.py
+```
 
-Purpose:
-- Organize related modules
-- Manage large applications
-- Improve code structure
-7. init.py
-__init__.py initializes a package.
+```python
+from utils.math_utils import add, multiply
+from utils.string_utils import clean_text, word_count
+```
 
-Example:
-utils/
+- A package is a folder of modules. `__init__.py` marks it as a package and runs when the package is imported.
+- `__init__.py` can re-export names so users write less:
 
-├── __init__.py
-├── helper.py
+```python
+# utils/__init__.py
+from .math_utils import add, multiply
+from .string_utils import clean_text, word_count
+__all__ = ["add", "multiply", "clean_text", "word_count"]
+```
 
-Responsibilities:
-- Mark directory as package
-- Package initialization
-- Control exports
-8. Package Import
-Example:
+then `from utils import add`.
+- `.` in `from .math_utils import add` is a **relative import** ("from this package"). Absolute imports (`from utils.math_utils import add`) are clearer for beginners.
+- Circular imports (A imports B and B imports A) cause errors. Move shared code into a third module.
 
-Structure:
-project/
+## 5. `if __name__ == "__main__"`
 
-main.py
+- Every module has a `__name__`. When you **run** a file it is `"__main__"`. When another file **imports** it, it is the module name.
+- Code under the `if` runs only when the file is executed directly:
 
-utils/
+```python
+def main():
+    ...
 
-├── __init__.py
-└── math_utils.py
+if __name__ == "__main__":
+    main()
+```
 
-Import:
-from utils.math_utils import add
+- Without it, importing the file would run `main()` too.
+- `calculate_total()` returns `60` and can be reused from another file.
+- You can also run a module with `python -m package.module`.
 
+## 6. pip
 
-9. name Variable
-__name__ is a special Python variable.
+| Task | Command |
+|---|---|
+| install | `pip install requests` |
+| install a version | `pip install requests==2.32.3` |
+| uninstall | `pip uninstall requests` |
+| details | `pip show requests` |
+| list installed | `pip list` |
+| upgrade | `pip install --upgrade requests` |
+| save dependencies | `pip freeze > requirements.txt` |
 
-When file runs directly:
-__name__ == "__main__"
+- Prefer `python -m pip ...`. It uses the pip of the exact Python you are running (`sys.executable -m pip` in the file does this).
+- `pip freeze` lists **every** installed package, including packages installed by other packages (transitive).
+- `import requests` works only if `requests` is installed in the active environment.
 
+## 7. Virtual Environments
 
-When imported:
-__name__ == "module_name"
+A virtual environment is an isolated copy of Python with its own packages for one project.
 
+```
+python -m venv venv                 # create
+venv\Scripts\activate               # activate on Windows (PowerShell: venv\Scripts\Activate.ps1)
+source venv/bin/activate            # activate on Linux / Mac
+deactivate                          # leave
+```
 
-10. main Pattern
-Professional Python programs use:
-def main():    print("Application Started")if __name__ == "__main__":    main()
+- Why: different projects need different versions of the same package.
+- Do **not** commit the `venv/` folder. Put it in `.gitignore`.
+- Detect whether you are inside one:
 
+```python
+import sys
+in_venv = sys.prefix != sys.base_prefix     # true inside any venv, activated or not
+```
 
-Benefits:
-- Prevent unwanted execution
-- Create clean entry point
-- Support importing
-11. pip Package Manager
-Definition
-pip is Python's package management tool.
+- `sys.executable` shows which Python is running.
+- The `VIRTUAL_ENV` environment variable is set only by the activation script, so it is unreliable.
 
-Used for:
-- Installing packages
-- Removing packages
-- Updating packages
-Install Package
-pip install package_name
+## 8. requirements.txt
 
-Example:
-pip install requests
-
-Remove Package
-pip uninstall package_name
-
-Check Packages
-pip list
-
-Package Information
-pip show package_name
-
-Upgrade Package
-pip install --upgrade package_name
-
-12. Virtual Environment
-Definition
-A virtual environment creates an isolated Python environment for a project.
-
-Without venv:
-System Python
-
-Package A
-Package B
-Package C
-
-Problem:
-
-Version conflicts
-
-With venv:
-Project A
-
-venv
- |
- Packages
-
-
-Project B
-
-venv
- |
- Different Packages
-
-13. Creating Virtual Environment
-Command:
-python -m venv venv
-
-Creates:
-project/
-
-├── venv/
-├── app.py
-
-14. Activating Virtual Environment
-Windows
-venv\Scripts\activate
-
-Linux/Mac
-source venv/bin/activate
-
-15. Deactivate Environment
-Command:
-deactivate
-
-16. requirements.txt
-Definition
-A file containing all project dependencies.
-
-Example:
-requirements.txt
-
-Content:
+```
 fastapi==0.115.0
-requests==2.32.3
-numpy==2.1.0
+requests>=2.31.0
+numpy~=2.1.0
+```
 
-17. Creating requirements.txt
-Command:
-pip freeze > requirements.txt
+| Specifier | Meaning |
+|---|---|
+| `==2.32.3` | exactly this version |
+| `>=0.100.0` | this version or newer |
+| `~=2.1.0` | compatible release: `>=2.1.0` and `<2.2.0` |
+| (no version) | any version |
 
-Flow:
-Installed Packages
+- Create: `pip freeze > requirements.txt`. Install: `pip install -r requirements.txt`.
+- Each line is one package. `pip` strips spaces at the start of lines, but keep files clean.
+- Workflow: create venv → install → freeze → commit `requirements.txt` → teammate clones, creates venv, runs `pip install -r requirements.txt`.
+- Pinned versions (`==`) give the same result on every machine. Unpinned versions can change.
 
-        ↓
+## 9. Project Layout (file 08)
 
-pip freeze
-
-        ↓
-
-requirements.txt
-
-18. Installing Requirements
-Command:
-pip install -r requirements.txt
-
-Used when:
-- Setting up another machine
-- Deployment
-- Team collaboration
-19. Real Project Structure
-Professional Python application:
-application/
-
+```
+ai_application/
 ├── main.py
-
-├── config/
-
-│   └── settings.py
-
-├── services/
-
-│   └── user_service.py
-
-├── utils/
-
-│   └── helpers.py
-
-├── models/
-
-│   └── user.py
-
+├── config/settings.py
+├── loaders/pdf_loader.py
+├── embeddings/embedding_service.py
+├── vector_store/database.py
+├── utils/text_utils.py
 └── requirements.txt
+```
 
-20. AI/GenAI Project Structure
-Example:
-rag_application/
+- **Config** class: constants such as `APP_NAME`, `VERSION`, `DEBUG`. Real projects read them from environment variables (`os.getenv("APP_DEBUG")`) or a `.env` file.
+- **Utility** functions: `clean_text` (`strip().lower()`), `count_words`.
+- **Service** function: `save_report(filename, content)` writes a file and returns its `Path`.
+- **Logger**: `application_logger` prints a timestamp and message. Real code uses the `logging` module.
+- **Document processing**: raise `ValueError` for anything that is not a `.pdf`, catch it, and log the error.
 
-├── main.py
+## 10. Common Problems
 
-├── loaders/
+| Problem | Cause / Fix |
+|---|---|
+| `ModuleNotFoundError: No module named 'x'` | package not installed in this environment, or wrong file name / folder |
+| import works in one terminal, not another | different Python or venv; check `sys.executable` |
+| changes in a module do not show | the module is cached; restart the program |
+| code runs on import | missing `if __name__ == "__main__"` |
+| `ImportError` with circular import | move shared code to a third module |
+| `math.py` file breaks `import math` | do not name files like standard modules |
+| files appear after running examples | `sample_requirements.txt`, `report.txt` are created in the current folder |
 
-│   └── pdf_loader.py
+## Quick Revision
 
-├── embeddings/
-
-│   └── embedding_model.py
-
-├── vector_store/
-
-│   └── database.py
-
-├── agents/
-
-│   └── workflow.py
-
-├── utils/
-
-│   └── text_processing.py
-
-└── requirements.txt
-
-21. Module vs Package
-Module	Package
-Single .py file	Folder containing modules
-Small reusable code	Large application organization
-Easy import	Structured imports
-
-
-22. Professional Development Workflow
-Create Project
-
-        ↓
-
-Create venv
-
-        ↓
-
-Install Packages
-
-        ↓
-
-Write Modules
-
-        ↓
-
-Organize Packages
-
-        ↓
-
-Create requirements.txt
-
-        ↓
-
-Push to GitHub
-
-        ↓
-
-Deploy
-
-23. Best Practices
-Do:
-✅ Keep modules small
-✅ Use meaningful names
-✅ Separate responsibilities
-✅ Maintain requirements.txt
-✅ Use virtual environments  
-Avoid:
-❌ One huge Python file
-❌ Installing everything globally
-❌ Duplicate code
-❌ Poor folder organization  
-24. Interview Quick Revision
-Remember:
-Module
-↓
-Single Python file
-
-
-Package
-↓
-Collection of modules
-
-
-pip
-↓
-Package manager
-
-
-venv
-↓
-Isolated environmen
+- Module = file. Package = folder with modules (`__init__.py`).
+- Python caches imports in `sys.modules` and searches `sys.path`.
+- `if __name__ == "__main__"` runs code only when the file is executed directly.
+- `pip` installs packages. A venv isolates them per project.
+- `requirements.txt` lists dependencies. `==` exact, `>=` minimum, `~=` compatible.
+- Detect a venv with `sys.prefix != sys.base_prefix`.

@@ -1,254 +1,101 @@
-# Python Modules & Packages Interview Q&A
+# Interview Questions & Answers - Modules and Packages
 
-## 1. What is a module in Python?
+## Beginner
 
-A module is a Python file that contains reusable code such as:
+### 1. What is a module?
+A Python file (`.py`) that contains code you can import and reuse, such as `calculator.py`.
 
-- Functions
-- Classes
-- Variables
-- Statements
+### 2. What is a package?
+A folder of modules, usually with an `__init__.py` file, such as `utils/` with `math_utils.py` and `string_utils.py`.
 
-Example:
+### 3. What are the ways to import?
+`import math`, `from math import factorial`, `import datetime as dt`, and `from math import *` (discouraged).
 
+### 4. What is the purpose of `__init__.py`?
+It marks a folder as a package and runs when the package is imported. It can re-export names (`from .math_utils import add`) and define `__all__`.
 
-calculator.py
+### 5. What does `if __name__ == "__main__":` do?
+It runs the code below it only when the file is executed directly. When the file is imported, `__name__` is the module name, so the code is skipped.
 
-Import:
+### 6. What is pip?
+Python's package installer: `pip install requests`, `pip uninstall`, `pip list`, `pip show`, `pip freeze`.
 
-```python
-import calculator
+### 7. What is a virtual environment and why use one?
+An isolated Python environment with its own packages for one project. It avoids version conflicts between projects and makes deployment reproducible.
 
-2. Why do we use modules?
-Modules help to:
-- Reuse code
-- Organize large programs
-- Improve maintainability
-- Avoid duplicate code
-3. What is a package in Python?
-A package is a collection of related Python modules organized inside a directory.
+## Intermediate
 
-Example:
-utils/
+### 8. How does Python find a module when you import it?
+It checks the cache `sys.modules` first, then searches `sys.path`: the script's folder, the standard library, then `site-packages`. The module runs once and is cached.
 
-├── __init__.py
-├── math_utils.py
-└── string_utils.py
+### 9. What happens if you import the same module twice?
+Nothing runs the second time. Python returns the cached module from `sys.modules`.
 
-4. Difference between module and package?
-Module	Package
-Single Python file	Collection of modules
-.py file	Directory
-Small reusable code	Large project organization
+### 10. Why can naming your file `random.py` break your program?
+Your file is found first in the script's folder and hides the standard `random` module, so `import random` loads your file instead.
 
+### 11. What is the difference between an absolute and a relative import?
+Absolute: `from utils.math_utils import add` (full path from the project). Relative: `from .math_utils import add` (from the current package, `.` = this package, `..` = parent).
 
-5. How do you import a module?
-Example:
-import mathprint(math.sqrt(25))
+### 12. What is a circular import and how do you fix it?
+Module A imports B and B imports A, which can fail with `ImportError`. Fix it by moving shared code to a third module, or by importing inside a function.
 
+### 13. Why is `from module import *` discouraged?
+You cannot tell where names come from, it can overwrite your own names, and it makes tools and readers confused. `__all__` can limit what `*` imports.
 
-6. How do you import specific functions?
-Example:
-from math import sqrtprint(sqrt(25))
+### 14. What does `requirements.txt` contain and how do you use it?
+A list of dependencies, one per line. Create it with `pip freeze > requirements.txt`, install it with `pip install -r requirements.txt`.
 
+### 15. What do `==`, `>=` and `~=` mean in a requirement?
+`==2.32.3` exact version. `>=0.100.0` that version or newer. `~=2.1.0` compatible release: `>=2.1.0` and `<2.2.0`.
 
-7. What is module aliasing?
-Giving a module another name.
+### 16. Why use `python -m pip` instead of `pip`?
+`python -m pip` runs the pip that belongs to that exact Python (and active venv). `pip` alone may belong to another Python on your PATH. The examples use `sys.executable -m pip`.
 
-Example:
-import datetime as dtprint(dt.datetime.now())
+### 17. How do you create and activate a virtual environment?
+`python -m venv venv`, then `venv\Scripts\activate` on Windows (`PowerShell: venv\Scripts\Activate.ps1`) or `source venv/bin/activate` on Linux/Mac. `deactivate` leaves it.
 
+## Advanced
 
-Benefits:
-- Shorter code
-- Better readability
-8. What happens when Python imports a module?
-Python:
-1. Searches module location
-2. Loads module code
-3. Executes module code
-4. Creates module object
-9. What is init.py?
-__init__.py identifies a directory as a Python package.
+### 18. How do you reliably detect that code runs inside a virtual environment?
+Compare `sys.prefix` with `sys.base_prefix`: they differ inside a venv. The `VIRTUAL_ENV` variable is set only by the activation script, so it is missing when you run the venv's `python` directly.
 
-Used for:
-- Package initialization
-- Controlling imports
-- Package metadata
-Example:
-utils/
+### 19. Why does `pip freeze` list more packages than you installed?
+It lists every installed package, including dependencies of the packages you installed. For a cleaner file keep a hand-written list of direct dependencies, or use tools such as `pip-tools`.
 
-├── __init__.py
-└── helper.py
+### 20. Why should the `venv/` folder not be committed to Git?
+It is large, machine-specific and can be recreated from `requirements.txt`. Add it to `.gitignore`.
 
-10. What is name in Python?
-__name__ is a special built-in variable.
+### 21. Why pin versions in `requirements.txt`?
+`==` gives the same environment on every machine and in deployment. Unpinned packages can change and break the project.
 
-When a file runs directly:
-__name__ == "__main__"
+### 22. How do you check that a package is installed without importing it?
+`importlib.util.find_spec("requests")` returns `None` if it is missing. `importlib.metadata.version("requests")` gives the installed version.
 
+### 23. Why should a module avoid running code at the top level?
+Importing it would trigger work, prints or side effects. Put definitions at the top level and the work under `if __name__ == "__main__"`.
 
-When imported:
-__name__ == "module_name"
+### 24. What is `__pycache__`?
+A folder where Python stores compiled bytecode (`.pyc`) of imported modules to speed up the next import. It is created automatically and should be in `.gitignore`.
 
+### 25. Why do the example files create `report.txt` and `sample_requirements.txt` in the current folder?
+They use relative file names, so the files go to wherever you run the program. Writing to a temporary folder (`tempfile.gettempdir()`) or a configured output folder avoids littering the project.
 
-11. Why do we use if name == "main"?
-It prevents code execution when the file is imported.
+### 26. How should real projects handle configuration like `DEBUG` or `APP_NAME`?
+Read them from environment variables (`os.getenv`) or a `.env` / settings file, with defaults, instead of hardcoding them in a class.
 
-Example:
-def main():    print("Application Started")if __name__ == "__main__":    main()
+### 27. Why use the `logging` module instead of `print` with a timestamp?
+It has levels (INFO, ERROR), formatting, handlers (file, console), and can be switched on or off without editing the code.
 
+### 28. What is a namespace package?
+A folder without `__init__.py` that Python (3.3+) still treats as a package. Regular packages with `__init__.py` are clearer for most projects.
 
-Used in:
-- Scripts
-- Applications
-- Libraries
-12. What is pip?
-pip is Python's package manager.
+## Practical Tasks
 
-Used to:
-- Install packages
-- Remove packages
-- Upgrade packages
-Example:
-pip install requests
-
-13. How do you check installed packages?
-Command:
-pip list
-
-14. How do you uninstall a package?
-Command:
-pip uninstall package_name
-
-15. How do you upgrade a package?
-Command:
-pip install --upgrade package_name
-
-16. What is a virtual environment?
-A virtual environment creates an isolated Python environment for a project.
-
-Benefits:
-- Dependency isolation
-- Avoid version conflicts
-- Project separation
-17. How do you create a virtual environment?
-Command:
-python -m venv venv
-
-18. How do you activate virtual environment?
-Windows:
-venv\Scripts\activate
-
-Linux/Mac:
-source venv/bin/activate
-
-19. How do you deactivate virtual environment?
-Command:
-deactivate
-
-20. Why do we use virtual environments?
-Example:
-
-Project A:
-Django 4.0
-
-Project B:
-Django 5.0
-
-Both projects can run independently.
-21. What is requirements.txt?
-A file that stores project dependencies.
-
-Example:
-fastapi==0.115.0
-requests==2.32.3
-numpy==2.1.0
-
-22. How to create requirements.txt?
-Command:
-pip freeze > requirements.txt
-
-23. How to install dependencies from requirements.txt?
-Command:
-pip install -r requirements.txt
-
-24. Difference between pip and requirements.txt?
-pip:
-- Installs packages
-requirements.txt:
-- Stores package list
-25. How are modules used in real projects?
-Example:
-application/
-
-├── main.py
-├── database/
-├── services/
-├── models/
-├── utils/
-└── config/
-
-Each folder contains reusable modules.
-26. How are packages useful in AI projects?
-Example:
-RAG Application
-
-├── loaders/
-│   └── pdf_loader.py
-│
-├── embeddings/
-│   └── embedding.py
-│
-├── vector_store/
-│   └── database.py
-│
-└── utils/
-    └── text_processing.py
-
-27. How do you handle project dependencies in a team?
-Workflow:
-Developer
-    |
-Create venv
-    |
-Install packages
-    |
-pip freeze
-    |
-requirements.txt
-    |
-GitHub
-    |
-Team member installs dependencies
-
-28. Difference between global and virtual environment packages?
-Global:
-- Installed for entire system
-Virtual environment:
-- Installed only for one project
-29. What are common Python standard library modules?
-Examples:
-- math
-- datetime
-- os
-- pathlib
-- json
-- random
-- logging
-30. How do modules improve software design?
-Modules provide:
-- Separation of concerns
-- Reusability
-- Easy testing
-- Better maintenance
-- Clean architecture
-Interview Key Points
-Remember:
-- Module → Single Python file
-- Package → Collection of modules
-- pip → Package installer
-- venv → Isolated environment
-- requirements.txt → Dependency list
-- name → Module execution identifier
-- main → Direct execution entry point
+1. Create a module, a package and import both.
+2. Show that importing a module twice runs it once.
+3. Write a script that works when run and when imported.
+4. Create a venv, install a package, freeze it and rebuild it on a clean venv.
+5. Write a function that returns whether you are inside a venv, and test it by running the venv's Python directly.
+6. Explain `~=2.1.0` with an example.
+7. Break an import on purpose (shadow `random`) and explain the error.
