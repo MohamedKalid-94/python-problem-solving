@@ -19,9 +19,7 @@ Covered:
 
 
 def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 60); print(title); print("=" * 60)
 
 
 # ---------------------------------------------------------
@@ -30,20 +28,17 @@ def separator(title):
 
 def identity_definition():
     separator("1. Object Identity Definition")
-
     print(
         """
 Object identity represents the unique existence
 of an object in Python memory.
 
 Every object has:
-
 1. Type
 2. Value
 3. Identity
 
 Identity can be checked using:
-
 id()
 is operator
         """
@@ -56,112 +51,35 @@ is operator
 
 def id_function_example():
     separator("2. id() Function Example")
-
-
     number = 100
-
     text = "Python"
-
-
-    print(
-        "Number:",
-        number
-    )
-
-    print(
-        "Number ID:",
-        id(number)
-    )
-
-
-    print(
-        "\nText:",
-        text
-    )
-
-    print(
-        "Text ID:",
-        id(text)
-    )
-
-
+    print("Number:",number)
+    print("Number ID:",id(number))
+    print("\nText:",text)
+    print("Text ID:",id(text))
 
 # ---------------------------------------------------------
 # 3. is Operator
 # ---------------------------------------------------------
 
 def is_operator_example():
-
-    separator(
-        "3. is Operator"
-    )
-
-
-    list1 = [
-        1,
-        2,
-        3
-    ]
-
-
+    separator("3. is Operator")
+    list1 = [1,2,3]
     list2 = list1
-
-
-    list3 = [
-        1,
-        2,
-        3
-    ]
-
-
-    print(
-        "list1 is list2:",
-        list1 is list2
-    )
-
-
-    print(
-        "list1 is list3:",
-        list1 is list3
-    )
-
-
+    list3 = [1,2,3]
+    print("list1 is list2:",list1 is list2)
+    print("list1 is list3:",list1 is list3)
 
 # ---------------------------------------------------------
 # 4. Difference Between == and is
 # ---------------------------------------------------------
 
 def equality_vs_identity_example():
-
-    separator(
-        "4. == vs is"
-    )
-
-
-    a = [
-        10,
-        20
-    ]
-
-
-    b = [
-        10,
-        20
-    ]
-
-
-    print(
-        "a == b:",
-        a == b
-    )
-
-
-    print(
-        "a is b:",
-        a is b
-    )
-
-
+    separator("4. == vs is")
+    a = [10,20]
+    b = [10,20]
+    print("a == b:",a == b)
+    print("a is b:",a is b)
     print(
         """
 == checks values.
@@ -171,42 +89,17 @@ point to the same object.
         """
     )
 
-
-
 # ---------------------------------------------------------
 # 5. Identity with Immutable Objects
 # ---------------------------------------------------------
 
 def immutable_identity_example():
-
-    separator(
-        "5. Immutable Object Identity"
-    )
-
-
+    separator("5. Immutable Object Identity")
     a = 100
-
     b = 100
-
-
-    print(
-        "a ID:",
-        id(a)
-    )
-
-
-    print(
-        "b ID:",
-        id(b)
-    )
-
-
-    print(
-        "Same Object:",
-        a is b
-    )
-
-
+    print("a ID:",id(a))
+    print("b ID:",id(b))
+    print("Same Object:",a is b)
     print(
         """
 Python may reuse objects for
@@ -214,98 +107,32 @@ small immutable values.
         """
     )
 
-
-
 # ---------------------------------------------------------
 # 6. Identity with Mutable Objects
 # ---------------------------------------------------------
 
 def mutable_identity_example():
-
-    separator(
-        "6. Mutable Object Identity"
-    )
-
-
-    list1 = [
-        "Python",
-        "AI"
-    ]
-
-
+    separator("6. Mutable Object Identity")
+    list1 = ["Python","AI"]
     list2 = list1
-
-
-    list3 = [
-        "Python",
-        "AI"
-    ]
-
-
-    print(
-        "list1 is list2:",
-        list1 is list2
-    )
-
-
-    print(
-        "list1 is list3:",
-        list1 is list3
-    )
-
-
-    list2.append(
-        "ML"
-    )
-
-
-    print(
-        "\nlist1:",
-        list1
-    )
-
-
-    print(
-        "list2:",
-        list2
-    )
-
-
+    list3 = ["Python","AI"]
+    print("list1 is list2:",list1 is list2)
+    print("list1 is list3:",list1 is list3)
+    list2.append("ML")
+    print("\nlist1:",list1)
+    print("list2:",list2)
 
 # ---------------------------------------------------------
 # 7. Object Interning
 # ---------------------------------------------------------
 
 def object_interning_example():
-
-    separator(
-        "7. Object Interning"
-    )
-
-
+    separator("7. Object Interning")
     a = "Python"
-
     b = "Python"
-
-
-    print(
-        "a ID:",
-        id(a)
-    )
-
-
-    print(
-        "b ID:",
-        id(b)
-    )
-
-
-    print(
-        "Same Object:",
-        a is b
-    )
-
-
+    print("a ID:",id(a))
+    print("b ID:",id(b))
+    print("Same Object:",a is b)
     print(
         """
 Python may optimize memory by
@@ -313,120 +140,48 @@ reusing immutable objects.
         """
     )
 
-
-
 # ---------------------------------------------------------
 # 8. Identity in Functions
 # ---------------------------------------------------------
 
 def modify_data(data):
-
-    print(
-        "Inside Function ID:",
-        id(data)
-    )
-
+    print("Inside Function ID:",id(data))
 
 def function_identity_example():
-
-    separator(
-        "8. Identity in Functions"
-    )
-
-
-    values = [
-        1,
-        2,
-        3
-    ]
-
-
-    print(
-        "Outside Function ID:",
-        id(values)
-    )
-
-
-    modify_data(
-        values
-    )
-
-
+    separator("8. Identity in Functions")
+    values = [1,2,3]
+    print("Outside Function ID:",id(values))
+    modify_data(values)
 
 # ---------------------------------------------------------
 # 9. None Identity Check
 # ---------------------------------------------------------
 
 def none_identity_example():
-
-    separator(
-        "9. Checking None"
-    )
-
-
+    separator("9. Checking None")
     value = None
-
-
-    print(
-        value is None
-    )
-
-
+    print(value is None)
     print(
         """
 Best practice:
-
 Use:
-
 value is None
-
 instead of:
-
 value == None
         """
     )
-
-
 
 # ---------------------------------------------------------
 # 10. Real-World Example
 # ---------------------------------------------------------
 
 def real_world_example():
-
-    separator(
-        "10. Real-World Example - Cache Object"
-    )
-
-
-    cache = {
-
-        "model":
-        "LLM",
-
-        "version":
-        "1.0"
-
-    }
-
-
+    separator("10. Real-World Example - Cache Object")
+    cache = {"model":"LLM","version":"1.0"}
     active_cache = cache
-
-
-    print(
-        "Same Cache Object:",
-        cache is active_cache
-    )
-
-
+    print("Same Cache Object:",cache is active_cache)
     active_cache["version"] = "2.0"
-
-
-    print(
-        cache
-    )
-
-
+    print(cache)
     print(
         """
 Identity understanding helps avoid
@@ -435,36 +190,21 @@ backend and AI systems.
         """
     )
 
-
-
 # ---------------------------------------------------------
 # Main Function
 # ---------------------------------------------------------
 
 def main():
-
     identity_definition()
-
     id_function_example()
-
     is_operator_example()
-
     equality_vs_identity_example()
-
     immutable_identity_example()
-
     mutable_identity_example()
-
     object_interning_example()
-
     function_identity_example()
-
     none_identity_example()
-
     real_world_example()
 
-
-
 if __name__ == "__main__":
-
     main()

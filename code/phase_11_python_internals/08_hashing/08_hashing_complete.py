@@ -19,9 +19,7 @@ Covered:
 
 
 def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 60); print(title); print("=" * 60)
 
 
 # ---------------------------------------------------------
@@ -57,22 +55,9 @@ Hashable objects should be:
 
 def hash_function_example():
     separator("2. hash() Function")
-
-    values = [
-        10,
-        "Python",
-        3.14,
-        (1, 2, 3)
-    ]
-
+    values = [10,"Python",3.14,(1, 2, 3)]
     for value in values:
-
-        print(
-            value,
-            "=>",
-            hash(value)
-        )
-
+        print(value,"=>",hash(value))
 
 # ---------------------------------------------------------
 # 3. Hashable Objects
@@ -80,201 +65,95 @@ def hash_function_example():
 
 def hashable_objects_example():
     separator("3. Hashable Objects")
-
     print(
         """
-Common hashable objects:
-
-- int
-- float
-- string
-- tuple (only immutable values)
-- frozenset
+        Common hashable objects:
+        - int
+        - float
+        - string
+        - tuple (only immutable values)
+        - frozenset
         """
     )
-
-
-    tuple_data = (
-        "Python",
-        "AI"
-    )
-
-
-    print(
-        "Tuple Hash:",
-        hash(tuple_data)
-    )
-
-
+    tuple_data = ("Python","AI")
+    print("Tuple Hash:",hash(tuple_data))
 
 # ---------------------------------------------------------
 # 4. Non-Hashable Objects
 # ---------------------------------------------------------
 
 def non_hashable_objects_example():
-
-    separator(
-        "4. Non-Hashable Objects"
-    )
-
+    separator("4. Non-Hashable Objects")
 
     print(
         """
-Non-hashable objects:
+        Non-hashable objects:
+        - list
+        - dictionary
+        - set
 
-- list
-- dictionary
-- set
-
-Reason:
-
-They are mutable, so their contents
-can change and hash value cannot remain stable.
+        Reason:
+        They are mutable, so their contents
+        can change and hash value cannot remain stable.
         """
     )
-
-
     try:
-
         numbers = [1,2,3]
-
-        print(
-            hash(numbers)
-        )
-
+        print(hash(numbers))
     except TypeError as error:
-
-        print(
-            "Error:",
-            error
-        )
-
-
+        print("Error:",error)
 
 # ---------------------------------------------------------
 # 5. Hashing with Dictionary
 # ---------------------------------------------------------
 
 def dictionary_hash_example():
-
-    separator(
-        "5. Dictionary Uses Hashing"
-    )
-
-
-    employee = {
-
-        "id":101,
-
-        "name":"Kalid",
-
-        "role":"AI Engineer"
-
-    }
-
-
-    print(
-        employee["name"]
-    )
-
+    separator("5. Dictionary Uses Hashing")
+    employee = {"id":101,"name":"Kalid","role":"AI Engineer"}
+    print(employee["name"])
 
     print(
         """
-Dictionary internally uses hash values
-for fast key lookup.
+        Dictionary internally uses hash values
+        for fast key lookup.
         """
     )
-
-
 
 # ---------------------------------------------------------
 # 6. Hashing with Set
 # ---------------------------------------------------------
 
 def set_hash_example():
-
-    separator(
-        "6. Set Uses Hashing"
-    )
-
-
-    technologies = {
-
-        "Python",
-        "AI",
-        "ML"
-
-    }
-
-
-    technologies.add(
-        "GenAI"
-    )
-
-
-    print(
-        technologies
-    )
-
-
+    separator("6. Set Uses Hashing")
+    technologies = {"Python","AI","ML"}
+    technologies.add("GenAI")
+    print(technologies)
     print(
         """
-Sets use hashing to store
-unique values.
+        Sets use hashing to store
+        unique values.
         """
     )
-
-
 
 # ---------------------------------------------------------
 # 7. Hash Consistency
 # ---------------------------------------------------------
 
 def hash_consistency_example():
-
-    separator(
-        "7. Hash Consistency"
-    )
-
-
+    separator("7. Hash Consistency")
     value = "Python"
-
-
     hash1 = hash(value)
-
     hash2 = hash(value)
-
-
-    print(
-        "Hash 1:",
-        hash1
-    )
-
-
-    print(
-        "Hash 2:",
-        hash2
-    )
-
-
-    print(
-        "Same Hash:",
-        hash1 == hash2
-    )
-
-
+    print("Hash 1:",hash1)
+    print("Hash 2:",hash2)
+    print("Same Hash:",hash1 == hash2)
 
 # ---------------------------------------------------------
 # 8. Hash Collision
 # ---------------------------------------------------------
 
 def hash_collision_example():
-
-    separator(
-        "8. Hash Collision"
-    )
-
-
+    separator("8. Hash Collision")
     print(
         """
 Hash collision occurs when two different
@@ -285,94 +164,42 @@ using equality comparison.
         """
     )
 
-
 # ---------------------------------------------------------
 # 9. Custom Object Hashing
 # ---------------------------------------------------------
 
 class Employee:
-
     def __init__(self, employee_id):
-
         self.employee_id = employee_id
 
-
     def __hash__(self):
-
-        return hash(
-            self.employee_id
-        )
-
+        return hash(self.employee_id)
 
     def __eq__(self, other):
-
-        return (
-            self.employee_id ==
-            other.employee_id
-        )
-
-
+        return (self.employee_id == other.employee_id)
 
 def custom_hash_example():
-
-    separator(
-        "9. Custom Object Hashing"
-    )
-
-
+    separator("9. Custom Object Hashing")
     employee1 = Employee(101)
-
     employee2 = Employee(101)
-
-
-    print(
-        "Employee 1 Hash:",
-        hash(employee1)
-    )
-
-
-    print(
-        "Employee 2 Hash:",
-        hash(employee2)
-    )
-
-
-    print(
-        "Equal:",
-        employee1 == employee2
-    )
-
-
+    print("Employee 1 Hash:",hash(employee1))
+    print("Employee 2 Hash:",hash(employee2))
+    print("Equal:",employee1 == employee2)
 
 # ---------------------------------------------------------
 # 10. Real-World Example
 # ---------------------------------------------------------
 
 def real_world_example():
-
-    separator(
-        "10. Real-World Example - Cache System"
-    )
-
-
+    separator("10. Real-World Example - Cache System")
     cache = {
-
         "user_101":
         "Profile Data",
-
         "document_001":
         "Embedding Vector"
-
     }
-
-
     key = "user_101"
-
-
-    print(
-        cache[key]
-    )
-
+    print(cache[key])
 
     print(
         """
@@ -385,36 +212,21 @@ AI systems use hashing in:
         """
     )
 
-
-
 # ---------------------------------------------------------
 # Main Function
 # ---------------------------------------------------------
 
 def main():
-
     hashing_definition()
-
     hash_function_example()
-
     hashable_objects_example()
-
     non_hashable_objects_example()
-
     dictionary_hash_example()
-
     set_hash_example()
-
     hash_consistency_example()
-
     hash_collision_example()
-
     custom_hash_example()
-
     real_world_example()
 
-
-
 if __name__ == "__main__":
-
     main()

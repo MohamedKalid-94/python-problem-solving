@@ -1,362 +1,117 @@
-# Phase 11 — Python Internals
-# Interview Questions and Answers
+# Interview Questions & Answers - Python Internals
 
----
+## Beginner
 
-# 1. How does Python manage memory?
+### 1. What is a variable in Python?
+A name that refers to an object. The object has the type and value, and the name just points to it.
 
-## Answer:
+### 2. What does `b = a` do for a list?
+It makes `b` another name for the same list. Nothing is copied. A change through one name is visible through the other.
 
-Python manages memory using a private heap space.
+### 3. What is the difference between mutable and immutable objects?
+Mutable objects (list, dict, set) can change in place. Immutable objects (int, str, tuple, frozenset) cannot. "Changing" an immutable creates a new object.
 
-All Python objects and data structures are stored in this heap.
+### 4. What is the difference between `==` and `is`?
+`==` compares values. `is` checks whether both names refer to the same object. Use `is` mainly for `None`.
 
-Python memory management includes:
+### 5. What does `id()` return?
+The identity of an object during its lifetime. In CPython it is the memory address, so it differs between runs.
 
-- Reference counting
-- Garbage collection
-- Memory allocation
-- Memory deallocation
+### 6. What is a shallow copy and what is a deep copy?
+A shallow copy makes a new outer object that shares the inner objects. A deep copy copies everything recursively.
 
-Example:
+### 7. What is the LEGB rule?
+The order Python uses to find a name: Local, Enclosing function, Global, Built-in.
 
-```python
-name = "Python"
+## Intermediate
 
-Python creates a string object in memory and the variable name stores a reference to that object.
-2. What is a Python object?
-Answer:
-Everything in Python is an object.
+### 8. Does Python pass by value or by reference?
+By **object reference**. The function's parameter is a new name for the caller's object. Mutating the object is visible to the caller. Rebinding the parameter is not.
 
-An object contains:
-1. Type
-2. Value
-3. Identity
-Example:
-number = 100
+### 9. What is the mutable default argument bug?
+`def f(x, items=[])` creates the list once when the function is defined, so every call that uses the default shares it. Use `items=None` and create a new list inside.
 
+### 10. Why does `[[0] * 3] * 3` behave badly?
+It creates one inner list and repeats the same reference 3 times. Changing one row changes all. Use `[[0] * 3 for _ in range(3)]`.
 
-Here:
-- Type → int
-- Value → 100
-- Identity → memory address
-Identity can be checked using:
-id(number)
+### 11. What is the difference between `a += [3]` and `a = a + [3]` for a list?
+`+=` extends the same list in place, so aliases see the change. `a + [3]` builds a new list and rebinds `a`, so aliases keep the old list.
 
+### 12. Can an immutable object contain something that changes?
+Yes. In `t = ([1, 2], 3)` the tuple cannot change, but the list inside can. Such a tuple is also not hashable.
 
-3. What is a reference in Python?
-Answer:
-A reference is a connection between a variable and an object.
+### 13. Why must dictionary keys be hashable?
+A dictionary uses `hash(key)` to find the slot and `==` to confirm the key. The hash must not change, so only immutable objects are safe as keys.
 
-Variables do not store values directly. They store references to objects.
+### 14. What is a hash collision and how does a dictionary handle it?
+Two different keys have the same hash (for example `hash(-1) == hash(-2)` in CPython). The dictionary compares the keys with `==` to tell them apart.
 
-Example:
-a = [1,2,3]b = a
+### 15. What are the rules for `__eq__` and `__hash__`?
+Equal objects must have equal hashes, and the hash must be calculated from the same immutable data used by `__eq__`. Return `NotImplemented` from `__eq__` for unsupported types.
 
+### 16. Why is `hash("text")` a bad cache key?
+String hashes are randomized for each process (`PYTHONHASHSEED`), so they change between runs, and two different strings can collide. Use the string itself, or `hashlib.sha256` for a stable digest.
 
-Both variables point to the same list object.
-a is b
+### 17. What do `global` and `nonlocal` do?
+`global` lets a function rebind a module-level name. `nonlocal` lets an inner function rebind a variable of the enclosing function. Reading a variable needs neither.
 
+### 18. What is `UnboundLocalError`?
+Assigning to a name anywhere in a function makes it local for the whole function. Reading it before the assignment raises `UnboundLocalError`, even if a global with the same name exists.
 
-Output:
-True
+## Advanced
 
-4. Is Python pass-by-value or pass-by-reference?
-Answer:
-Python uses pass-by-object-reference (also called pass-by-assignment).
+### 19. How does CPython manage memory?
+Reference counting frees an object as soon as its count reaches 0. A cyclic garbage collector (`gc`) finds and frees groups of objects that only refer to each other. Small objects use a private allocator for speed.
 
-The function receives a reference to the object.
+### 20. What is a reference cycle and why does reference counting miss it?
+Objects that refer to each other (`a.append(b); b.append(a)`). After deleting both names the counts are still above 0, so only the cycle collector can free them.
 
-For mutable objects:
-def update(data):    data.append(100)numbers = [1,2,3]update(numbers)print(numbers)
+### 21. Why does `sys.getrefcount(x)` return one more than expected?
+Passing `x` to the function creates a temporary extra reference.
 
+### 22. Why is `sys.getsizeof` misleading?
+It is shallow. For a list it reports only the list's own memory, not the objects inside. Use `tracemalloc` or add up the contents to measure the real cost.
 
-Output:
-[1,2,3,100]
+### 23. Why is `list.append` O(1) on average?
+A list over-allocates its memory, so most appends use free space. It resizes only now and then, which is amortized O(1).
 
-The original object changes.
+### 24. What does `__slots__` do?
+It replaces the per-instance `__dict__` with fixed slots. Objects use less memory and attribute access is slightly faster, but you cannot add new attributes.
 
-For immutable objects:
-def update(value):    value = value + 10
+### 25. Why does `int("256") is int("256")` print `True` and `int("257") is int("257")` print `False`?
+CPython keeps one cached object for each int from -5 to 256. It is an implementation detail. Never use `is` to compare numbers or strings.
 
+### 26. What is string interning?
+Python can reuse one string object for equal strings (identifier-like literals). `sys.intern(s)` forces it. It saves memory and speeds up comparisons.
 
-A new object is created.
-5. What is the difference between assignment and copy?
-Answer:
-Assignment creates another reference.
+### 27. Why is `x is None` safer than `x == None`?
+A class can define `__eq__` to return `True` for everything, so `== None` can lie. `is` compares identity and cannot be overridden.
 
-Example:
-a = [1,2,3]b = a
+### 28. What is a closure?
+An inner function that keeps access to variables of its enclosing function even after that function has returned. The variables live in cells (`func.__closure__`).
 
+### 29. What is the late-binding closure gotcha?
+`[lambda: i for i in range(3)]` creates three functions that all look up `i` when called, so all return 2. Fix it with a default argument: `lambda i=i: i`.
 
-Both point to the same object.
+### 30. Why is a deep copy more expensive?
+It visits and copies every nested object and keeps a memo of what it copied to handle shared items and cycles. That takes more time and memory than copying only the outer container.
 
-Copy creates a new object.
+### 31. What happens if an object's hash changes while it is in a set?
+The set looks in the wrong slot, so the object seems to be missing (`obj in s` is `False`) even though it is still stored. Hashes must come from immutable data.
 
-Example:
-b = a.copy()
-
-
-Now:
-a is b
-
-
-Output:
-False
-
-6. What is shallow copy?
-Answer:
-Shallow copy creates a new outer object but shares nested objects.
-
-Example:
-import copya = [[1,2]]b = copy.copy(a)
-
-
-Outer list is different.
-
-Nested list is shared.
-
-Changes inside nested objects affect both.
-7. What is deep copy?
-Answer:
-Deep copy creates a completely independent copy.
-
-It copies:
-- Outer object
-- Nested objects
-Example:
-import copyb = copy.deepcopy(a)
-
-
-Changes in b do not affect a.
-8. Difference between shallow copy and deep copy?
-Feature	Shallow Copy	Deep Copy
-Outer object	New	New
-Nested objects	Shared	Copied
-Memory usage	Less	More
-Speed	Faster	Slower
-Method	copy.copy()	copy.deepcopy()
-
-
-9. What are mutable objects?
-Answer:
-Mutable objects can be modified after creation.
-
-Examples:
-- list
-- dictionary
-- set
-- bytearray
-Example:
-numbers = [1,2]numbers.append(3)
-
-
-The same object is modified.
-10. What are immutable objects?
-Answer:
-Immutable objects cannot be modified after creation.
-
-Examples:
-- int
-- float
-- string
-- tuple
-- frozenset
-Example:
-name = "Python"name += " AI"
-
-
-A new object is created.
-11. Why are strings immutable in Python?
-Answer:
-Strings are immutable because it provides:
-- Security
-- Memory optimization
-- Hashing support
-- Thread safety
-Example:
-text = "Python"text[0] = "J"
-
-
-Raises:
-TypeError
-
-12. Difference between == and is?
-Answer:
-== compares values.
-
-is compares object identity.
-
-Example:
-a = [1,2]b = [1,2]
-
-
-Value comparison:
-a == b
-
-
-True
-
-Identity comparison:
-a is b
-
-
-False
-13. What does id() function do?
-Answer:
-id() returns the unique identity of an object.
-
-Example:
-name = "Python"print(id(name))
-
-
-It represents the object's memory identity during its lifetime.
-14. What is hashing?
-Answer:
-Hashing converts an object into a fixed integer value.
-
-Example:
-hash("Python")
-
-
-Hashing is used in:
-- Dictionary keys
-- Sets
-- Caching
-- Fast lookup
-15. Why can lists not be dictionary keys?
-Answer:
-Dictionary keys must be hashable.
-
-Lists are mutable, so their hash value can change.
-
-Example:
-
-Invalid:
-data = {    [1,2]: "value"}
-
-
-Error:
-TypeError: unhashable type: list
-
-16. What objects are hashable?
-Answer:
-Hashable objects:
-- int
-- float
-- string
-- tuple with immutable elements
-- frozenset
-Non-hashable:
-- list
-- dict
-- set
-17. What is namespace in Python?
-Answer:
-A namespace is a container that stores names and their object references.
-
-Types:
-1. Built-in namespace
-2. Global namespace
-3. Local namespace
-4. Enclosing namespace
-18. Explain LEGB rule.
-Answer:
-Python searches variables in this order:
-L → Local
-E → Enclosing
-G → Global
-B → Built-in
-
-Example:
-print(len("Python"))
-
-
-Python finds:
-len()
-
-inside built-in namespace.
-19. What is global keyword?
-Answer:
-global allows modifying global variables inside functions.
-
-Example:
-count = 0def update():    global count    count += 1
-
-
-20. What is nonlocal keyword?
-Answer:
-nonlocal allows modifying variables from enclosing functions.
-
-Example:
-def outer():    value = 10    def inner():        nonlocal value        value += 1
-
-
-21. What is reference counting?
-Answer:
-Reference counting tracks how many references point to an object.
-
-When reference count becomes zero, Python can remove the object.
-
-Example:
-a = [1,2,3]b = adel b
-
-
-The reference count decreases.
-22. What is garbage collection?
-Answer:
-Garbage collection removes unused objects from memory.
-
-Python automatically manages memory cleanup.
-
-It mainly handles cyclic references.
-23. What is object interning?
-Answer:
-Object interning is a memory optimization technique where Python reuses some immutable objects.
-
-Example:
-a = "Python"b = "Python"a is b
-
-
-May return:
-True
-
-24. Why is Python memory management important for AI engineers?
-Answer:
-AI applications handle:
-- Large datasets
-- Embeddings
-- Model objects
-- Documents
-- Vector databases
-Understanding memory helps:
-- Reduce memory usage
-- Avoid unnecessary copies
-- Improve performance
-- Debug hidden reference issues
-25. Real-world Python Internals Example in RAG System
-Question:
-Why is deep copy useful in RAG pipelines?
-Answer:
-During RAG processing, different pipeline stages may modify state.
-
-Example:
-state = {    "documents": [],    "chunks": []}
-
-
-Creating a deep copy allows:
-- Experimenting safely
-- Maintaining original state
-- Avoiding accidental modifications
-Key Interview Takeaways
-Remember:
-- Variables store references, not values.
-- Mutable objects can change.
-- Immutable objects create new objects.
-- is checks identity.
-- == checks equality.
-- Shallow copy shares nested objects.
-- Deep copy creates independent objects.
-- Hashing enables fast lookup.
-- Namespaces control variable visibility.
-- LEGB explains variable resolution.
+### 32. What is `dis` useful for?
+It shows the bytecode CPython runs for a function. It helps you understand costs, such as why `a + b` becomes a `BINARY_OP` instruction.
+
+### 33. How do you find unexpected shared changes in a program?
+Compare identities with `is` or `id()` to see which names point to the same object, then copy at the boundary (`copy.deepcopy` or `[*items]`) so functions do not mutate their inputs.
+
+## Practical Tasks
+
+1. Predict the output of code that shares a list between a function and its caller.
+2. Show the mutable default bug and fix it.
+3. Show a shallow copy leaking a nested change, and fix it with `deepcopy`.
+4. Write a class with correct `__eq__` and `__hash__`, and put duplicates in a set.
+5. Explain why `hash(prompt)` is a bad cache key and write the fix.
+6. Fix `[[0] * 3] * 3`.
+7. Predict `[f() for f in [lambda: i for i in range(3)]]` and fix it.
+8. Measure the memory of a list vs a generator with `tracemalloc`.

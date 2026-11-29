@@ -1,311 +1,78 @@
-# Phase 11 — Python Internals
-
-![Python](https://img.shields.io/badge/Python-3.12-blue)
+# Phase 11 - Python Internals
 
 ## Overview
 
-Python Internals explains how Python works internally when creating, storing, modifying, and managing objects.
+This phase explains what Python does behind the scenes: how names point to objects, why copies surprise people, what hashing does for dictionaries, how scope lookup works, and how memory is managed.
 
-Understanding these concepts helps developers write:
+## What You Will Learn
 
-- Efficient Python code
-- Memory-optimized applications
-- Bug-free backend systems
-- Scalable AI/ML/GenAI applications
+- Names vs objects, `id`, reference counting and the cycle collector
+- What `sys.getsizeof` really measures (and what it does not)
+- How passing arguments works: mutation vs rebinding
+- Assignment vs shallow copy vs deep copy, and when each is right
+- Mutable vs immutable objects and the two classic bugs (mutable default, `[[0] * 3] * 3`)
+- Hashing: why dictionary keys must be hashable, collisions, hash randomization
+- `==` vs `is`, small-int cache and string interning
+- LEGB scope, `global`, `nonlocal`, closures, `UnboundLocalError`, late binding
+- `__slots__`, list over-allocation, bytecode with `dis`, memory measurement with `tracemalloc`
 
-This phase focuses on how Python manages:
+## Folder Structure
 
-- Memory
-- Objects
-- References
-- Copies
-- Mutability
-- Hashing
-- Identity
-- Namespaces
-
----
-
-# Learning Objectives
-
-After completing this phase, you will understand:
-
-- How Python stores objects in memory
-- How variables reference objects
-- Difference between assignment and copying
-- Shallow copy vs deep copy
-- Mutable vs immutable objects
-- How hashing works internally
-- How Python checks object identity
-- How namespaces and scope work
-- How these concepts apply in real-world systems
-
----
-
-# Folder Structure
-
-
-Phase_11_Python_Internals/
-
-│
-├── 01_memory_model_complete.py
-├── 02_references_complete.py
-├── 03_copy_complete.py
-├── 04_deep_copy_complete.py
-├── 05_shallow_copy_complete.py
-├── 06_mutable_objects_complete.py
-├── 07_immutable_objects_complete.py
-├── 08_hashing_complete.py
-├── 09_identity_complete.py
-├── 10_namespaces_complete.py
-│
-├── 11_python_internals_real_world_problems_complete.py
-│
-├── interview_qanda.md
+```
+phase_11_python_internals/
+├── 01_memory_model/
+├── 02_references/
+├── 03_copy/
+├── 04_deep_copy/
+├── 05_shallow_copy/
+├── 06_mutable_objects/
+├── 07_immutable_objects/
+├── 08_hashing/
+├── 09_identity/
+├── 10_namespaces/
+├── 11_python_internals_real_world_problems/
+├── README.md
 ├── notes.md
 ├── practice.md
-└── README.md
+└── interview_qanda.md
+```
 
----
+## Files
 
-# Topics Covered
+| # | Topic | Key idea | Trap shown in the file |
+|---|---|---|---|
+| 01 | Memory model | names point to objects | `getsizeof` is shallow; cycles need `gc` |
+| 02 | References | assignment never copies | rebinding inside a function does not change the caller |
+| 03 | Copy | assignment vs shallow vs deep | nested objects are shared by shallow copies |
+| 04 | Deep copy | copy everything | handles shared items and self-references |
+| 05 | Shallow copy | copy only the outer layer | changing a nested item changes the original; speed measured |
+| 06 | Mutable | change in place | mutable default argument, shared grid rows |
+| 07 | Immutable | cannot change | tuple holding a list is mutable inside and unhashable |
+| 08 | Hashing | hash + `==` find the slot | `hash(-1) == hash(-2)`, random str hashes, mutable hash |
+| 09 | Identity | `is` vs `==` | small-int cache, interning, `== None` can lie |
+| 10 | Namespaces | LEGB lookup | `UnboundLocalError`, late-binding lambdas |
+| 11 | Real world | the bugs in production | `hash()` as cache key, shared config, mutable default |
 
-## 1. Python Memory Model
+## How to Run
 
-Learn:
+```
+cd code/phase_11_python_internals/08_hashing
+python 08_hashing_complete.py
+```
 
-- Python heap memory
-- Objects
-- Type
-- Value
-- Identity
-- Reference counting
-- Garbage collection
+## How to Study Each File
 
-Example:
+1. Read the docstring at the top (the rule in two lines).
+2. Before running, predict what expects.
+3. Run it. Fix any prediction you got wrong and write down why.
+4. Change one value and see which breaks.
+5. Explain the file out loud in 30 seconds.
 
-```python
-number = 100
+## Skills After This Phase
 
-print(id(number))
-
-2. References
-Learn:
-- Variables as references
-- Multiple references
-- Shared objects
-- Reference behavior
-Example:
-a = [1,2,3]b = a
-
-
-Both variables point to the same object.
-3. Copy
-Learn:
-- Assignment copy
-- Object copying
-- Copy methods
-- List copying techniques
-Example:
-new_list = old_list.copy()
-
-
-4. Deep Copy
-Learn:
-- Independent object creation
-- Nested object copying
-- Avoiding shared state
-Example:
-import copybackup = copy.deepcopy(data)
-
-
-Used in:
-- AI pipeline states
-- Configuration management
-- Experiment tracking
-5. Shallow Copy
-Learn:
-- Outer object copying
-- Nested reference sharing
-- Performance differences
-Example:
-import copynew_data = copy.copy(data)
-
-
-6. Mutable Objects
-Objects that can change after creation.
-
-Examples:
-list
-dictionary
-set
-bytearray
-
-Example:
-skills = ["Python"]skills.append("AI")
-
-
-7. Immutable Objects
-Objects that cannot change after creation.
-
-Examples:
-int
-float
-string
-tuple
-frozenset
-
-Example:
-name = "Python"name = name + " AI"
-
-
-A new object is created.
-8. Hashing
-Learn:
-- hash function
-- hashable objects
-- dictionary lookup
-- set operations
-- cache implementation
-Example:
-hash("Python")
-
-
-Used in:
-- Dictionaries
-- Sets
-- Caching systems
-- Fast lookup
-9. Identity
-Learn:
-- id()
-- is operator
-- == vs is
-- Object identity checking
-Example:
-a is b
-
-
-Checks whether both variables point to the same object.
-10. Namespaces
-Learn:
-- Built-in namespace
-- Global namespace
-- Local namespace
-- Enclosing namespace
-- LEGB rule
-- global keyword
-- nonlocal keyword
-Example:
-Local
- ↓
-Enclosing
- ↓
-Global
- ↓
-Built-in
-
-Real-World Problems Covered
-1. Memory Optimization
-Example:
-
-Processing large datasets using generators.
-2. Shared Reference Bugs
-Problem:
-
-Two variables accidentally modify the same object.
-
-Solution:
-
-Use:
-copy.deepcopy()
-
-
-3. AI Configuration Management
-Example:
-
-Managing:
-- LLM configuration
-- Model parameters
-- Experiment settings
-4. RAG Pipeline State Management
-Example:
-
-Managing:
-- Documents
-- Chunks
-- Embeddings
-- Processing status
-5. Hash Based Cache
-Example:
-
-Caching AI responses using prompt hashes.
-
-Flow:
-Prompt
-   |
-   ↓
-Hash Key
-   |
-   ↓
-Cache Lookup
-   |
-   ↓
-Response
-
-How to Run
-Clone repository:
-git clone <repository-url>
-
-Navigate:
-cd Phase_11_Python_Internals
-
-Run any example:
-python 01_memory_model_complete.py
-
-Example:
-python 11_python_internals_real_world_problems_complete.py
-
-Interview Preparation
-Important interview concepts:
-Beginner
-- What is an object?
-- What is memory management?
-- What is object identity?
-- What is a reference?
-Intermediate
-- Mutable vs immutable objects
-- Assignment vs copy
-- Shallow copy vs deep copy
-- Hashable objects
-- Namespace and scope
-Advanced
-- Reference counting
-- Garbage collection
-- Object interning
-- LEGB rule
-- Memory optimization techniques
-AI Engineer Relevance
-Python internals are important for AI engineers because AI applications handle:
-- Large documents
-- Embeddings
-- Vector data
-- Model configurations
-- Pipeline states
-- Cache systems
-Understanding Python internals helps build:
-- Faster RAG systems
-- Memory-efficient ML pipelines
-- Reliable backend services
-- Production-ready GenAI applications
-Skills Gained
-After completing Phase 11:
-
-✅ Understand Python memory model
-✅ Debug reference issues
-✅ Use copy strategies correctly
-✅ Manage mutable state safely
-✅ Understand hashing mechanisms
-✅ Apply identity checks
-✅ Control variable scope
-✅ Write production-quality Python code
+- Predict the output of code that shares, copies or mutates objects
+- Choose between assignment, shallow copy and deep copy
+- Avoid mutable default arguments and shared-row grids
+- Write correct `__eq__` and `__hash__`
+- Explain LEGB, closures and `UnboundLocalError`
+- Explain how CPython frees memory and measure it
