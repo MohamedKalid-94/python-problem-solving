@@ -29,12 +29,10 @@ Concepts Used:
 
 from functools import reduce
 
-
 def separator(title):
     print("\n" + "=" * 70)
     print(title)
     print("=" * 70)
-
 
 # ---------------------------------------------------------
 # 1. Employee Salary Processing
@@ -42,7 +40,6 @@ def separator(title):
 
 def employee_salary_processing():
     separator("1. Employee Salary Processing")
-
     employees = [
         {"name": "John", "salary": 45000},
         {"name": "Alice", "salary": 62000},
@@ -63,14 +60,12 @@ def employee_salary_processing():
     for employee in increased_salary:
         print(employee)
 
-
 # ---------------------------------------------------------
 # 2. Student Result Analysis
 # ---------------------------------------------------------
 
 def student_result_analysis():
     separator("2. Student Result Analysis")
-
     students = [
         {"name": "John", "marks": 85},
         {"name": "Alice", "marks": 42},
@@ -94,7 +89,6 @@ def student_result_analysis():
 
     for rank, student in enumerate(ranking, start=1):
         print(f"{rank}. {student['name']} - {student['marks']}")
-
 
 # ---------------------------------------------------------
 # 3. E-Commerce Order Processing
@@ -122,12 +116,10 @@ def ecommerce_order_processing():
         valid_orders,
         0
     )
-
     print("Valid Orders")
 
     for order in valid_orders:
         print(order)
-
     print("Total Sales:", total_sales)
 
 
@@ -150,7 +142,6 @@ def api_response_processing():
             users
         )
     )
-
     print(user_names)
 
 
@@ -175,7 +166,6 @@ def log_file_analysis():
             logs
         )
     )
-
     print("Errors Found:", len(errors))
 
     for error in errors:
@@ -188,14 +178,7 @@ def log_file_analysis():
 
 def ai_dataset_preprocessing():
     separator("6. AI Dataset Preprocessing")
-
-    dataset = [
-        "python",
-        "machine learning",
-        "artificial intelligence",
-        "rag",
-        "langchain"
-    ]
+    dataset = ["python","machine learning","AI","rag","langchain"]
 
     processed_dataset = list(
         map(
@@ -203,9 +186,7 @@ def ai_dataset_preprocessing():
             dataset
         )
     )
-
     print(processed_dataset)
-
 
 # ---------------------------------------------------------
 # 7. RAG Document Processing Pipeline
@@ -213,7 +194,6 @@ def ai_dataset_preprocessing():
 
 def rag_document_processing():
     separator("7. RAG Document Processing Pipeline")
-
     documents = [
         "Introduction to Python",
         "Machine Learning Basics",
@@ -221,7 +201,6 @@ def rag_document_processing():
         "Large Language Models",
         "Agentic AI Systems"
     ]
-
     document_ids = range(1, len(documents) + 1)
 
     indexed_documents = list(
@@ -232,12 +211,10 @@ def rag_document_processing():
         indexed_documents,
         key=lambda document: len(document[1])
     )
-
     print("Indexed Documents")
 
     for document_id, title in sorted_documents:
         print(f"{document_id}: {title}")
-
 
 # ---------------------------------------------------------
 # Bonus Example
@@ -245,7 +222,6 @@ def rag_document_processing():
 
 def functional_pipeline():
     separator("Bonus: Functional Programming Pipeline")
-
     numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
     result = list(
@@ -257,10 +233,8 @@ def functional_pipeline():
             )
         )
     )
-
     print("Original Numbers :", numbers)
     print("Even Squares     :", result)
-
 
 # ---------------------------------------------------------
 # Main Function
@@ -275,7 +249,6 @@ def main():
     ai_dataset_preprocessing()
     rag_document_processing()
     functional_pipeline()
-
 
 if __name__ == "__main__":
     main()

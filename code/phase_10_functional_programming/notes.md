@@ -1,634 +1,173 @@
-# Phase 10 — Functional Programming
+# Notes - Functional Programming
 
-## Overview
+## Quick Chooser
 
-Functional Programming is a programming paradigm where computation is performed using functions instead of changing program state.
+| I want to... | Use |
+|---|---|
+| change every item | `map` or `[f(x) for x in items]` |
+| keep some items | `filter` or `[x for x in items if cond]` |
+| one value from many | `sum`, `max`, `min`, `" ".join`; `reduce` only when nothing else fits |
+| walk lists together | `zip` |
+| need the index | `enumerate` |
+| is there at least one? | `any` |
+| are they all ok? | `all` |
+| sorted copy | `sorted(items, key=...)` |
 
-Instead of writing loops repeatedly, Python provides built-in functions that make code shorter, cleaner, and easier to maintain.
-
-Functional programming is widely used in:
-
-- Data Processing
-- Backend Development
-- Machine Learning
-- AI/GenAI
-- ETL Pipelines
-- Data Engineering
-
----
-
-# Functional Programming Principles
-
-The main principles are:
-
-- Functions are first-class objects.
-- Functions can be passed as arguments.
-- Functions can return other functions.
-- Prefer immutable data.
-- Avoid unnecessary side effects.
-- Use small reusable functions.
-
----
-
-# 1. map()
-
-## Definition
-
-`map()` applies a function to every element in an iterable.
-
-Syntax
+## 1. map(function, items)
 
 ```python
-map(function, iterable)
+list(map(square, [1, 2, 3]))                 # [1, 4, 9]
+list(map(lambda x, y: x + y, [1, 2], [10, 20]))   # [11, 22]  (one item from each list)
+list(map(int, ["1", "2"]))                   # [1, 2]
 ```
 
-Example
+- Pass the function, do not call it: `map(square, ...)`, not `map(square(), ...)`.
+- It returns a **lazy iterator**. It is used up after one pass:
 
 ```python
-numbers = [1, 2, 3, 4]
-
-squares = map(lambda x: x * x, numbers)
-
-print(list(squares))
+m = map(square, [1, 2, 3])
+list(m)    # [1, 4, 9]
+list(m)    # []   <- already used
 ```
 
-Output
+- A comprehension `[square(n) for n in numbers]` gives the same result and is usually easier to read.
 
-```text
-[1, 4, 9, 16]
-```
-
----
-
-## Multiple Iterables
+## 2. filter(function, items)
 
 ```python
-list1 = [1, 2, 3]
-list2 = [10, 20, 30]
-
-result = map(lambda x, y: x + y, list1, list2)
-
-print(list(result))
+list(filter(lambda n: n > 20, [10, 25, 30]))     # [25, 30]
+list(filter(None, [0, "", None, "AI", [], 5]))   # ['AI', 5]
 ```
 
-Output
+- `filter(None, items)` keeps only **truthy** items. It also removes `0`, `False` and `""`. To remove only `None`, use `filter(lambda x: x is not None, items)`.
+- Lazy and one-use, like `map`.
 
-```text
-[11, 22, 33]
-```
-
----
-
-## Uses
-
-- Data transformation
-- Unit conversion
-- Image preprocessing
-- Text processing
-- AI dataset transformation
-
----
-
-# 2. filter()
-
-## Definition
-
-`filter()` selects elements that satisfy a condition.
-
-Syntax
-
-```python
-filter(function, iterable)
-```
-
-Example
-
-```python
-numbers = [1,2,3,4,5,6]
-
-even = filter(lambda x:x%2==0, numbers)
-
-print(list(even))
-```
-
-Output
-
-```text
-[2,4,6]
-```
-
----
-
-## Uses
-
-- Data validation
-- Removing invalid records
-- Filtering users
-- Selecting AI training samples
-
----
-
-# 3. reduce()
-
-## Definition
-
-`reduce()` combines all elements into one value.
-
-Import
+## 3. reduce(function, items, start)
 
 ```python
 from functools import reduce
+reduce(lambda total, n: total + n, [1, 2, 3], 0)     # ((0+1)+2)+3 = 6
 ```
 
-Syntax
+- It must be imported from `functools`.
+- **Always give a start value.** `reduce(f, [])` without one raises `TypeError`.
+- Real code usually has a clearer tool: `sum`, `max`, `min`, `math.prod`, `" ".join(words)`, `collections.Counter`.
+- Joining strings with `reduce(lambda a, b: a + " " + b, words)` is slower than `" ".join(words)`.
+
+## 4. zip
 
 ```python
-reduce(function, iterable)
+list(zip(["a", "b"], [1, 2]))            # [('a', 1), ('b', 2)]
+dict(zip(keys, values))                  # build a dictionary
+names, marks = zip(*pairs)               # "unzip"
+[list(row) for row in zip(*matrix)]      # transpose a matrix
 ```
 
-Example
+- Stops at the **shortest** input without warning.
+- `zip(a, b, strict=True)` (Python 3.10+) raises `ValueError` if the lengths differ.
+- `itertools.zip_longest(a, b, fillvalue=0)` continues to the longest.
+- `zip(numbers, numbers[1:])` gives neighbouring pairs.
+
+## 5. enumerate
 
 ```python
-from functools import reduce
-
-numbers = [1,2,3,4]
-
-total = reduce(lambda x,y:x+y, numbers)
-
-print(total)
+for index, item in enumerate(items, start=1):
+    ...
 ```
 
-Output
+- Cleaner than `range(len(items))`.
+- `enumerate(data.items())` needs `for i, (key, value) in ...`.
+- `max(enumerate(numbers), key=lambda p: p[1])` gives the index of the maximum.
 
-```text
-10
-```
+## 6. any / all
 
----
+| Call | Meaning | On an empty list |
+|---|---|---|
+| `any(items)` | at least one is truthy | `False` |
+| `all(items)` | every one is truthy | **`True`** |
 
-## Uses
+- They work on truthiness: `all([10, 0])` is `False` because `0` is falsy.
+- Use a **generator expression** `any(x > 2 for x in data)`. It stops at the first `True`. A list `any([x > 2 for x in data])` builds the whole list first.
+- `all(a <= b for a, b in zip(n, n[1:]))` checks that a list is sorted.
+- `all(record.values())` checks that no field is empty.
 
-- Sum
-- Product
-- Maximum
-- Minimum
-- Aggregation
-
----
-
-# 4. zip()
-
-## Definition
-
-`zip()` combines multiple iterables element by element.
-
-Example
+## 7. sorted
 
 ```python
-names = ["John","Alice"]
-marks = [90,95]
-
-result = zip(names, marks)
-
-print(list(result))
-```
-
-Output
-
-```text
-[('John',90),('Alice',95)]
-```
-
----
-
-## Unzipping
-
-```python
-students = [
-    ("John",90),
-    ("Alice",95)
-]
-
-names, marks = zip(*students)
-```
-
----
-
-## Uses
-
-- Combining datasets
-- Creating dictionaries
-- Parallel iteration
-- CSV processing
-
----
-
-# 5. enumerate()
-
-## Definition
-
-Returns index and value together.
-
-Syntax
-
-```python
-enumerate(iterable, start=0)
-```
-
-Example
-
-```python
-languages = ["Python","Java","Go"]
-
-for index, language in enumerate(languages):
-    print(index, language)
-```
-
-Output
-
-```text
-0 Python
-1 Java
-2 Go
-```
-
----
-
-## Uses
-
-- Ranking
-- Menu systems
-- Report generation
-- Data indexing
-
----
-
-# 6. any()
-
-## Definition
-
-Returns True if at least one value is True.
-
-Example
-
-```python
-values = [False, False, True]
-
-print(any(values))
-```
-
-Output
-
-```text
-True
-```
-
----
-
-## Uses
-
-- Permission checking
-- Validation
-- Login systems
-- Feature flags
-
----
-
-# 7. all()
-
-## Definition
-
-Returns True only if every value is True.
-
-Example
-
-```python
-values = [True, True, True]
-
-print(all(values))
-```
-
-Output
-
-```text
-True
-```
-
----
-
-## Uses
-
-- Form validation
-- Student eligibility
-- Input verification
-- Data completeness
-
----
-
-# 8. sorted()
-
-## Definition
-
-Returns a new sorted list.
-
-Example
-
-```python
-numbers = [5,2,8,1]
-
-print(sorted(numbers))
-```
-
-Output
-
-```text
-[1,2,5,8]
-```
-
----
-
-## Reverse Sorting
-
-```python
+sorted(numbers)                       # new list, original unchanged
 sorted(numbers, reverse=True)
+numbers.sort()                        # in place, returns None
+sorted(words, key=str.lower)          # ignore case
+sorted(data.items(), key=lambda p: p[1], reverse=True)   # dict by value
 ```
 
----
+- Works on any iterable and always returns a **list**.
+- **Stable:** items with equal keys keep their original order.
+- Uppercase letters sort before lowercase (`"Cherry" < "apple"`). Use `key=str.lower` to ignore case.
+- Time O(n log n).
 
-## Sorting Dictionaries
-
-```python
-students = [
-    {"name":"John","marks":90},
-    {"name":"Alice","marks":95}
-]
-
-sorted(
-    students,
-    key=lambda x:x["marks"]
-)
-```
-
----
-
-# 9. Key Functions
-
-The `key` parameter defines how sorting or comparison is performed.
-
-Example
+## 8. key functions
 
 ```python
-words = [
-    "Python",
-    "AI",
-    "MachineLearning"
-]
-
 sorted(words, key=len)
+sorted(employees, key=lambda e: (-e["salary"], e["name"]))    # salary high -> low, then name
+min(words, key=len); max(people, key=attrgetter("age"), default=None)
 ```
 
-Output
+- `key` runs once per item and the result decides the order.
+- A **tuple** key sorts by several fields. Use `-value` to reverse a number inside the tuple.
+- `operator.itemgetter("marks")` and `attrgetter("age")` are faster and clearer than lambdas.
+- `default=` stops `min` / `max` from raising on an empty input.
 
-```text
-['AI', 'Python', 'MachineLearning']
-```
+## 9. Higher-Order Functions
 
----
+| Idea | Example |
+|---|---|
+| function as argument | `calculate(add, 10, 5)` |
+| function returned (closure) | `double = multiplier(2)` remembers `factor` |
+| callback | `run_task(callback)` |
+| decorator | `@count_calls` wraps a function and adds behavior |
+| `functools.partial` | `partial(multiply, 5)` fixes the first argument |
+| `functools.lru_cache` | remembers results, `fibonacci(80)` is instant |
 
-## key with min()
+A decorator:
 
 ```python
-min(words, key=len)
+def count_calls(function):
+    @wraps(function)               # keeps __name__ and __doc__
+    def wrapper(*args, **kwargs):
+        wrapper.calls += 1
+        return function(*args, **kwargs)
+    wrapper.calls = 0
+    return wrapper
 ```
 
----
+`@count_calls` above `def greet` means `greet = count_calls(greet)`.
 
-## key with max()
+## 10. Comprehension or map / filter?
 
 ```python
-max(words, key=len)
+[n ** 2 for n in numbers if n % 2 == 0]
+list(map(lambda n: n ** 2, filter(lambda n: n % 2 == 0, numbers)))
 ```
 
----
-
-## Uses
-
-- Salary sorting
-- Student ranking
-- Product sorting
-- Date sorting
-
----
-
-# 10. Higher-Order Functions
-
-## Definition
-
-A higher-order function either:
-
-- Accepts another function as an argument.
-- Returns another function.
-
-Example
-
-```python
-def add(a,b):
-    return a+b
-
-def calculate(operation,a,b):
-    return operation(a,b)
-
-print(calculate(add,5,3))
-```
-
-Output
-
-```text
-8
-```
-
----
-
-## Returning Functions
-
-```python
-def multiplier(n):
-
-    def multiply(x):
-        return x*n
-
-    return multiply
-
-double = multiplier(2)
-
-print(double(10))
-```
-
-Output
-
-```text
-20
-```
-
----
-
-## Benefits
-
-- Code reuse
-- Flexible design
-- Cleaner programs
-- Modular architecture
-
----
-
-# Lazy Evaluation
-
-The following return iterators and generate values only when needed:
-
-- map()
-- filter()
-- zip()
-- enumerate()
-
-Benefits:
-
-- Lower memory usage
-- Faster startup
-- Efficient for large datasets
-
----
-
-# Functional Programming Pipeline
-
-```text
-Raw Data
-    │
-    ▼
-filter()
-    │
-    ▼
-map()
-    │
-    ▼
-sorted()
-    │
-    ▼
-reduce()
-    │
-    ▼
-Final Output
-```
-
-Each function performs one specific task, making the code modular and easy to understand.
-
----
-
-# Real-World Applications
-
-## Data Processing
-
-- Data cleaning
-- CSV processing
-- JSON transformation
-
----
-
-## Backend Development
-
-- API response formatting
-- Validation
-- Request processing
-
----
-
-## Machine Learning
-
-- Feature engineering
-- Data preprocessing
-- Batch processing
-
----
-
-## AI/GenAI
-
-- Text preprocessing
-- Token filtering
-- Embedding preparation
-- RAG document pipelines
-- Prompt processing
-
----
-
-## ETL Pipelines
-
-- Extract data
-- Filter records
-- Transform values
-- Aggregate results
-
----
-
-# Advantages
-
-- Cleaner code
-- Less boilerplate
-- Easy maintenance
-- Better readability
-- Reusable functions
-- Efficient data processing
-- Supports lazy evaluation
-
----
-
-# Limitations
-
-- Can be difficult for beginners.
-- Excessive chaining may reduce readability.
-- Debugging nested functions can be harder.
-- Sometimes simple loops are easier to understand.
-
----
-
-# Best Practices
-
-- Use `map()` for transforming data.
-- Use `filter()` for selecting data.
-- Use `reduce()` only for aggregation.
-- Use `zip()` for parallel iteration.
-- Use `enumerate()` instead of manual indexing.
-- Use `sorted()` with `key` for custom sorting.
-- Keep higher-order functions simple and focused.
-
----
-
-# Summary
-
-| Function | Purpose |
-|----------|---------|
-| `map()` | Transform each element |
-| `filter()` | Select elements |
-| `reduce()` | Aggregate into one value |
-| `zip()` | Combine iterables |
-| `enumerate()` | Index and value |
-| `any()` | At least one True |
-| `all()` | All values True |
-| `sorted()` | Return sorted list |
-| `key` | Custom comparison |
-| Higher-order functions | Accept or return functions |
-
----
-
-# Phase 10 Learning Outcome
-
-After completing this phase, you should be able to:
-
-- Understand functional programming concepts.
-- Use Python's built-in functional tools effectively.
-- Transform and filter data efficiently.
-- Aggregate values using `reduce()`.
-- Work with multiple iterables using `zip()`.
-- Iterate with indexes using `enumerate()`.
-- Validate data using `any()` and `all()`.
-- Perform custom sorting using `key`.
-- Create and use higher-order functions.
-- Apply functional programming in backend development, data engineering, machine learning, and AI/GenAI projects.
+Same result. The comprehension is usually easier to read. Use `map` / `filter` when you already have a named function (`map(int, texts)`), and use a generator expression when the data is large and you want it lazy.
+
+## Complexity
+
+| Tool | Time | Space |
+|---|---|---|
+| `map`, `filter`, `zip`, `enumerate` (lazy) | O(n) | O(1) |
+| `list(map(...))` | O(n) | O(n) |
+| `reduce` | O(n) | O(1) |
+| `any`, `all` | O(n), stop early | O(1) |
+| `sorted` | O(n log n) | O(n) |
+
+## Quick Revision
+
+- `map` / `filter` / `zip` / `enumerate` are lazy and one-use. Wrap in `list()`.
+- `reduce` needs a start value. Prefer `sum`, `max`, `join`.
+- `any([])` is `False`, `all([])` is `True`.
+- `sorted` returns a new list and is stable. `.sort()` returns `None`.
+- `key=` with a tuple sorts by many fields.
+- Closures remember values. Decorators wrap functions. `lru_cache` remembers results.

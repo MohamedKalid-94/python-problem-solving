@@ -1,545 +1,107 @@
-# Phase 10 — Functional Programming
-# Interview Questions & Answers
+# Interview Questions & Answers - Functional Programming
 
----
+## Beginner
 
-# 1. What is Functional Programming?
+### 1. What does `map()` do?
+It applies a function to every item and returns a lazy iterator of the results: `list(map(square, [1, 2, 3]))` is `[1, 4, 9]`.
 
-**Answer:**
+### 2. What does `filter()` do?
+It keeps the items for which the function returns a truthy value. `filter(None, items)` keeps the truthy items.
 
-Functional Programming is a programming paradigm where computation is performed using functions.
+### 3. What does `reduce()` do and where is it?
+It combines all items into one value by applying a two-argument function step by step. It lives in `functools` and must be imported.
 
-Instead of modifying variables repeatedly, functional programming focuses on:
+### 4. What does `zip()` do?
+It walks several iterables together and gives tuples of items at the same position. It stops at the shortest iterable.
 
-- Pure functions
-- Immutable data
-- Function composition
-- Higher-order functions
+### 5. Why use `enumerate()`?
+It gives `(index, item)` pairs, so you do not need `range(len(items))`. `start=1` changes the first number.
 
-Python supports functional programming through built-in functions like:
+### 6. What do `any()` and `all()` return?
+`any` is `True` if at least one item is truthy. `all` is `True` if every item is truthy.
 
-- map()
-- filter()
-- reduce()
-- zip()
-- enumerate()
-- any()
-- all()
+### 7. What is the difference between `sorted()` and `list.sort()`?
+`sorted()` returns a new list and works on any iterable. `.sort()` sorts the list in place and returns `None`.
 
----
+## Intermediate
 
-# 2. What is map()?
+### 8. Why does `list(m)` give `[]` the second time for `m = map(...)`?
+`map`, `filter`, `zip` and `enumerate` return iterators. An iterator is used up after one pass. Store the result in a list if you need it twice.
 
-**Answer:**
+### 9. What does `filter(None, [0, "", None, "AI", False])` return?
+`["AI"]`. `None` as the function means "keep truthy items", so `0`, `""` and `False` are removed too. To remove only `None`, use `lambda x: x is not None`.
 
-`map()` applies a function to every item in an iterable and returns a map object.
+### 10. What happens with `reduce(f, [])`?
+`TypeError: reduce() of empty iterable with no initial value`. Give a start value: `reduce(f, items, 0)`.
 
-Syntax:
+### 11. What do `any([])` and `all([])` return, and why?
+`any([])` is `False` (nothing is true) and `all([])` is `True` ("every item passes" is vacuously true). It can cause bugs like "all students passed" when there are no students.
 
-```python
-map(function, iterable)
-```
+### 12. Why prefer `any(x > 2 for x in data)` over `any([x > 2 for x in data])`?
+The generator version stops at the first `True`. The list version evaluates every item first.
 
-Example:
+### 13. How do you sort by two fields, one descending?
+Use a tuple key and negate the number: `sorted(people, key=lambda p: (-p["salary"], p["name"]))`.
 
-```python
-numbers = [1,2,3]
+### 14. What does "sorting is stable" mean?
+Items with equal keys keep their original relative order. This is why you can sort by one field, then by another.
 
-result = map(lambda x:x*x, numbers)
+### 15. What does `zip(*pairs)` do?
+`*` unpacks the list of pairs into separate arguments, and `zip` regroups them, which "unzips" the data. `zip(*matrix)` transposes a matrix.
 
-print(list(result))
-```
+### 16. What does `zip(strict=True)` do?
+In Python 3.10+, it raises `ValueError` when the iterables have different lengths instead of silently stopping at the shortest.
 
-Output
+### 17. When would you use `reduce` instead of a loop or a built-in?
+Rarely. `sum`, `max`, `min`, `math.prod`, `" ".join` and `Counter` are clearer. Use `reduce` when you combine items with a custom rule that no built-in covers.
 
-```
-[1,4,9]
-```
+## Advanced
 
----
+### 18. What is a higher-order function?
+A function that takes a function as an argument, returns a function, or both: `map`, `sorted(key=...)`, decorators.
 
-# 3. When should you use map()?
+### 19. What is a closure?
+An inner function that remembers variables from the outer function after the outer function has finished. `multiplier(2)` returns a function that still remembers `factor = 2`.
 
-**Answer**
+### 20. How does a decorator work?
+`@decorator` above `def f` means `f = decorator(f)`. The decorator returns a wrapper that runs extra code around the original function.
 
-Use map() when every element needs to be transformed.
+### 21. Why use `functools.wraps` inside a decorator?
+It copies the original function's `__name__` and `__doc__` onto the wrapper. Without it, every decorated function looks like `wrapper`, which breaks debugging and documentation.
 
-Examples
+### 22. What does `functools.partial` do?
+It fixes some arguments of a function and returns a new function: `partial(multiply, 5)` is a function that multiplies by 5.
 
-- Convert strings to integers
-- Convert Celsius to Fahrenheit
-- Calculate GST
-- Image preprocessing
-- AI dataset transformation
+### 23. What does `lru_cache` do?
+It remembers the results of a function for given arguments, so repeated calls are instant. It makes the recursive Fibonacci O(n).
 
----
+### 24. Why is `reduce(lambda a, b: a + " " + b, words)` slow for big lists?
+Each `+` creates a new string, so the work grows as O(n²). `" ".join(words)` builds the result once in O(n).
 
-# 4. What is filter()?
+### 25. `itemgetter("marks")` vs `lambda s: s["marks"]`?
+Same result. `itemgetter` is implemented in C, so it is a little faster, and it is easier to read.
 
-**Answer**
+### 26. Comprehension or `map` / `filter`?
+Prefer a comprehension when you need a lambda, because it is easier to read. Use `map` / `filter` when you already have a named function. Use a generator expression for large data.
 
-`filter()` selects elements that satisfy a condition.
+### 27. What does `key=` run once per item mean for performance?
+Python computes `key(item)` once per item (not once per comparison), then sorts by those values. A slow key function is called only n times.
 
-Syntax
+### 28. How would you process a huge file without loading it into memory?
+Chain lazy tools or generator expressions: `sum(1 for line in file if line.startswith("ERROR"))`. Each line is processed and discarded.
 
-```python
-filter(function, iterable)
-```
+### 29. Write a pure function and explain why it matters.
+A pure function returns the same output for the same input and changes nothing outside itself: `def add_tax(price): return price * 1.18`. It is easy to test and safe to use with `map`.
 
-Example
+### 30. What is wrong with a lambda that changes an outside list inside `map`?
+`map` is lazy, so the side effects may not happen until you consume it, and the order is unclear. Use a normal `for` loop for side effects.
 
-```python
-numbers = [1,2,3,4]
+## Practical Tasks
 
-result = filter(lambda x:x%2==0, numbers)
-
-print(list(result))
-```
-
-Output
-
-```
-[2,4]
-```
-
----
-
-# 5. Difference between map() and filter()
-
-| map() | filter() |
-|--------|-----------|
-| Transforms data | Filters data |
-| Returns all elements | Returns selected elements |
-| Applies function | Applies condition |
-
----
-
-# 6. What is reduce()?
-
-**Answer**
-
-`reduce()` combines all elements into a single value.
-
-It is available in:
-
-```python
-from functools import reduce
-```
-
-Example
-
-```python
-from functools import reduce
-
-numbers = [1,2,3,4]
-
-total = reduce(lambda x,y:x+y, numbers)
-```
-
-Output
-
-```
-10
-```
-
----
-
-# 7. Why is reduce() inside functools?
-
-**Answer**
-
-Because reduce() is used less frequently than map() and filter().
-
-Python moved it to functools to keep the built-in namespace smaller.
-
----
-
-# 8. What is zip()?
-
-**Answer**
-
-zip() combines multiple iterables element by element.
-
-Example
-
-```python
-names = ["John","Alice"]
-
-marks = [90,95]
-
-print(list(zip(names, marks)))
-```
-
-Output
-
-```
-[('John',90),('Alice',95)]
-```
-
----
-
-# 9. What happens if zip() receives different length iterables?
-
-**Answer**
-
-zip() stops when the shortest iterable ends.
-
-Example
-
-```python
-zip([1,2,3],[10,20])
-```
-
-Output
-
-```
-[(1,10),(2,20)]
-```
-
----
-
-# 10. What is enumerate()?
-
-**Answer**
-
-enumerate() returns both index and value.
-
-Example
-
-```python
-languages = ["Python","Java"]
-
-for index, value in enumerate(languages):
-    print(index, value)
-```
-
----
-
-# 11. Why use enumerate() instead of range()?
-
-**Answer**
-
-enumerate()
-
-- Cleaner
-- Readable
-- No manual indexing
-- Less error-prone
-
----
-
-# 12. What is any()?
-
-**Answer**
-
-Returns True if at least one element is True.
-
-Example
-
-```python
-values = [False, False, True]
-
-print(any(values))
-```
-
-Output
-
-```
-True
-```
-
----
-
-# 13. What is all()?
-
-**Answer**
-
-Returns True only if every element is True.
-
-Example
-
-```python
-values = [True,True,False]
-
-print(all(values))
-```
-
-Output
-
-```
-False
-```
-
----
-
-# 14. Difference between any() and all()
-
-| any() | all() |
-|--------|--------|
-| One True is enough | Every value must be True |
-| Logical OR | Logical AND |
-
----
-
-# 15. What is sorted()?
-
-**Answer**
-
-sorted() returns a new sorted list.
-
-Original data remains unchanged.
-
-Example
-
-```python
-numbers = [4,2,8]
-
-print(sorted(numbers))
-```
-
----
-
-# 16. Difference between sorted() and sort()
-
-| sorted() | sort() |
-|-----------|---------|
-| Returns new list | Modifies original list |
-| Works on iterable | Works only on list |
-
----
-
-# 17. What is key in sorted()?
-
-**Answer**
-
-The key function determines how sorting happens.
-
-Example
-
-```python
-words = ["Python","AI","MachineLearning"]
-
-sorted(words, key=len)
-```
-
-Sorts according to string length.
-
----
-
-# 18. Where else is key used?
-
-Used in
-
-- sorted()
-- min()
-- max()
-
----
-
-# 19. What are Higher-Order Functions?
-
-**Answer**
-
-Higher-order functions either
-
-- accept another function
-- return another function
-
-Example
-
-```python
-def calculate(operation,a,b):
-
-    return operation(a,b)
-```
-
----
-
-# 20. Give examples of Higher-Order Functions.
-
-Examples
-
-- map()
-- filter()
-- reduce()
-- sorted()
-- min()
-- max()
-
----
-
-# 21. What is a callback function?
-
-**Answer**
-
-A callback is a function passed into another function.
-
-Example
-
-```python
-def finished():
-
-    print("Done")
-
-def process(callback):
-
-    callback()
-```
-
----
-
-# 22. Why are lambda functions commonly used with map()?
-
-Because they are
-
-- Short
-- Anonymous
-- Readable
-- Useful for simple transformations
-
-Example
-
-```python
-map(lambda x:x*x, numbers)
-```
-
----
-
-# 23. Can map() take multiple iterables?
-
-Yes.
-
-Example
-
-```python
-list(map(lambda x,y:x+y,[1,2],[10,20]))
-```
-
-Output
-
-```
-[11,22]
-```
-
----
-
-# 24. Is map() lazy?
-
-Yes.
-
-map() returns an iterator.
-
-Data is generated only when needed.
-
----
-
-# 25. Is filter() lazy?
-
-Yes.
-
-filter() returns an iterator.
-
----
-
-# 26. Is zip() lazy?
-
-Yes.
-
-zip() also returns an iterator.
-
----
-
-# 27. Is enumerate() lazy?
-
-Yes.
-
-enumerate() returns an iterator.
-
----
-
-# 28. Advantages of Functional Programming
-
-- Cleaner code
-- Less repetition
-- Easy testing
-- Better readability
-- Memory efficient
-- Works well with iterators
-- Suitable for pipelines
-
----
-
-# 29. Real-world uses of Functional Programming
-
-- Data cleaning
-- ETL pipelines
-- CSV processing
-- API response processing
-- Log analysis
-- Machine Learning preprocessing
-- AI dataset preparation
-- RAG document chunking
-- Feature engineering
-
----
-
-# 30. Explain a Functional Programming pipeline.
-
-Example
-
-```
-Raw Data
-     │
-     ▼
-filter()
-     │
-     ▼
-map()
-     │
-     ▼
-sorted()
-     │
-     ▼
-reduce()
-     │
-     ▼
-Final Result
-```
-
-Each function performs one specific task, making the code modular, readable, and easy to maintain.
-
----
-
-# Quick Revision
-
-| Function | Purpose |
-|----------|---------|
-| map() | Transform data |
-| filter() | Select data |
-| reduce() | Combine data |
-| zip() | Combine iterables |
-| enumerate() | Index + Value |
-| any() | At least one True |
-| all() | All True |
-| sorted() | Return sorted list |
-| key | Custom sorting |
-| Higher-order function | Accepts/returns functions |
-
----
-
-# AI/GenAI Interview Applications
-
-Functional programming is widely used in:
-
-- Data preprocessing pipelines
-- Feature engineering
-- Text cleaning
-- Batch processing
-- LLM input transformation
-- RAG document chunking
-- Embedding generation pipelines
-- API response processing
-- Log analytics
-- Streaming data processing
-
-Understanding these concepts helps in writing clean, efficient, and scalable Python code for AI, Machine Learning, and Generative AI applications.
+1. Return the names of employees earning above average, highest salary first.
+2. Remove `None` values without removing `0`.
+3. Show the lazy-iterator trap and fix it.
+4. Write a decorator that counts calls and keeps the function name.
+5. Sort records by salary descending, then name ascending.
+6. Check whether a list is sorted using `all` and `zip`.
+7. Combine two lists into a dictionary and detect a length mismatch.

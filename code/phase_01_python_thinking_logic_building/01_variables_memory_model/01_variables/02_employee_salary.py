@@ -4,7 +4,6 @@ Concept: Store values and perform calculations.
 """
 
 employee_name = "John"
-
 basic_salary = 50000
 hra = 10000
 allowance = 5000

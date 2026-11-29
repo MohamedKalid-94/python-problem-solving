@@ -1,245 +1,125 @@
-# Phase 1 - Python Variables & Memory Model
+# Topic 01 - Variables & Memory Model
 
 ## Overview
 
-This phase builds the foundation of Python programming.
+This topic builds the foundation of Python: how variables, objects, references and memory actually work. Everything later (loops, functions, OOP, algorithms) depends on this mental model.
 
-Before learning advanced topics like loops, functions, OOP, and problem-solving patterns, it is important to understand how Python stores data, manages variables, and handles objects in memory.
+## What You Will Learn
 
-In this phase, we learn:
+- Variables as names that refer to objects
+- Object references and shared objects
+- Assignment, multiple assignment and unpacking
+- Dynamic typing
+- Mutable vs immutable objects
+- Copy vs reference
+- Object identity with `id()`, `==` and `is`
+- Reference counting and garbage collection
 
-- How variables work
-- How objects are stored in memory
-- How references work
-- How assignment works
-- How Python handles different data types
-- Difference between mutable and immutable objects
-- Object identity
-- Basic garbage collection concepts
+## Learning Flow
 
+Variables → Object References → Assignment → Dynamic Typing → Mutable vs Immutable → Memory Concepts → Object Identity → Garbage Collection
 
----
+## Folder Structure
 
-# Learning Objectives
-
-By completing this phase, you will understand:
-✅ Variables and values
-✅ Object references
-✅ Variable assignment
-✅ Dynamic typing
-✅ Mutable vs Immutable objects
-✅ Memory behavior
-✅ Object identity using id()
-✅ Basic garbage collection
-
-
----
-
-# Phase Learning Flow
-
-Variables
-↓
-Object References
-↓
-Assignment
-↓
-Dynamic Typing
-↓
-Mutable vs Immutable
-↓
-Memory Concepts
-↓
-Object Identity
-↓
-Garbage Collection
-
----
-
-# Folder Structure
-
-phase_01/
-│
+```
+01_variables_memory_model/
 ├── 01_variables/
-│
 ├── 02_object_references/
-│
 ├── 03_assignment/
-│
 ├── 04_dynamic_typing/
-│
 ├── 05_mutable_vs_immutable/
-│
 ├── 06_memory_concepts/
-│
 ├── 07_object_identity/
-│
-└── 08_garbage_collection/
+├── 08_garbage_collection/
+├── README.md
+├── notes.md
+├── practice.md
+└── interview_questions.md
+```
 
+## Steps
 
----
-
-# Step 1 - Variables
-
-Folder:
-
-01_variables/
-
-
-## Concepts Covered
-
-- Creating variables
-- Variable naming
-- Storing values
-- Using variables in calculations
-
-
-## Real World Examples
-
-- Student information
-- Employee salary
-- Rectangle calculation
-- Circle area calculation
-
-
-## Key Understanding
-
-Variables are names that refer to objects stored in memory.
-
-
-Example:
+### 1. Variables (`01_variables/`)
+Files: student info, employee salary, rectangle area, circle area.
+Key idea: a variable is a name that refers to an object.
 
 ```python
-student_name = "Kalid"
+student_name = "Kalid"   # the name student_name refers to a str object
+```
 
-Python creates an object "Kalid" and the variable points to that object.
-Step 2 - Object References
-Folder:
+### 2. Object References (`02_object_references/`)
+Files: shared shopping cart, team members, bank account, reference vs copy.
+Key idea: mutating an object through one name is visible through every name that refers to it.
 
-02_object_references/
+```python
+cart_1 = cart
+cart_2 = cart            # one list, three names
+```
 
-Concepts Covered
-- Variables store references
-- Multiple variables can point to the same object
-- Shared object behavior
-Key Understanding
-Example:
-cart_1 = cartcart_2 = cart
+### 3. Assignment (`03_assignment/`)
+Files: swap numbers, multiple assignment, tuple unpacking, reassignment.
 
+```python
+a, b = b, a              # swap in one statement
+x = y = 0                # chained assignment
+name, age = ("Kalid", 28)
+first, *rest = [1, 2, 3, 4]
+```
 
-Both variables refer to the same object.
+### 4. Dynamic Typing (`04_dynamic_typing/`)
+Files: change data type, type checking, type conversion, user input conversion.
+Key idea: types belong to objects, not names. A name can be rebound to an object of any type.
 
-Changing one reference affects the same object.
-Step 3 - Assignment
-Folder:
-03_assignment/
+### 5. Mutable vs Immutable (`05_mutable_vs_immutable/`)
+Files: list, string, tuple, dictionary, copy vs reference.
+- Mutable: list, dict, set
+- Immutable: int, float, str, tuple, bool
 
-Concepts Covered
-- Simple assignment
-- Multiple assignment
-- Tuple unpacking
-- Variable reassignment
-Examples
-a = 10x, y = 10, 20name, age = ("Kalid", 28)
+### 6. Memory Concepts (`06_memory_concepts/`)
+Files: same reference, list copy, integer memory, string memory, memory visualization.
 
+```
+Reference:  name_a ─┐
+                    ├──► [one object]
+            name_b ─┘
 
-Step 4 - Dynamic Typing
-Folder:
-04_dynamic_typing/
+Copy:       name_a ───► [object 1]
+            name_b ───► [object 2]
+```
 
-Concepts Covered
-- Python variables do not have fixed types
-- Object types
-- Type checking
-- Type conversion
-Example:
-value = 100value = "Python"
+### 7. Object Identity (`07_object_identity/`)
+Files: `id()`, `is` vs `==`, identity examples, identity practice.
+- `==` compares values
+- `is` compares identity (same object)
 
+### 8. Garbage Collection (`08_garbage_collection/`)
+Files: reference counting, `del`, `gc` module, `gc.collect()`.
+- CPython frees an object when its reference count reaches 0.
+- The cyclic garbage collector handles reference cycles.
 
-The same variable can reference different object types.
-Step 5 - Mutable vs Immutable
-Folder:
-05_mutable_vs_immutable/
+## How to Run
 
-Mutable Objects
-Objects that can be changed after creation.
+From the repository root:
 
-Examples:
-- List
-- Dictionary
-Example:
-numbers.append(10)
+```
+python code/phase_01_python_thinking_logic_building/01_variables_memory_model/01_variables/01_student_info.py
+```
 
+Or `cd` into the topic folder and run:
 
-Immutable Objects
-Objects that cannot be changed after creation.
-
-Examples:
-- Integer
-- String
-- Tuple
-Example:
-name = name + " Python"
-
-
-A new object is created.
-Step 6 - Memory Concepts
-Folder:
-06_memory_concepts/
-
-Concepts Covered
-- Same reference
-- Copying objects
-- Immutable object behavior
-- Memory identity
-Key Understanding:
-
-Reference:
-variable → object
-
-Copy:
-variable → new object
-
-Step 7 - Object Identity
-Folder:
-07_object_identity/
-
-Concepts Covered
-- id()
-- Identity comparison
-- Difference between == and is
-Comparison
-Value comparison:
-==
-
-
-Checks whether values are equal.
-
-Identity comparison:
-is
-
-
-Checks whether both variables point to the same object.
-Step 8 - Garbage Collection
-Folder:
-
-08_garbage_collection/
-
-Concepts Covered
-- Reference counting
-- del keyword
-- gc module
-- Memory cleanup
-
-How to Run
-Navigate to any file:
-Example:
+```
 python 01_variables/01_student_info.py
+```
 
-Skills Developed
-After completing Phase 1, you can:
-✅ Understand Python variable behavior
-✅ Predict object reference behavior
-✅ Identify mutable and immutable objects
-✅ Understand memory concepts
-✅ Debug reference-related issues
-✅ Explain Python memory management in interviews
+## Notes
+
+- `id()` values are different on every run. Do not hard-code them.
+- Never use `is` to compare values (use `==`). The one correct use is `is None`.
+
+## Skills After This Topic
+
+- Predict the output of code that shares or copies objects
+- Tell mutation apart from rebinding
+- Identify mutable and immutable objects
+- Debug reference-related bugs
+- Explain Python memory management in interviews
