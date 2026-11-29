@@ -131,22 +131,23 @@ class Account:
     def __init__(self, account_number, balance):
         self.account_number = account_number
         self.balance = balance
+
     def display(self):
         print("Account Number:", self.account_number)
         print("Balance:", self.balance)
-
 
 class SavingsAccount(Account):
     def __init__(self, account_number, balance, interest_rate):
         super().__init__(account_number, balance)
         self.interest_rate = interest_rate
+
     def calculate_interest(self):
         interest = self.balance * self.interest_rate / 100
         print("Interest:", interest)
+
     def display(self):
         super().display()
         print("Interest Rate:", self.interest_rate, "%")
-
 
 def real_world_example():
     separator("6. Real-World Banking System")

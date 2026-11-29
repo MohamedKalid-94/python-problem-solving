@@ -14,7 +14,6 @@ Covered:
 =========================================================
 """
 
-
 def separator(title):
     print("\n" + "=" * 60)
     print(title)
@@ -41,11 +40,9 @@ class Student:
 
 def instance_method_example():
     separator("1. Instance Methods")
-
     student = Student("Kalid", 82)
     student.display()
     student.is_pass()
-
 
 # ---------------------------------------------------------
 # Multiple Objects Calling Methods
@@ -62,14 +59,11 @@ class Employee:
 
 def multiple_objects_example():
     separator("2. Multiple Objects")
-
     employee1 = Employee("Alice", 65000)
     employee2 = Employee("Bob", 72000)
-
     employee1.display()
     print("-" * 30)
     employee2.display()
-
 
 # ---------------------------------------------------------
 # Class Methods
@@ -77,16 +71,13 @@ def multiple_objects_example():
 
 class Company:
     company_name = "AI Solutions"
-
     @classmethod
     def display_company(cls):
         print("Company:", cls.company_name)
 
 def class_method_example():
     separator("3. Class Method")
-
     Company.display_company()
-
 
 # ---------------------------------------------------------
 # Static Methods
@@ -96,14 +87,12 @@ class Calculator:
     @staticmethod
     def add(a, b):
         return a + b
-
     @staticmethod
     def multiply(a, b):
         return a * b
 
 def static_method_example():
     separator("4. Static Method")
-
     print("Addition:", Calculator.add(10, 20))
     print("Multiplication:", Calculator.multiply(10, 20))
 
@@ -131,12 +120,9 @@ class BankAccount:
         print("Account Holder:", self.account_holder)
         print("Balance:", self.balance)
 
-
 def object_interaction_example():
     separator("5. Object Interaction")
-
     account = BankAccount("Kalid", 10000)
-
     account.display_balance()
     account.deposit(2500)
     account.withdraw(3000)
@@ -166,7 +152,6 @@ class ShoppingCart:
 
 def real_world_example():
     separator("6. Real-World Shopping Cart")
-
     cart = ShoppingCart()
     cart.add_item("Laptop")
     cart.add_item("Mouse")
@@ -174,7 +159,6 @@ def real_world_example():
     cart.display_cart()
     cart.remove_item("Mouse")
     cart.display_cart()
-
 
 def main():
     instance_method_example()

@@ -1,481 +1,108 @@
-# Phase 8 — Object-Oriented Programming (OOP)
-# Interview Questions and Answers
+# Interview Questions & Answers - Object-Oriented Programming
 
----
+## Beginner
 
-## 1. What is Object-Oriented Programming (OOP)?
+### 1. What is a class and what is an object?
+A class is a blueprint that defines attributes and methods. An object (instance) is one thing created from it, such as `Student("Kalid", 25)`.
 
-Object-Oriented Programming (OOP) is a programming paradigm that organizes code into objects. Objects contain both data (attributes) and behavior (methods), making code reusable, modular, and easier to maintain.
+### 2. What is `self`?
+The first parameter of an instance method. It refers to the object the method is called on. `student.display()` is the same as `Student.display(student)`.
 
----
+### 3. What does `__init__` do?
+It runs when an object is created and sets up its attributes. It returns `None`.
 
-## 2. What are the four pillars of OOP?
+### 4. What is the difference between a class attribute and an instance attribute?
+A class attribute (`school_name`) is shared by all objects. An instance attribute (`self.name`) belongs to one object.
 
-- Encapsulation
-- Inheritance
-- Polymorphism
-- Abstraction
+### 5. What is the difference between instance, class and static methods?
+An instance method gets `self` and works with one object. A class method (`@classmethod`) gets `cls` and works with the class. A static method (`@staticmethod`) gets neither and is a helper inside the class.
 
----
+### 6. What are the four pillars of OOP?
+Encapsulation, abstraction, inheritance and polymorphism.
 
-## 3. What is a class?
+### 7. What is inheritance?
+A child class gets the attributes and methods of a parent class and can add or change them. Example: `Dog(Animal)`.
 
-A class is a blueprint for creating objects. It defines the properties and behaviors that objects will have.
+## Intermediate
 
-Example:
+### 8. What is method overriding?
+A child class defines a method with the same name as the parent's, so the child's version is used. Example: `Manager.work` replaces `Employee.work`.
 
-```python
-class Student:
-    pass
-```
+### 9. What does `super()` do?
+It gives access to the parent class. `super().__init__(name)` runs the parent's constructor, and `super().display()` runs the parent's `display` before adding more.
 
----
+### 10. What are single, multilevel and multiple inheritance?
+Single: one parent (`Dog(Animal)`). Multilevel: a chain (`Vehicle` → `Car` → `SportsCar`). Multiple: several parents (`Smartphone(Camera, MusicPlayer)`).
 
-## 4. What is an object?
+### 11. What is the MRO?
+The method resolution order: the order in which Python searches classes for a method. See it with `Class.__mro__`. In multiple inheritance Python searches the parents from left to right.
 
-An object is an instance of a class.
+### 12. What is polymorphism?
+The same call works on different objects, each behaving in its own way: `animal.sound()` for `Dog` and `Cat`, or `process_payment(method, amount)` with any payment class.
 
-Example:
+### 13. What is duck typing?
+If an object has the method you call, it works, whatever its class. `Bird` and `Fish` both have `move()` and need no common parent.
 
-```python
-student = Student()
-```
+### 14. What is encapsulation and how does Python do it?
+Keeping data safe behind rules. Python uses conventions: `name` public, `_name` internal ("protected"), `__name` name-mangled ("private"). `@property` adds validation.
 
----
+### 15. Is `__balance` really private?
+No. Python renames it to `_BankAccount__balance`, so `account._BankAccount__balance` still works. It prevents accidents, not access.
 
-## 5. What is the difference between a class and an object?
+### 16. What is an abstract class?
+A class that cannot be instantiated and declares methods that children must implement (`ABC` with `@abstractmethod`). `Shape()` raises `TypeError`.
 
-| Class | Object |
-|-------|--------|
-| Blueprint | Instance |
-| Logical entity | Physical entity |
-| Created once | Multiple objects can be created |
+### 17. What do `__str__` and `__repr__` do?
+`__str__` gives readable text for users (`print(obj)`). `__repr__` gives an unambiguous text for developers, ideally code that recreates the object (`Product('Laptop', 75000)`).
 
----
+## Advanced
 
-## 6. What is an attribute?
+### 18. What is the problem with a mutable default argument in a constructor?
+`def __init__(self, items=[])` creates the default list once, so all objects share it. Use `items=None` and create a new list inside.
 
-An attribute is a variable that belongs to a class or object.
+### 19. What is the trap of a mutable class attribute?
+`items = []` at class level is shared by every object. Create mutable data in `__init__` with `self.items = []`.
 
-Example:
+### 20. Why does defining `__eq__` make an object unhashable?
+When you define `__eq__` without `__hash__`, Python sets `__hash__` to `None`, because equal objects must have equal hashes. You then cannot use the object in a set or as a dict key until you define `__hash__` from the same field (for example `emp_id`).
 
-```python
-self.name
-```
+### 21. What should `__eq__` do when `other` is a different type?
+Return `NotImplemented`. Accessing `other.username` on an int raises `AttributeError`.
 
----
+### 22. How would you make `sum()` work on your own class?
+Implement `__add__` and `__radd__`. `sum()` starts from `0`, so it evaluates `0 + obj`, which calls `obj.__radd__(0)`.
 
-## 7. What is a method?
+### 23. Why is `ATMAccount.withdraw(-500)` dangerous?
+`-500 <= balance` is true, so `balance -= -500` increases the balance. Always reject amounts `<= 0` and raise an error for invalid input instead of ignoring it.
 
-A method is a function defined inside a class.
+### 24. What is the Pythonic alternative to getters and setters?
+`@property` with an optional `@name.setter`. Callers use plain attribute syntax (`product.price = 80000`) while your code validates the value.
 
-Example:
+### 25. What is a dataclass?
+A decorator that generates `__init__`, `__repr__` and `__eq__` from annotated fields. Use `field(default_factory=list)` for mutable defaults, `order=True` for sorting, `frozen=True` for immutable and hashable objects.
 
-```python
-def display(self):
-    print(self.name)
-```
+### 26. Why can't a dataclass field be `items: list = []`?
+A mutable default would be shared by all instances. Dataclasses raise `ValueError` and require `field(default_factory=list)`.
 
----
+### 27. When would you use composition instead of inheritance?
+For a "has-a" relation. An `Employee` has an `Address` (the dataclass in file 10). Composition is more flexible and avoids deep class hierarchies.
 
-## 8. What is `self`?
+### 28. What is the diamond problem?
+Two parents inherit from the same base class, and a child inherits from both. Python solves it with a linear MRO (C3), and cooperative `super()` calls run each class once.
 
-`self` refers to the current object of the class.
+### 29. Why should methods return values instead of printing?
+Returned values can be tested, reused and combined. A method that only prints (like `calculate_interest` and `area` in the examples) cannot be used in another calculation or checked with `assert`.
 
----
+### 30. How would you improve the `EmployeeManagementSystem` class?
+Reject duplicate `emp_id`s, store employees in a dictionary by ID, return results from `search_employee`, add `remove_employee`, and validate salaries.
 
-## 9. What is a constructor?
+## Practical Tasks
 
-A constructor initializes an object automatically when it is created.
-
-Python uses:
-
-```python
-__init__()
-```
-
----
-
-## 10. Can a class have multiple constructors?
-
-Python does not support multiple constructors directly.
-
-Instead, use:
-
-- Default arguments
-- Class methods
-- Variable-length arguments (`*args`, `**kwargs`)
-
----
-
-## 11. What is inheritance?
-
-Inheritance allows one class to acquire the properties and methods of another class.
-
----
-
-## 12. Why is inheritance used?
-
-- Code reuse
-- Easier maintenance
-- Better organization
-- Extensibility
-
----
-
-## 13. Types of inheritance in Python
-
-- Single
-- Multiple
-- Multilevel
-- Hierarchical
-
----
-
-## 14. What is method overriding?
-
-When a child class provides its own implementation of a parent class method.
-
----
-
-## 15. What is `super()`?
-
-`super()` is used to access methods or constructors of the parent class.
-
-Example:
-
-```python
-super().__init__(name)
-```
-
----
-
-## 16. What is polymorphism?
-
-Polymorphism means one interface with multiple implementations.
-
----
-
-## 17. Types of polymorphism
-
-- Method overriding
-- Duck typing
-- Operator overloading
-
----
-
-## 18. What is duck typing?
-
-If an object behaves like the expected object, Python accepts it regardless of its actual type.
-
----
-
-## 19. What is encapsulation?
-
-Encapsulation means wrapping data and methods into a single unit while restricting direct access to data.
-
----
-
-## 20. What are public members?
-
-Public members can be accessed from anywhere.
-
-Example:
-
-```python
-self.name
-```
-
----
-
-## 21. What are protected members?
-
-Protected members use a single underscore.
-
-Example:
-
-```python
-self._salary
-```
-
-By convention, they should only be accessed inside the class and subclasses.
-
----
-
-## 22. What are private members?
-
-Private members use double underscores.
-
-Example:
-
-```python
-self.__balance
-```
-
-They cannot be accessed directly outside the class.
-
----
-
-## 23. Why use getter and setter methods?
-
-They provide controlled access to private data and allow validation before updating values.
-
----
-
-## 24. What is abstraction?
-
-Abstraction hides implementation details and exposes only essential functionality.
-
----
-
-## 25. Which module supports abstraction?
-
-```python
-abc
-```
-
----
-
-## 26. What is an abstract class?
-
-An abstract class cannot be instantiated directly.
-
-It serves as a blueprint for child classes.
-
----
-
-## 27. What is an abstract method?
-
-An abstract method has no implementation in the parent class and must be implemented by child classes.
-
----
-
-## 28. What are magic methods?
-
-Magic methods are special methods surrounded by double underscores.
-
-Example:
-
-```python
-__init__()
-__str__()
-__len__()
-__add__()
-__eq__()
-```
-
----
-
-## 29. What does `__init__()` do?
-
-Automatically initializes object attributes.
-
----
-
-## 30. What does `__str__()` do?
-
-Returns a user-friendly string representation of an object.
-
----
-
-## 31. What does `__repr__()` do?
-
-Returns an unambiguous representation of an object, mainly for debugging.
-
----
-
-## 32. What does `__len__()` do?
-
-Defines the behavior of the built-in `len()` function.
-
----
-
-## 33. What does `__add__()` do?
-
-Overloads the `+` operator for custom objects.
-
----
-
-## 34. What does `__eq__()` do?
-
-Defines how two objects are compared using `==`.
-
----
-
-## 35. What is operator overloading?
-
-Giving special meaning to operators for user-defined objects using magic methods.
-
----
-
-## 36. What is a dataclass?
-
-A dataclass automatically generates common methods such as:
-
-- `__init__()`
-- `__repr__()`
-- `__eq__()`
-
----
-
-## 37. Which module provides dataclasses?
-
-```python
-dataclasses
-```
-
----
-
-## 38. What is the `@dataclass` decorator?
-
-It automatically generates boilerplate code for classes that mainly store data.
-
----
-
-## 39. What is `field()`?
-
-`field()` customizes dataclass attributes.
-
-Example:
-
-```python
-items = field(default_factory=list)
-```
-
----
-
-## 40. Why use `default_factory`?
-
-To avoid mutable default argument problems.
-
----
-
-## 41. Difference between normal class and dataclass
-
-| Normal Class | Dataclass |
-|--------------|-----------|
-| Manual constructor | Auto constructor |
-| More code | Less code |
-| Manual `__repr__()` | Automatic |
-| Manual `__eq__()` | Automatic |
-
----
-
-## 42. What is composition?
-
-Composition is a "has-a" relationship.
-
-Example:
-
-```text
-Employee
-    |
-    └── Address
-```
-
----
-
-## 43. Difference between inheritance and composition
-
-| Inheritance | Composition |
-|-------------|-------------|
-| Is-a relationship | Has-a relationship |
-| Extends parent | Uses another object |
-| Strong coupling | Loose coupling |
-
----
-
-## 44. What are the advantages of OOP?
-
-- Reusability
-- Maintainability
-- Modularity
-- Scalability
-- Security
-- Easier testing
-
----
-
-## 45. What are the disadvantages of OOP?
-
-- More memory usage
-- Slightly slower execution
-- More design effort
-- Can be overkill for very small programs
-
----
-
-## 46. Real-world examples of OOP
-
-- Banking System
-- ATM
-- Library Management
-- Student Management
-- Employee Management
-- Hospital Management
-- E-Commerce
-- Vehicle Management
-- Food Delivery Apps
-
----
-
-## 47. How is OOP used in AI/GenAI projects?
-
-Typical classes include:
-
-- DocumentLoader
-- EmbeddingModel
-- VectorStore
-- Retriever
-- LLM
-- PromptTemplate
-- Agent
-- Tool
-- Memory
-- Workflow
-
----
-
-## 48. Why is OOP important for Python developers?
-
-It helps build:
-
-- Clean code
-- Reusable code
-- Scalable applications
-- Production-ready software
-
----
-
-## 49. Why do interviewers ask OOP questions?
-
-To evaluate your ability to:
-
-- Design software
-- Organize code
-- Apply design principles
-- Write maintainable applications
-
----
-
-## 50. OOP Interview Summary
-
-Remember these key concepts:
-
-- Class
-- Object
-- Attribute
-- Method
-- Constructor
-- Inheritance
-- Polymorphism
-- Encapsulation
-- Abstraction
-- Magic Methods
-- Dataclasses
-- Composition
-- Method Overriding
-- `super()`
-- `self`
-
-Mastering these concepts provides a strong foundation for Python backend development, automation, data engineering, and AI/GenAI applications.
+1. Build a `BankAccount` class that rejects negative amounts and overdrafts.
+2. Show the mutable default argument bug and fix it.
+3. Write `Circle`, `Rectangle` and `Triangle` classes whose `area()` returns real values, and a function that totals them.
+4. Make a class usable in a set (`__eq__` and `__hash__`).
+5. Make `sum([Salary(1), Salary(2)])` work.
+6. Turn a plain class into a dataclass and sort a list of them.
+7. Draw the MRO of `Smartphone(Camera, MusicPlayer)` and explain it.
+8. Convert a `get_price` / `set_price` pair into `@property`.

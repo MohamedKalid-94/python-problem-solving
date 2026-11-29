@@ -128,7 +128,6 @@ class WalletPayment:
 def process_payment(payment_method, amount):
     payment_method.pay(amount)
 
-
 def real_world_example():
     separator("6. Real-World Payment System")
     process_payment(CreditCardPayment(), 2500)

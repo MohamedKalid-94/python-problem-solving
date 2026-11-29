@@ -114,7 +114,6 @@ def sorting_example():
     for player in players:
         print(player)
 
-
 # ---------------------------------------------------------
 # Real-World Example
 # ---------------------------------------------------------

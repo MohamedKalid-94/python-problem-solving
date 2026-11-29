@@ -47,7 +47,6 @@ class Employee:
     def __str__(self):
         return f"Employee(Name={self.name}, Department={self.department})"
 
-
 def str_method_example():
     separator("2. __str__()")
     employee = Employee("Alice", "AI")

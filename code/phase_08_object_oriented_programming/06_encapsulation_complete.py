@@ -94,7 +94,6 @@ class Product:
         print("Product:", self.name)
         print("Price:", self.__price)
 
-
 def getter_setter_example():
     separator("4. Getter and Setter Methods")
     product = Product("Laptop", 75000)
@@ -103,7 +102,6 @@ def getter_setter_example():
     product.set_price(80000)
     product.display()
     product.set_price(-100)
-
 
 # ---------------------------------------------------------
 # Data Validation
@@ -121,7 +119,6 @@ class User:
             print("Username updated.")
         else:
             print("Username must contain at least 4 characters.")
-
 
 def validation_example():
     separator("5. Data Validation")
@@ -154,7 +151,6 @@ class ATMAccount:
 
     def check_balance(self):
         print("Available Balance:", self.__balance)
-
 
 def real_world_example():
     separator("6. Real-World ATM System")

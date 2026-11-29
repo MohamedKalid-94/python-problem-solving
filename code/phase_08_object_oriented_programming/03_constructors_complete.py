@@ -33,7 +33,6 @@ class Student:
 
 def default_constructor_example():
     separator("1. Default Constructor")
-
     student = Student()
     student.display()
 
@@ -67,7 +66,6 @@ class Product:
     def display(self):
         print("Product:", self.name)
         print("Price:", self.price)
-
 
 def default_value_constructor_example():
     separator("3. Constructor with Default Values")

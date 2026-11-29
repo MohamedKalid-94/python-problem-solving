@@ -84,7 +84,6 @@ class Developer(Employee):
         print("Language:", self.language)
         print("Bonus:", self.calculate_bonus())
 
-
 # ---------------------------------------------------------
 # Tester
 # ---------------------------------------------------------
@@ -103,7 +102,6 @@ class Tester(Employee):
         print("Testing Tool:", self.tool)
         print("Bonus:", self.calculate_bonus())
 
-
 # ---------------------------------------------------------
 # Manager
 # ---------------------------------------------------------
@@ -121,7 +119,6 @@ class Manager(Employee):
         print("Role: Manager")
         print("Team Size:", self.team_size)
         print("Bonus:", self.calculate_bonus())
-
 
 # ---------------------------------------------------------
 # Employee Management System
@@ -152,7 +149,6 @@ class EmployeeManagementSystem:
                 employee.display()
                 return
         print("Employee not found.")
-
 
 # ---------------------------------------------------------
 # Main
