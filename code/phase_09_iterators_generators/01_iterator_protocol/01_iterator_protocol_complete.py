@@ -70,11 +70,14 @@ def next_function_example():
 # ---------------------------------------------------------
 
 class Count:
+
     def __init__(self, maximum):
         self.maximum = maximum
         self.current = 1
+
     def __iter__(self):
         return self
+
     def __next__(self):
         if self.current <= self.maximum:
             value = self.current

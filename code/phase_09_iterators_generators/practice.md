@@ -1,344 +1,79 @@
-# Phase 9 — Iterators & Generators
-# Practice Problems
-
----
-
-# Beginner Level
-
-## 1. Create an Iterator from a List
-
-Create a list:
-
-```python
-numbers = [10, 20, 30, 40, 50]
-
-Convert it into an iterator and print values using:
-- iter()
-- next()
-2. Iterate Through a String
-Create an iterator for:
-text = "Python"
-
-
-Print each character using next().
-3. Iterate Through a Tuple
-Create an iterator from:
-languages = ("Python", "Java", "C++")
-
-
-Print all values.
-4. Handle StopIteration
-Create an iterator with three values.
-
-Call next() more times than available.
-
-Handle the exception using:
-try:    except StopIteration:
-
-
-5. Compare Iterable and Iterator
-Create examples of:
-- Iterable object
-- Iterator object
-Check using:
-type()
-
-
-Iterator Protocol Practice
-6. Create a Custom Counter Iterator
-Create a class:
-Counter
-
-Requirements:
-- Start value
-- End value
-- Implement __iter__()
-- Implement __next__()
-Example:
-1
-2
-3
-4
-5
-
-7. Reverse Iterator
-Create a custom iterator that prints a list in reverse order.
-
-Input:
-[1, 2, 3, 4, 5]
-
-
-Output:
-5
-4
-3
-2
-1
-
-8. Even Number Iterator
-Create an iterator that generates only even numbers.
-
-Example:
-2
-4
-6
-8
-10
-
-9. Fibonacci Iterator
-Create a custom iterator that generates Fibonacci numbers.
-
-Output:
-0
-1
-1
-2
-3
-5
-8
-
-10. Employee Iterator
-Create an employee iterator.
-
-Input:
-employees = [    "John",    "Alice",    "Kalid"]
-
-
-Iterate one employee at a time.
-Generator Practice
-11. Create a Simple Generator
-Create a generator that produces:
-1
-2
-3
-4
-5
-
-using yield.
-12. Generator for Squares
-Create a generator that returns square values.
-
-Input:
-1 2 3 4 5
-
-Output:
-1 4 9 16 25
-
-13. Even Number Generator
-Create a generator that produces even numbers from 1 to 100.
-14. Odd Number Generator
-Create a generator that produces odd numbers.
-15. Multiplication Table Generator
-Create a generator for multiplication tables.
-
-Example:
-
-Input:
-5
-
-Output:
-5
-10
-15
-20
-
-yield Keyword Practice
-16. Difference Between yield and return
-Create two functions:
-- One using return
-- One using yield
-Compare their behavior.
-17. Multiple Yield Statements
-Create a generator:
-def colors():
-
-
-Generate:
-Red
-Green
-Blue
-
-18. Generator State
-Create a generator that:
-- Yields first value
-- Receives input using send()
-- Continues execution
-19. Infinite Counter Generator
-Create an infinite generator:
-
-Example:
-1
-2
-3
-4
-...
-
-Stop manually after 10 values.
-20. Random Number Generator
-Create a generator that produces random numbers continuously.
-Generator Expression Practice
-21. Create Generator Expression
-Convert:
-[x*x for x in range(10)]
-
-
-into a generator expression.
-22. Filter Even Numbers
-Create a generator expression that returns only even numbers.
-23. Filter Positive Numbers
-Input:
-[-5, 10, -3, 8, 20]
-
-
-Generate only positive values.
-24. Convert Strings
-Create a generator expression to convert:
-["python", "ai", "ml"]
-
-
-into uppercase.
-25. Calculate Prices
-Generate final prices after adding 18% GST.
-
-Input:
-[100, 200, 300]
-
-
-Lazy Evaluation Practice
-26. Large Range Processing
-Create a generator for:
-range(1000000)
-
-
-Print only first five values.
-27. Lazy File Reader
-Create a generator that reads a file line by line.
-
-Requirements:
-- Do not load complete file
-- Yield one line at a time
-28. Lazy Data Filter
-Create pipeline:
-Data
- ↓
-Filter
- ↓
-Transform
- ↓
-Output
-
-Example:
-- Select even numbers
-- Square them
-29. Lazy API Pagination
-Create a generator that simulates:
-Page 1
-Page 2
-Page 3
-
-Fetch pages only when requested.
-30. Lazy Log Processor
-Process log records one by one.
-
-Input:
-INFO
-ERROR
-WARNING
-
-Real-World Problems
-31. CSV Data Processor
-Create a generator that:
-- Reads CSV rows
-- Processes one row at a time
-- Returns processed data
-32. Large Dataset Loader
-Create a dataset loader generator.
-
-Features:
-- Load batch by batch
-- Avoid memory usage
-33. Image Processing Pipeline
-Create generator pipeline:
-Images
- ↓
-Resize
- ↓
-Normalize
- ↓
-Process
-
-34. AI Dataset Generator
-Create a generator that produces:
-{    "input": text,    "label": category}
-
-
-35. RAG Document Chunk Generator
-Create a generator that:
-
-Input:
-Large Document
-
-Output:
-Chunk 1
-Chunk 2
-Chunk 3
-
-Advanced Challenges
-36. Build Custom Range Iterator
-Implement your own version of:
-range()
-
-
-Using iterator protocol.
-37. Build Infinite Fibonacci Generator
-Generate Fibonacci numbers forever.
-38. Build Data Pipeline
-Create:
-Reader Generator
-        |
-        ↓
-Filter Generator
-        |
-        ↓
-Transform Generator
-        |
-        ↓
-Output
-
-39. Build Streaming API Simulator
-Create a generator that simulates real-time API responses.
-40. Build AI Document Processing Pipeline
-Design:
-Document Loader
-        ↓
-Chunk Generator
-        ↓
-Embedding Generator
-        ↓
-Vector Storage
-
-Mini Projects
-1. Log Analyzer
-Features:
-- Read logs lazily
-- Filter errors
-- Count failures
-2. CSV Data Pipeline
-Features:
-- Read CSV
-- Filter records
-- Transform data
-3. Large File Processor
-Features:
-- Process GB-size files
-- Avoid memory issues
-4. AI Dataset Loader
-Features:
-- Batch loading
-- Streaming data
-- Lazy processing
-5. RAG Document Chunking System
-Features:
-- Read documents
-- Split chunks
-- Generate embeddings
+# Practice - Iterators and Generators
+
+Run each file first and read the output. Then solve these. For every problem write the **function** (return or yield the result) and check it with `assert` lines, including an empty input.
+
+## 01 Iterator Protocol
+
+1. Create an iterator from a list with `iter()` and read three items with `next()`.
+2. Call `next()` one more time than there are items. What error do you get?
+3. Use `next(iterator, "done")` to avoid the error.
+4. Call `next()` six times on `iter("Python")` and then once more.
+5. Write a `for` loop by hand using `iter()`, `next()` and `StopIteration` (like `manual_iterator_example`).
+6. Write `Count(maximum)` yourself. Loop over it twice. What do you notice?
+7. Change `Count` so you can loop over it any number of times.
+8. Write `Countdown(start)` that counts from `start` to 1.
+9. Write `EvenNumbers(limit)` as a custom iterator.
+10. Write `Reversed(sequence)` as a custom iterator that walks a list backwards.
+11. Write `EmployeeIterator` so that it also skips empty names.
+12. Is a list an iterable or an iterator? Is a file? Is a generator? Prove each with `hasattr(obj, "__next__")`.
+
+## 02 yield Keyword
+
+13. Write `simple_generator` and print the generator object. What does it show?
+14. Compare `return_example()` and `yield_example()`: what does each give back?
+15. Write `multiple_yield_generator` with print statements. In which order are the messages and values printed?
+16. Write `state_generator` and use `send()`. What happens if you call `send("x")` before the first `next()`?
+17. Write `running_total()` with `send()`: every value you send is added to a total.
+18. Write `infinite_counter()` and take the first 10 values with `itertools.islice`.
+19. Write `even_numbers(numbers)` and test it with `range(1, 11)`.
+20. Write `fibonacci()` as an infinite generator.
+21. Write `countdown(n)` that yields `n` down to 1.
+22. Write `read_lines(path)` that reads a real text file with `with open(...)` and yields one stripped line at a time.
+23. Show that a generator can be used only once.
+24. Use `yield from` to join two lists and to flatten a nested list.
+
+## 03 Generator Expressions
+
+25. Write `(number for number in range(1, 6))`. What does `print()` show?
+26. Write the same data as a list comprehension and a generator expression and compare the output.
+27. Use `next()` on `(n * n for n in range(1, 6))` three times.
+28. Write a generator expression that keeps even numbers from 1 to 10.
+29. Write one that keeps numbers divisible by 2 **and** 3 from 1 to 19. What do you get?
+30. Use a generator expression inside `sum`, `max`, `any` and `all`.
+31. Compare `sys.getsizeof` of a list and a generator of 100,000 numbers.
+32. Write `calculate_prices(prices)` that adds 18% tax. Round the results to 2 decimals.
+33. Write a generator expression that keeps transactions with `amount > 1000`.
+34. Why does a generator expression give nothing the second time you loop over it?
+
+## 04 Lazy Evaluation
+
+35. Write `lazy_numbers()` that prints `Generating: n` before each value. Call `next()` twice and read the order of the output.
+36. Compare eager (`[n * 2 for n in range(5)]`) and lazy output for the same data.
+37. Write the pipeline `read_numbers → filter_even → square_numbers`. What values do you get?
+38. Add a print to each pipeline stage and watch how the values flow through all stages one by one.
+39. Write `infinite_numbers()` and stop it with `itertools.takewhile`.
+40. Write `fetch_pages(total_pages)` with a print. Call `next()` twice. Which pages were fetched?
+41. Write `document_chunk_generator(documents)` with chunk size 3. Test it on two short sentences.
+42. Create `(n for n in range(1000000))` and read 2 values. Why is it instant?
+
+## 05 Real-World Problems
+
+43. Write `log_reader(logs)` and then a second generator that keeps only the `ERROR` lines.
+44. Write `dataset_generator(size)` and read the first three values of a size of 1,000,000.
+45. Write `api_page_generator(total_pages)` that yields dictionaries. Stop after page 2 and show that page 3 was never created.
+46. Write `batch_generator(data, batch_size)`. Test it with a list of 10 and size 3.
+47. Try `batch_generator` with a generator as input. What error do you get? Rewrite it with `itertools.islice` so it works.
+48. Write `sensor_data_stream()` and read the first 5 values.
+49. Write `ai_dataset_loader(dataset)` that yields `{"input": item, "processed": item.upper()}`.
+50. Write `document_chunk_generator(documents, chunk_size)` with a chunk size of your choice.
+51. Write `EmployeeIterator` and loop over it twice. Fix it so the second loop works.
+
+## Challenge Problems
+
+52. Build a pipeline that reads a text file line by line, strips lines, drops empty lines, splits into words and counts the words.
+53. Write a CSV reader generator that yields one dictionary per row.
+54. Write `first_match(iterable, predicate, default=None)` using `next()` and a generator expression.
+55. Measure the memory of a list and a generator of 1,000,000 numbers with `tracemalloc`.
+56. Write a moving average generator with `collections.deque(maxlen=window)`.
+57. Write a paginated API simulator that stops when a page is empty.
+58. Explain in your own words (in a comment) why an iterator is "used up" and what you would change to make a collection loopable many times.
