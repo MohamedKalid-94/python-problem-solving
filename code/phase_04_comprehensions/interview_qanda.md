@@ -1,607 +1,99 @@
-# Python Comprehensions - Interview Q&A
+# Interview Questions & Answers - Comprehensions
 
-## 1. What is comprehension in Python?
+## Beginner
 
-### Answer
+### 1. What is a list comprehension?
+A short way to build a list from an iterable: `[expression for item in iterable if condition]`. It replaces a loop with `append()`.
 
-Comprehension is a Python feature used to create collections in a shorter and cleaner way.
+### 2. What is the syntax of a dictionary comprehension?
+`{key_expression: value_expression for item in iterable if condition}`, for example `{x: x * x for x in range(1, 6)}`.
 
-It reduces the need for traditional loops with `append()` operations.
+### 3. What is a set comprehension?
+`{expression for item in iterable}`. It builds a set, so duplicates are removed and there is no order.
 
-Python supports:
+### 4. What is the difference between a list comprehension and a loop?
+They give the same result. The comprehension is shorter and usually faster, but a loop is better when the logic is long or has side effects.
 
-- List comprehension
-- Dictionary comprehension
-- Set comprehension
-- Generator expression
+### 5. How do you filter in a comprehension?
+Put an `if` after the `for`: `[n for n in numbers if n % 2 == 0]`.
 
-Example:
+### 6. How do you create an empty set?
+`set()`. `{}` creates an empty dictionary.
 
-```python
-numbers = [x for x in range(5)]
+### 7. What does this return: `[x * x for x in range(1, 4)]`?
+`[1, 4, 9]`.
 
-print(numbers)
-```
+## Intermediate
 
-Output:
+### 8. What is the difference between `if` after `for` and `if ... else` before `for`?
+`[x for x in data if cond]` is a **filter** and gives fewer items. `[a if cond else b for x in data]` is a **conditional expression**: every item is kept and one of two values is used. The `else` is required in the second form.
 
-```text
-[0, 1, 2, 3, 4]
-```
+### 9. How do you write a nested comprehension?
+Write the loops in the same order as nested `for` loops: `[(r, c) for r in range(3) for c in range(3)]`. To flatten: `[item for row in matrix for item in row]`.
 
----
+### 10. How do you build a matrix with a comprehension?
+`[[0 for _ in range(cols)] for _ in range(rows)]`. `[[0] * cols] * rows` is wrong because every row is the same list object.
 
-# List Comprehension
+### 11. How do you swap keys and values of a dictionary?
+`{value: key for key, value in data.items()}`. If two keys have the same value, one entry is lost because the later key overwrites the earlier one.
 
-## 2. What is list comprehension?
+### 12. How do you build a dictionary from two lists?
+`{k: v for k, v in zip(keys, values)}` or simply `dict(zip(keys, values))`.
 
-### Answer
+### 13. Do two `if`s in a comprehension work like `and`?
+Yes: `if x % 2 == 0 if x % 5 == 0` is the same as `if x % 2 == 0 and x % 5 == 0`. Using `and` is clearer.
 
-List comprehension is a way to create a new list from an existing iterable.
+### 14. Why can the output order of a set comprehension change between runs?
+Sets have no order, and string hashes are randomized for every run. Use `sorted(...)` for a stable order.
 
-Syntax:
+### 15. What is the time and space complexity of a comprehension?
+O(n) time and O(n) space for one loop. Two nested loops are O(n × m). It always creates a new collection.
 
-```python
-[expression for item in iterable]
-```
+### 16. How do you remove only `None` values?
+`[v for v in values if v is not None]`. `if v` would also remove `0`, `""` and `False`.
 
-Example:
+### 17. Does the loop variable of a comprehension leak into the outside scope?
+No, not in Python 3. The variable exists only inside the comprehension.
 
-```python
-squares = [
-    x * x
-    for x in range(5)
-]
+## Advanced
 
-print(squares)
-```
+### 18. Why is `[x for x in list1 if x in list2]` slow for big lists?
+`x in list2` scans the list, so the whole thing is O(n × m). Convert `list2` to a set first: `s2 = set(list2)`; then each check is O(1) and the total is O(n + m).
 
-Output:
+### 19. Why is `{c: text.count(c) for c in set(text)}` not ideal?
+`text.count(c)` scans the whole text for each distinct character: O(n × k). `collections.Counter(text)` counts everything in one pass: O(n).
 
-```text
-[0, 1, 4, 9, 16]
-```
+### 20. When should you not use a comprehension?
+When you need side effects (printing, writing files), when the logic needs several statements, or when it has more than two loops or conditions. A normal loop is more readable.
 
----
+### 21. What is the difference between a list comprehension and a generator expression?
+`[x * x for x in data]` builds the whole list in memory. `(x * x for x in data)` is lazy and gives one value at a time, using almost no memory. It can be used only once.
 
-## 3. Difference between normal loop and list comprehension?
+### 22. How would you write a comprehension that both filters and transforms?
+`[x * 10 if x > 3 else x for x in numbers if x % 2 == 0]`: the `if` at the end filters, and the `if ... else` at the start chooses the value.
 
-### Normal loop
+### 23. How would you group items with a comprehension?
+A comprehension can build a lookup table (`{user["id"]: user["role"] for user in users}`), but real grouping (several items per key) needs `defaultdict(list)` or `itertools.groupby`, because a comprehension cannot append to an existing value.
 
-```python
-numbers = []
+### 24. Is a comprehension faster than a loop?
+Usually a bit faster, because the loop and `append` run inside the interpreter's optimized code. The difference matters less than readability. Measure with `timeit` for important code.
 
-for i in range(5):
-    numbers.append(i)
-```
+### 25. What happens with duplicate keys in a dictionary comprehension?
+The last value wins. `{x % 2: x for x in range(5)}` is `{0: 4, 1: 3}`.
 
-### List comprehension
+### 26. How do you flatten a list of lists of different depths?
+A comprehension handles one level. For unknown depth use recursion or a generator with `yield from`.
 
-```python
-numbers = [
-    i
-    for i in range(5)
-]
-```
+### 27. Why can `float` results such as `price * 0.9` be a problem?
+Floats cannot represent every decimal exactly (`0.1 + 0.2` is `0.30000000000000004`). For money use integers (cents) or `decimal.Decimal`.
 
-Both produce the same result.
+## Practical Tasks
 
-Comprehension provides:
-
-- Less code
-- Better readability
-- Pythonic style
-
----
-
-## 4. How to add condition in list comprehension?
-
-Syntax:
-
-```python
-[
-expression
-for item in iterable
-if condition
-]
-```
-
-Example:
-
-```python
-even_numbers = [
-    x
-    for x in range(10)
-    if x % 2 == 0
-]
-```
-
-Output:
-
-```text
-[0,2,4,6,8]
-```
-
----
-
-## 5. Difference between filtering and if-else comprehension?
-
-### Filtering
-
-Removes unwanted values.
-
-```python
-[
-x
-for x in numbers
-if x > 5
-]
-```
-
-### if-else
-
-Transforms values.
-
-```python
-[
-"Even" if x%2==0 else "Odd"
-for x in numbers
-]
-```
-
----
-
-# Dictionary Comprehension
-
-## 6. What is dictionary comprehension?
-
-### Answer
-
-Dictionary comprehension creates dictionaries dynamically.
-
-Syntax:
-
-```python
-{
-key:value
-for item in iterable
-}
-```
-
-Example:
-
-```python
-squares = {
-    x: x*x
-    for x in range(5)
-}
-```
-
-Output:
-
-```text
-{
-0:0,
-1:1,
-2:4,
-3:9,
-4:16
-}
-```
-
----
-
-## 7. How to filter dictionary using comprehension?
-
-Example:
-
-```python
-marks = {
-    "Alice":90,
-    "Bob":40,
-    "Chris":80
-}
-
-
-passed = {
-    name:score
-    for name,score in marks.items()
-    if score >= 50
-}
-```
-
-Output:
-
-```text
-{
-"Alice":90,
-"Chris":80
-}
-```
-
----
-
-## 8. How to swap dictionary keys and values?
-
-Example:
-
-```python
-data = {
-    "Python":1,
-    "Java":2
-}
-
-
-result = {
-    value:key
-    for key,value in data.items()
-}
-```
-
-Output:
-
-```text
-{
-1:"Python",
-2:"Java"
-}
-```
-
----
-
-# Set Comprehension
-
-## 9. What is set comprehension?
-
-### Answer
-
-Set comprehension creates a set using comprehension syntax.
-
-Example:
-
-```python
-numbers = {
-    x
-    for x in [1,2,2,3]
-}
-
-print(numbers)
-```
-
-Output:
-
-```text
-{1,2,3}
-```
-
-Duplicates are automatically removed.
-
----
-
-## 10. Difference between list comprehension and set comprehension?
-
-| List | Set |
-|-|-|
-| Allows duplicates | Removes duplicates |
-| Maintains order | No guaranteed order |
-| Uses [] | Uses {} |
-
-Example:
-
-List:
-
-```python
-[1,1,2]
-```
-
-Set:
-
-```python
-{1,2}
-```
-
----
-
-# Nested Comprehension
-
-## 11. What is nested comprehension?
-
-### Answer
-
-Nested comprehension is used when one loop exists inside another loop.
-
-Example:
-
-```python
-matrix = [
-    [
-        j
-        for j in range(3)
-    ]
-    for i in range(3)
-]
-```
-
-Output:
-
-```text
-[
-[0,1,2],
-[0,1,2],
-[0,1,2]
-]
-```
-
----
-
-## 12. How to flatten a nested list?
-
-Example:
-
-```python
-matrix = [
-    [1,2],
-    [3,4]
-]
-
-
-result = [
-    value
-    for row in matrix
-    for value in row
-]
-```
-
-Output:
-
-```text
-[1,2,3,4]
-```
-
----
-
-# Conditional Comprehension
-
-## 13. What is conditional comprehension?
-
-### Answer
-
-Conditional comprehension applies filtering or transformation based on conditions.
-
-Example:
-
-```python
-positive_numbers = [
-    x
-    for x in numbers
-    if x > 0
-]
-```
-
----
-
-## 14. Can we use multiple conditions?
-
-Yes.
-
-Example:
-
-```python
-result = [
-    x
-    for x in range(100)
-    if x % 2 == 0
-    if x % 5 == 0
-]
-```
-
-Output:
-
-```text
-[10,20,30,...]
-```
-
----
-
-# Performance and Complexity
-
-## 15. Are comprehensions faster than loops?
-
-### Answer
-
-Usually yes.
-
-Python optimizes comprehension internally.
-
-Example:
-
-```python
-[x for x in range(10000)]
-```
-
-is generally faster than:
-
-```python
-result=[]
-
-for x in range(10000):
-    result.append(x)
-```
-
----
-
-## 16. What is the time complexity of comprehension?
-
-For one loop:
-
-```python
-[x for x in data]
-```
-
-Time complexity:
-
-```text
-O(n)
-```
-
-Space complexity:
-
-```text
-O(n)
-```
-
-Because a new collection is created.
-
----
-
-## 17. When should we avoid comprehensions?
-
-Avoid when:
-
-- Logic is complicated
-- Too many nested loops
-- Multiple operations are required
-- Debugging is difficult
-
-Example:
-
-Bad:
-
-```python
-[
-x
-for a in data
-for b in a
-for c in b
-if condition(c)
-]
-```
-
-Normal loops are better.
-
----
-
-# AI / GenAI Related Questions
-
-## 18. How are comprehensions used in AI projects?
-
-### Answer
-
-Common use cases:
-
-### RAG document filtering
-
-```python
-chunks = [
-    doc.page_content
-    for doc in documents
-    if len(doc.page_content) > 500
-]
-```
-
-### Extract metadata
-
-```python
-metadata = {
-    doc.id:doc.metadata
-    for doc in documents
-}
-```
-
-### Token processing
-
-```python
-tokens = [
-    word.lower()
-    for word in text.split()
-]
-```
-
----
-
-## 19. List comprehension vs generator expression?
-
-### List comprehension
-
-```python
-[x for x in range(10000)]
-```
-
-- Creates complete list
-- More memory usage
-
-
-### Generator expression
-
-```python
-(x for x in range(10000))
-```
-
-- Creates values lazily
-- Less memory usage
-
----
-
-## 20. Why are comprehensions important for Python AI Engineers?
-
-### Answer
-
-AI systems frequently process:
-
-- JSON data
-- Documents
-- Embeddings
-- API responses
-- Dataset records
-
-Comprehensions help write:
-
-- Cleaner data pipelines
-- Faster transformations
-- Readable preprocessing code
-
-Examples:
-
-- RAG chunk filtering
-- Metadata extraction
-- Token cleaning
-- Dataset preparation
-
----
-
-# Key Interview Summary
-
-Remember:
-
-```
-List comprehension
-        ↓
-Create lists
-
-Dictionary comprehension
-        ↓
-Create key-value mappings
-
-Set comprehension
-        ↓
-Create unique collections
-
-Nested comprehension
-        ↓
-Process multi-dimensional data
-
-Conditional comprehension
-        ↓
-Filter and transform data
-```
-
-For AI Engineer interviews:
-
-Focus on:
-
-✅ List comprehension  
-✅ Dictionary comprehension  
-✅ Filtering  
-✅ Nested data processing  
-✅ JSON transformation  
-✅ RAG preprocessing examples
+1. Convert a loop with `append` into a list comprehension.
+2. Build a dictionary of passed students from a dictionary of marks.
+3. Flatten a matrix with a nested comprehension.
+4. Create a correct 3x3 matrix and explain the `[[0] * 3] * 3` bug.
+5. Find common elements fast using a set.
+6. Replace `None` values with 0 without touching existing zeros.
+7. Build `{id: name}` from a list of API user dictionaries.
+8. Explain when you would use a generator expression instead.
