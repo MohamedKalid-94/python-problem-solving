@@ -1,399 +1,74 @@
-# Python Exception Handling Practice Problems
-
-## Level 1 — Basic Exception Handling
-
-
-## 1. Division Calculator
-
-Problem:
-
-Create a calculator that divides two numbers.
-
-Requirements:
-
-- Handle division by zero
-- Handle invalid input
-- Display meaningful error messages
-
-
-Example:
-
-Input:
-
-
-10 / 2
-
-Output:
-
-
-Result: 5
-
-
-Error Case:
-
-
-10 / 0
-
-Output:
-
-
-Cannot divide by zero
-
-
----
-
-## 2. User Age Validator
-
-Problem:
-
-Validate user age.
-
-Rules:
-
-- Age should be integer
-- Age should not be negative
-- Age should be above 18
-
-
-Use:
-
-- try
-- except
-- raise
-
-
----
-
-## 3. Number Conversion
-
-Problem:
-
-Convert user input into integer.
-
-Input:
-
-
-"100"
-
-Output:
-
-
-100
-
-
-Error:
-
-
-"Python"
-
-Handle:
-
-
-ValueError
-
-
----
-
-# Level 2 — Multiple Exception Problems
-
-
-## 4. Safe List Access
-
-Problem:
-
-Access an element from a list.
-
-Example:
-
-```python
-numbers = [10,20,30]
-
-Handle:
-- IndexError
-- TypeError
-5. Dictionary Data Reader
-Problem:
-
-Read user information.
-
-Example:
-user = {"name":"Kalid","role":"AI Engineer"}
-
-
-Handle missing keys.
-
-Exception:
-KeyError
-
-6. File Reader
-Problem:
-
-Read a file.
-
-Handle:
-- FileNotFoundError
-- PermissionError
-Flow:
-Check File
-    |
-Read File
-    |
-Process Data
-
-Level 3 — Else and Finally Problems
-7. File Processing System
-Create a file processing program.
-
-Requirements:
-
-Use:
-- try
-- except
-- else
-- finally
-Flow:
-Open File
-    |
-Read Content
-    |
-Success Message
-    |
-Close File
-
-8. Database Connection Simulation
-Simulate:
-Connect Database
-        |
-Execute Query
-        |
-Close Connection
-
-Use:
-- finally for cleanup
-9. API Request Simulation
-Create fake API response.
-
-Handle:
-- Success response
-- Failed response
-- Cleanup process
-Level 4 — Raise Keyword Problems
-10. Password Validator
-Rules:
-
-Password must:
-- Have minimum 8 characters
-- Contain number
-- Contain special character
-Raise:
-ValueError
-
-11. Bank Withdrawal System
-Rules:
-- Withdrawal amount should be positive
-- Amount should not exceed balance
-Raise:
-InsufficientBalanceError
-
-12. Student Marks Validation
-Rules:
-
-Marks:
-0 <= marks <= 100
-
-Invalid:
--10
-150
-
-Use raise keyword.
-Level 5 — Custom Exception Problems
-13. Create Custom User Exception
-Create:
-InvalidUserError
-
-Validate:
-- Username
-- Email
-- Password
-14. Payment System
-Create:
-PaymentFailedError
-
-Handle:
-- Invalid card
-- Insufficient balance
-- Payment timeout
-15. Authentication System
-Create:
-AuthenticationError
-
-Validate:
-- Username
-- Password
-Level 6 — Logging Problems
-16. Application Logger
-Create logging system.
-
-Store:
-Application started
-User logged in
-File uploaded
-Error occurred
-
-Use:
-logging module
-
-17. Error Log Analyzer
-Input:
-INFO Server Started
-ERROR Database Failed
-WARNING Memory High
-ERROR API Timeout
-
-Output:
-{"INFO":1,"ERROR":2,"WARNING":1}
-
-
-18. Exception Logger
-Create program that:
-- Generates error
-- Catches exception
-- Stores error in log file
-Level 7 — Real World Problem Solving
-19. File Upload System
-Design:
-User Upload
-      |
-Validate File
-      |
-Check Size
-      |
-Save File
-      |
-Generate Response
-
-Handle:
-- Invalid file
-- Large file
-- Permission issue
-20. Employee Registration System
-Requirements:
-
-Validate:
-- Name
-- Email
-- Age
-- Salary
-Use:
-- Custom exceptions
-- Logging
-21. API Data Processing Pipeline
-Design:
-API Request
-      |
-Receive Response
-      |
-Validate Data
-      |
-Process Data
-      |
-Return Result
-
-Handle:
-- Connection error
-- Invalid response
-- Timeout
-Level 8 — AI / GenAI Exception Problems
-22. Document Upload Validation
-Create validation system.
-
-Check:
-- File exists
-- File type
-- File size
-- Empty content
-Raise:
-InvalidDocumentError
-
-23. RAG Pipeline Error Handling
-Design:
-PDF Upload
-     |
-Text Extraction
-     |
-Chunking
-     |
-Embedding
-     |
-Vector Storage
-     |
-LLM Response
-
-Handle failures:
-- PDF parsing error
-- Empty chunks
-- Embedding failure
-- Vector database error
-24. LLM API Failure Handler
-Handle:
-- API timeout
-- Rate limit
-- Invalid API key
-- Server error
-Add:
-- Logging
-- Retry mechanism
-Interview Practice Challenges
-25. Explain Exception Handling Flow
-Draw:
-try
- |
-Error?
- |
-except
- |
-else
- |
-finally
-
-26. Design Production Error Handling
-Create architecture:
-Application
-      |
-Validation
-      |
-Exception Handler
-      |
-Logger
-      |
-Monitoring System
-
-27. Debug This Code
-Find the issue:
-try:    result = 10 / 0except:    pass
-
-
-Improve it using best practices.
-28. Build Retry Logic
-Create retry system:
-Attempt 1
-   |
-Failure
-   |
-Attempt 2
-   |
-Success
-
-Requirements:
-- Maximum retries
-- Logging
-- Error handling
-Final Interview Goal
-After completing these problems, you should be able to:
-
-✅ Handle runtime failures
-✅ Design safe Python programs
-✅ Create custom exceptions
-✅ Implement logging
-✅ Debug production issues
-✅ Handle AI pipeline failures
+# Practice - Exception Handling
+
+Run each file first. Then solve these. Use specific exceptions and write functions that **return** results or **raise** errors.
+
+## try / except
+
+1. Write `safe_divide(a, b)` that returns `None` for division by zero.
+2. Write `to_int(text, default=0)` that returns the default for invalid text.
+3. Read a number with `input()` until the user types a valid one.
+4. Print the error message of `int("12abc")` and the error type.
+5. Open a missing file and handle `FileNotFoundError`. What is the message?
+6. Cause a `TypeError`, an `IndexError` and a `KeyError` on purpose and handle each.
+7. Why is a bare `except:` dangerous? Show what it hides (for example `KeyboardInterrupt`).
+8. Write `read_age()` that rejects negative ages and ages over 120.
+
+## Multiple Exceptions
+
+9. Convert a list of strings to integers and collect the ones that fail.
+10. Catch `ValueError` and `ZeroDivisionError` in one `except`, then in two blocks.
+11. Put `except Exception` before `except ValueError`. What happens? Fix the order.
+12. Catch `OSError` and show that it also catches `FileNotFoundError` and `PermissionError`.
+13. Read a JSON file and handle missing file and invalid JSON separately.
+14. Process 5 files in a loop so that one missing file does not stop the others.
+15. Read a key from a nested dictionary without crashing (handle `KeyError` and `TypeError`).
+
+## else and finally
+
+16. Write a division function that prints "success" only in the `else` block.
+17. Show that `finally` runs even if the function has a `return` in `try`.
+18. Reproduce the `UnboundLocalError` in `finally: file.close()` and fix it with `with`.
+19. Write a database-style pattern: connect, query, commit in `else`, close in `finally`.
+20. What is the output order of `try`, `except`, `else` and `finally` when an exception occurs? When it does not?
+21. Write a function that always prints "done" using `finally`, even when it raises.
+
+## raise
+
+22. Write `validate_password(password)` that raises `ValueError` with a clear message for each rule.
+23. Validate marks between 0 and 100 with `raise ValueError`.
+24. Raise `FileNotFoundError` when a required file is missing, and catch it in the caller.
+25. Re-raise an exception with a bare `raise` after logging it.
+26. Use `raise NewError(...) from original_error`. What does the traceback show?
+27. Replace every `raise Exception(...)` in file 04 with a more specific type.
+28. Why should validation use `raise` and not `assert`?
+
+## Custom Exceptions
+
+29. Create `InvalidAgeError` and use it in a function.
+30. Create a base class `AppError` and three children. Catch all of them with one `except AppError`.
+31. Add attributes to an exception (`balance`, `amount`) and print them in the handler.
+32. Create `InsufficientBalanceError` with `__init__` that builds its own message.
+33. Write a `BankAccount.withdraw` that raises your custom exception.
+34. Make the custom exceptions of file 05 inherit from a shared `AppError`.
+
+## Logging
+
+35. Write messages at all five levels to `app.log` and read the file.
+36. Set the level to `WARNING`. Which messages disappear?
+37. Replace `logging.error(error)` with `logging.exception(...)` and compare the file contents.
+38. Replace the f-string in a log call with `%s` formatting. Why is it better?
+39. Move `logging.basicConfig` from the top of the file into `main()`.
+40. Create a named logger `logging.getLogger("AI_System")` with its own `FileHandler`.
+41. Log both to the console and to a file.
+42. Add a rotating file handler (`logging.handlers.RotatingFileHandler`).
+
+## Real-World
+
+43. Add a delay to `retry_mechanism_example` with `time.sleep` and exponential backoff. Re-raise after the last attempt.
+44. Write `retry(function, attempts=3)` as a reusable function.
+45. Write a decorator `@retry(3)` using `functools.wraps`.
+46. Write an API response handler that raises different custom errors for 400, 404 and 500.
+47. Build a user registration function that collects **all** validation errors and raises one exception with the full list.
+48. Write a function `process_documents(paths)` that logs failures, continues with the rest, and returns a summary (processed, failed).
+49. Write a context manager that logs "started" and "finished" and logs the exception if one happens.
+50. Review one of your phase 14 projects and replace every broad `except` with specific exceptions.

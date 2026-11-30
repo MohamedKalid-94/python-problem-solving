@@ -1,341 +1,215 @@
-# Python Exception Handling Notes
+# Notes - Exception Handling
 
-## 1. Exception Handling Overview
-
-Exception handling is a mechanism to handle runtime errors without stopping program execution.
-
-Example problems:
-
-- Invalid user input
-- File not found
-- Database failure
-- API failure
-- Invalid data processing
-
-
-Basic flow:
-
-
-Program Execution
-|
-↓
-Error Occurs
-|
-↓
-Exception Handling
-|
-↓
-Continue / Recover
-
-
----
-
-# 2. Exception vs Error
-
-## Error
-
-A serious problem that usually stops program execution.
-
-Examples:
-
-- SyntaxError
-- IndentationError
-
-
-## Exception
-
-A runtime problem that can be handled.
-
-Examples:
-
-- ValueError
-- TypeError
-- FileNotFoundError
-- ZeroDivisionError
-
-
----
-
-# 3. try Block
-
-`try` contains code that may generate an exception.
-
-Example:
+## 1. try / except
 
 ```python
 try:
-    result = 10 / 2
+    result = 10 / 0
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
 
-Purpose:
-- Execute risky operations
-- Monitor failures
-4. except Block
-except handles exceptions.
+- Code in `try` runs. If an exception happens, Python jumps to the matching `except`.
+- Without a matching `except`, the program stops with a **traceback**.
+- `except Exception as error:` gives the error object (`print(error)`).
 
-Example:
-try:    number = int(value)except ValueError:    print("Invalid number")
+| Exception | Typical cause |
+|---|---|
+| `ValueError` | `int("python")`, a value that has the wrong content |
+| `TypeError` | `"Python" + 10`, wrong type |
+| `ZeroDivisionError` | `10 / 0` |
+| `IndexError` | `numbers[5]` on a 3-item list |
+| `KeyError` | `user["experience"]` missing key |
+| `FileNotFoundError` | opening a missing file |
+| `PermissionError` | not allowed to read or write |
+| `json.JSONDecodeError` | invalid JSON |
+| `ConnectionError` | network problem |
 
+- Catch **specific** exceptions. `except Exception` hides bugs. Never use a bare `except:`.
+- Keep the `try` block small: only the line that can fail.
 
-Benefits:
-- Prevent application crash
-- Provide meaningful messages
-5. Common Built-in Exceptions
-ValueError
-Wrong value format.
+## 2. Several Exceptions
 
-Example:
-int("python")
+```python
+try:
+    value = int("AI")
+    result = 100 / value
+except ValueError:
+    print("Invalid number conversion")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+```
 
+- One `except` block for several types: `except (ValueError, ZeroDivisionError) as error:`.
+- Python uses the **first** matching block, so put specific exceptions before general ones.
+- Hierarchy (simplified):
 
-TypeError
-Wrong data type operation.
+```
+BaseException
+└── Exception
+    ├── ArithmeticError  → ZeroDivisionError
+    ├── LookupError      → IndexError, KeyError
+    ├── OSError          → FileNotFoundError, PermissionError
+    ├── ValueError       → json.JSONDecodeError
+    └── TypeError
+```
 
-Example:
-"Python" + 10
+- `except OSError` also catches `FileNotFoundError` and `PermissionError`.
+- Batch processing: handle the error **inside** the loop so one bad item does not stop the rest (`for file_name in files: try: ... except FileNotFoundError: ...`).
 
+## 3. else and finally
 
-ZeroDivisionError
-Division by zero.
+```python
+try:
+    number = 10 / 2
+except ZeroDivisionError:
+    print("Division failed")
+else:
+    print("Success:", number)     # only if NO exception happened
+finally:
+    print("Always runs")          # always, error or not
+```
 
-Example:
-10 / 0
+| Block | Runs when |
+|---|---|
+| `try` | always first |
+| `except` | an exception matched |
+| `else` | the `try` block finished **without** an exception |
+| `finally` | always, even with `return`, `break` or an unhandled exception |
 
+- Use `finally` for cleanup: close files, release connections, print "completed".
+- `with open(...)` does the cleanup for files and is usually better than `finally`.
+- **Bug to avoid:**
 
-FileNotFoundError
-File does not exist.
+```python
+try:
+    file = open("data.txt", "w")       # if this fails, `file` does not exist
+    file.write("x")
+except Exception as error:
+    print(error)
+finally:
+    file.close()                       # UnboundLocalError
+```
 
-Example:
-open("missing.txt")
+Fix: use `with open(...) as file:`, or open before the `try`.
 
+- Database and API patterns: connect → `try` run query → `except` handle → `else` commit message → `finally` close connection.
 
-KeyError
-Dictionary key missing.
+## 4. raise
 
-Example:
-user["age"]
+```python
+def check_age(age):
+    if age < 0:
+        raise ValueError("Age cannot be negative")
+```
 
+- `raise` creates an exception on purpose, for **invalid input** or **broken business rules** (marks between 0 and 100, empty username, wrong email).
+- Raise the **most specific** type: `ValueError` for bad values, `FileNotFoundError` for missing files, a custom class for business errors. Avoid `raise Exception(...)`.
+- Validate early, and let the **caller** decide how to handle the error.
+- A bare `raise` inside `except` re-raises the same error (after logging, for example).
+- `raise NewError("...") from error` keeps the original error as the cause.
+- Do not use `assert` for input validation (phase 13). Use `raise`.
 
-IndexError
-List index does not exist.
+## 5. Custom Exceptions
 
-Example:
-items[10]
+```python
+class InsufficientBalanceError(Exception):
+    pass
 
+raise InsufficientBalanceError("Insufficient account balance")
+```
 
-6. Multiple Exception Handling
-Two approaches:
-Separate except blocks
-try:    operation()except ValueError:    passexcept TypeError:    pass
+- A custom exception is a class that inherits from `Exception`.
+- Names should end with `Error` and describe the problem (`InvalidAgeError`, `AuthenticationError`, `InvalidDocumentError`).
+- Good practice: a base class for your application.
 
+```python
+class AppError(Exception):
+    """Base class for all errors of this application."""
 
-Single except block
-except (ValueError, TypeError):    pass
+class InsufficientBalanceError(AppError):
+    def __init__(self, balance, amount):
+        super().__init__(f"Balance {balance} is less than {amount}")
+        self.balance = balance
+        self.amount = amount
+```
 
+`except AppError` then catches all of them. Extra attributes let the caller react to the error.
 
-Use separate blocks when different handling is required.
-7. else Block
-else runs only when no exception occurs.
+## 6. Logging
 
-Structure:
-try:    operation()except:    handle_error()else:    success()
-
-
-Use cases:
-- Successful calculations
-- Valid file processing
-- API success handling
-8. finally Block
-finally always executes.
-
-Example:
-try:    file.read()finally:    file.close()
-
-
-Used for:
-- Closing files
-- Database cleanup
-- Releasing resources
-9. Exception Flow
-try
- |
- |
-Error?
- |
- +----------------+
- |                |
-No               Yes
- |                |
-else           except
- |
- |
-finally
-
-10. raise Keyword
-raise creates an exception manually.
-
-Example:
-if age < 0:    raise ValueError("Invalid age")
-
-
-Used for:
-- Input validation
-- Business rules
-- Custom validation
-11. Custom Exceptions
-Custom exceptions create meaningful application errors.
-
-Example:
-class InvalidUserError(Exception):    pass
-
-
-Usage:
-raise InvalidUserError(    "User not valid")
-
-
-Common custom exceptions:
-- AuthenticationError
-- PaymentError
-- InvalidDocumentError
-- InsufficientBalanceError
-12. Logging
-Logging records application events and failures.
-
-Import:
+```python
 import logging
 
+logging.basicConfig(
+    filename="application.log",
+    level=logging.DEBUG,
+    format="%(asctime)s - %(levelname)s - %(message)s",
+)
+```
 
-Example:
-logging.error(    "Database failed")
+| Level | Value | Use |
+|---|---|---|
+| DEBUG | 10 | details for developers |
+| INFO | 20 | normal events |
+| WARNING | 30 | something unexpected (default level) |
+| ERROR | 40 | an operation failed |
+| CRITICAL | 50 | the program may not continue |
 
+- `logging.exception("message")` inside `except` logs the message **and the traceback**. `logging.error(error)` logs only the text.
+- Use `logging.info("Value: %s", value)`, not f-strings, in log calls.
+- `basicConfig` only works the first time. Call it once at the program's entry point (for example in `main()`), not at import time.
+- `logging.getLogger("AI_System")` gives a named logger. A named logger sends records to the root logger's handlers.
+- Logging writes to files and keeps history. `print` is only for the screen.
 
-13. Logging Levels
-Level	Purpose
-DEBUG	Detailed debugging
-INFO	Normal events
-WARNING	Possible problems
-ERROR	Application failures
-CRITICAL	Serious failures
+## 7. Real-World Patterns (file 07)
 
+| Pattern | Idea |
+|---|---|
+| Bank transaction | `raise InsufficientBalanceError`, log it, tell the user |
+| File processing | handle `FileNotFoundError` and `PermissionError` separately |
+| User registration | validate name and email, raise `InvalidUserError` |
+| API response | `raise ConnectionError(response["message"])` for error status |
+| JSON | `json.loads` inside `try / except json.JSONDecodeError` |
+| AI pipeline | log each step, raise `DocumentProcessingError` for empty content |
+| Retry | loop up to N attempts, catch `ConnectionError`, log a warning, try again |
 
-14. Exception Logging
-Use:
-logging.exception(    "Operation failed")
+A better retry loop:
 
+```python
+for attempt in range(1, attempts + 1):
+    try:
+        return call_api()
+    except ConnectionError as error:
+        logging.warning("Attempt %s failed: %s", attempt, error)
+        if attempt == attempts:
+            raise                              # give up and tell the caller
+        time.sleep(2 ** attempt)               # wait longer each time
+```
 
-Advantages:
-- Stores traceback
-- Helps debugging
-- Useful in production
-15. File Handling Exception Pattern
-Open File
-    |
-Try Reading
-    |
-Success?
-    |
-+-----------+
-|           |
-Yes         No
-|           |
-Process   Handle Error
+## 8. EAFP vs LBYL
 
-Common errors:
-- FileNotFoundError
-- PermissionError
-16. API Exception Handling Pattern
-Send Request
-      |
-Validate Response
-      |
-Success?
-      |
-+-------------+
-|             |
-Yes           No
-|             |
-Process     Retry / Log
+- **LBYL** ("look before you leap"): `if file.exists(): open(file)`. The file can disappear between the two lines.
+- **EAFP** ("easier to ask forgiveness"): `try: open(file) except FileNotFoundError: ...`. This is the Pythonic way for files, keys and conversions.
 
-Handle:
-- Timeout
-- Connection error
-- Invalid response
-- Authentication failure
-17. Database Exception Pattern
-Production flow:
-Connect Database
-        |
-Execute Query
-        |
-Commit
-        |
-Close Connection
+## 9. Common Mistakes
 
-Handle:
-- Connection failure
-- Query failure
-- Transaction rollback
-18. AI / GenAI Exception Handling
-RAG pipeline:
-Upload Document
-        |
-Validate File
-        |
-Extract Text
-        |
-Create Chunks
-        |
-Generate Embeddings
-        |
-Store Vector
-        |
-LLM Response
+| Mistake | Problem |
+|---|---|
+| `except:` or `except Exception:` everywhere | hides real bugs |
+| `raise Exception("...")` | the caller cannot catch it specifically |
+| `finally: file.close()` when `open` can fail | `UnboundLocalError` |
+| big `try` blocks | you do not know which line failed |
+| `pass` in `except` | the error disappears silently |
+| `logging.error(error)` without traceback | you cannot find where it happened |
+| `logging.basicConfig` at import time | surprises for code that imports your module |
+| catching an error and returning `None` without a message | callers fail later and nobody knows why |
 
-Possible failures:
-- Invalid file
-- Empty document
-- Parser failure
-- Embedding API error
-- Vector DB failure
-- LLM timeout
-19. Best Practices
-Do:
-- Catch specific exceptions
-- Use meaningful error messages
-- Log failures
-- Validate inputs
-- Use custom exceptions
-Avoid:
-- Empty except blocks
-- Catching all exceptions unnecessarily
-- Hiding errors
-- Using exceptions for normal logic
-20. Production Error Handling Pattern
-Input
- |
-Validation
- |
-Business Logic
- |
-Exception Handling
- |
-Logging
- |
-Response
+## Quick Revision
 
-21. Problem Solving Checklist
-When handling a problem:
-1. Identify possible failure points
-2. Choose correct exception type
-3. Add try-except
-4. Add validation
-5. Log failures
-6. Return useful message
-22. Interview Key Points
-Remember:
-- try → risky code
-- except → error handling
-- else → successful execution
-- finally → cleanup
-- raise → manual exception
-- custom exception → business errors
-- logging → production monitoring
+- `try` → `except` (error) → `else` (no error) → `finally` (always).
+- Catch specific exceptions, order them specific-first, keep `try` small.
+- `raise` for invalid input and business rules, with the most specific type.
+- Custom exception = class that inherits `Exception`. Use a base class.
+- `logging.exception` logs the traceback. Configure logging once.
+- Prefer `with` for resources. Retry with backoff and re-raise at the end.

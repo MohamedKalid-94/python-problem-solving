@@ -1,382 +1,84 @@
-# Phase 6 — Python Exception Handling
+# Phase 6 - Exception Handling
 
 ## Overview
 
-This phase focuses on handling runtime errors, building reliable Python applications, and developing production-level problem-solving skills.
-
-Exception handling is an important skill for backend development, APIs, automation systems, and AI/GenAI applications.
-
----
-
-# Topics Covered
-
-## 1. Try Except Basics
-
-Folder:
-
-
-01_try_except_basics/
-
-Concepts:
-
-- try block
-- except block
-- Handling runtime errors
-- ValueError handling
-- ZeroDivisionError handling
-- FileNotFoundError handling
-- User input validation
-
-
-Problems:
-
-- Calculator error handling
-- Invalid input handling
-- File reading errors
-- Safe operations
-
-
----
-
-## 2. Multiple Exceptions
-
-Folder:
-
-
-02_multiple_exceptions/
-
-Concepts:
-
-- Multiple except blocks
-- Handling different errors
-- Combined exception handling
-- Exception hierarchy
-
-
-Problems:
-
-- File processing errors
-- JSON processing errors
-- List and dictionary errors
-- API response validation
-
-
----
-
-## 3. Else and Finally
-
-Folder:
-
-
-03_else_finally/
-
-Concepts:
-
-- else block
-- finally block
-- Resource cleanup
-- Execution flow
-
-
-Problems:
-
-- File closing
-- Database connection cleanup
-- API request handling
-
-
----
-
-## 4. Raise Keyword
-
-Folder:
-
-
-04_raise_keyword/
-
-Concepts:
-
-- Manual exception creation
-- Validation rules
-- Business logic validation
-
-
-Problems:
-
-- Age validation
-- Password validation
-- Salary validation
-- API input validation
-
-
----
-
-## 5. Custom Exceptions
-
-Folder:
-
-
-05_custom_exceptions/
-
-Concepts:
-
-- Creating custom exception classes
-- Business-specific errors
-- Meaningful error messages
-
-
-Examples:
-
-- AuthenticationError
-- PaymentError
-- InvalidDocumentError
-- InsufficientBalanceError
-
-
----
-
-## 6. Logging Basics
-
-Folder:
-
-
-06_logging_basics/
-
-Concepts:
-
-- Python logging module
-- Logging levels
-- Error tracking
-- Production debugging
-
-
-Logging levels:
-
-
-DEBUG
-INFO
-WARNING
-ERROR
-CRITICAL
-
-
-Problems:
-
-- Application logs
-- Exception logs
-- API monitoring
-- AI pipeline logs
-
-
----
-
-## 7. Real World Exception Problems
-
-Folder:
-
-
-07_exception_handling_real_world_problems/
-
-Concepts:
-
-- Production error handling
-- Retry mechanism
-- System validation
-- Failure recovery
-
-
-Problems:
-
-- Banking system
-- User registration
-- File processing
-- API failure handling
-- AI document processing
-
-
----
-
-# Project Structure
-
-
-06_exception_handling/
-
-│
-├── 01_try_except_basics/
-│   └── 01_try_except_basics_complete.py
-│
-├── 02_multiple_exceptions/
-│   └── 02_multiple_exceptions_complete.py
-│
-├── 03_else_finally/
-│   └── 03_else_finally_complete.py
-│
-├── 04_raise_keyword/
-│   └── 04_raise_keyword_complete.py
-│
-├── 05_custom_exceptions/
-│   └── 05_custom_exceptions_complete.py
-│
-├── 06_logging_basics/
-│   └── 06_logging_basics_complete.py
-│
-├── 07_exception_handling_real_world_problems/
-│   └── 07_exception_handling_real_world_problems_complete.py
-│
-├── interview_qanda.md
+Errors happen: wrong input, missing files, bad API responses, empty data. Exception handling lets your program **catch** errors, give clear messages, clean up resources and keep running. This phase covers `try / except`, multiple exceptions, `else` and `finally`, the `raise` keyword, custom exceptions, logging, and real-world error handling (bank, files, registration, API, JSON, AI pipeline, retries).
+
+## What You Will Learn
+
+- `try / except` and the common built-in exceptions
+- Handling several exceptions, exception order and the hierarchy
+- `else` (no error happened) and `finally` (always runs)
+- `raise`: validating input and business rules
+- Custom exception classes
+- Logging with levels, files and tracebacks
+- Real-world patterns: validation, API errors, batch processing, retry
+
+## Folder Structure
+
+```
+phase_06_exception_handling/
+├── 01_try_except_basics_complete.py
+├── 02_multiple_exceptions_complete.py
+├── 03_else_finally_complete.py
+├── 04_raise_keyword_complete.py
+├── 05_custom_exceptions_complete.py
+├── 06_logging_basics_complete.py
+├── 07_exception_handling_real_world_problems_complete.py
+├── README.md
 ├── notes.md
 ├── practice.md
-└── README.md
+└── interview_qanda.md
+```
 
----
+## What Is In Each File
 
-# Exception Handling Flow
+| File | Examples |
+|---|---|
+| 01 Basics | `Exception`, `ZeroDivisionError`, `ValueError` (`int("python")`), validation, `FileNotFoundError`, safe calculator, safe file writer (`PermissionError`), payment |
+| 02 Multiple | several `except` blocks, `(ValueError, ZeroDivisionError)`, file + JSON (`JSONDecodeError`), `IndexError`, `KeyError`, `TypeError`, API response, batch files, data conversion |
+| 03 Else / finally | `else` with and without error, `finally` closing a file, safe file operation, login, database pattern, API request |
+| 04 Raise | `raise ValueError` for age, password, marks, salary, missing file, API request, bank transaction, empty AI document |
+| 05 Custom | `InvalidAgeError`, `InsufficientBalanceError`, `AuthenticationError`, `InvalidDocumentError` |
+| 06 Logging | levels (DEBUG to CRITICAL), `basicConfig` to a file, `logging.exception`, file / API / AI pipeline logging, custom logger |
+| 07 Real world | bank, files, user registration, API, JSON, AI document pipeline, retry mechanism |
 
+## Expected Results of Some Examples
 
-Application
-|
-↓
-Risky Operation
-|
-↓
-Exception Occurs?
-|
-+---+---+
-|       |
-No      Yes
-|       |
-Success  Handle Error
-|
-↓
-Cleanup
+| Example | Output |
+|---|---|
+| `10 / 2` in try / except / else | `Calculation successful: 5.0` |
+| `10 / 0` | `Cannot divide by zero` |
+| `int("python")` | `Invalid number format` |
+| safe calculator `(10, 2)`, `(20, 0)`, `(30, 5)` | `10 / 2 = 5.0`, `Cannot divide 20 by zero`, `30 / 5 = 6.0` |
+| safe data conversion of `["100", "Python", "200"]` | `Python cannot convert`, `Valid Data: [100, 200]` |
+| retry mechanism (succeeds on attempt 3) | `Retrying...` twice, then `API Connected` |
 
----
+## How to Run
 
-# Skills Developed
+```
+cd code/phase_06_exception_handling
+python 03_else_finally_complete.py
+```
 
-After completing this phase:
+Files 06 and 07 write `application.log` and `system_errors.log` in the current folder. Other examples create `data.txt`, `example.txt`, `output.txt` and `empty_document.txt`.
 
-## Python Skills
+## Things to Know About These Files
 
-✅ try-except handling  
-✅ Multiple exception handling  
-✅ Input validation  
-✅ Custom exceptions  
-✅ Logging implementation  
-✅ Error debugging  
+- **`finally_execution` (file 03) has a bug:** `file = open(...)` is **inside** the `try`. If `open` fails, `file` never exists and `finally: file.close()` raises `UnboundLocalError`, hiding the real error. Open the file before the `try`, or use `with`.
+- **Too broad:** `except Exception` and `raise Exception("...")` appear in several files (basics, `salary_validation`, `bank_transaction`). Catch and raise **specific** types so you do not hide bugs.
+- **Custom exceptions** inherit directly from `Exception` and carry only a message. Real projects use a base class (`class AppError(Exception)`) so one `except AppError` catches all of them.
+- **Logging configured at import time:** `logging.basicConfig(...)` at the top of files 06 and 07 runs when the file is imported, and `basicConfig` only works the first time. Configure logging once in `main()` or at the application entry point.
+- **Traceback lost:** `logging.error(error)` logs only the message. `logging.exception(...)` (inside `except`) also logs the traceback.
+- **f-strings in logging calls** (`logging.error(f"API failed: {error}")`) always build the string. `logging.error("API failed: %s", error)` builds it only if the level is enabled.
+- **`custom_logger`** creates a logger but no handler of its own. It works because the root logger from `basicConfig` has a file handler.
+- **Retry example** has no waiting time between attempts and raises no final error if every attempt fails. Real retry loops use `time.sleep` with backoff and re-raise at the end.
+- `user_input_validation` uses a fixed string (`"25"`), not `input()`.
 
+## Skills After This Phase
 
-## Problem Solving Skills
-
-✅ Identify failure points  
-✅ Design safe programs  
-✅ Handle unexpected scenarios  
-✅ Create meaningful error messages  
-✅ Debug application failures  
-
-
-## Engineering Skills
-
-✅ Production error handling  
-✅ Application monitoring  
-✅ Resource management  
-✅ Failure recovery patterns  
-
-
----
-
-# Exception Handling in Real Applications
-
-## Backend API
-
-
-Request
-|
-Validation
-|
-Business Logic
-|
-Exception Handler
-|
-Response
-
-
-## AI / GenAI Pipeline
-
-
-Document Upload
-|
-↓
-File Validation
-|
-↓
-Text Extraction
-|
-↓
-Chunking
-|
-↓
-Embedding Generation
-|
-↓
-Vector Storage
-|
-↓
-LLM Response
-
-
-Possible failures:
-
-- Invalid document
-- Empty content
-- Embedding API failure
-- Vector database error
-- LLM timeout
-
-
----
-
-# Technologies Used
-
-- Python
-- logging module
-- pathlib
-- json module
-- Exception classes
-
-
----
-
-# How to Run
-
-Navigate:
-
-```bash
-cd 06_exception_handling
-
-Run any problem:
-python 01_try_except_basics/01_try_except_basics_complete.py
-
-Example:
-python 07_exception_handling_real_world_problems/07_exception_handling_real_world_problems_complete.py
-
-Interview Preparation
-This phase covers:
-- What is exception handling?
-- Difference between error and exception
-- try vs except
-- else vs finally
-- raise keyword
-- Custom exceptions
-- Logging best practices
-- Production error handling
-- AI pipeline failure handling
-Learning Outcome
-After completing Phase 6, you can:
-
-✅ Build stable Python applications
-✅ Handle runtime failures
-✅ Create production-ready error handling
-✅ Implement logging systems
-✅ Debug problems effectively
-✅ Handle failures in AI/GenAI workflows
+- Catch the right exception and show a useful message
+- Use `else` and `finally` correctly
+- Validate data with `raise` and write custom exceptions
+- Log errors with levels and tracebacks
+- Build safer file, API and data-processing code
