@@ -2,8 +2,6 @@
 =========================================================
 Topic : CSV File Processing in Python
 
-Author: Mohamed Kalid
-
 Covered:
 
 1. Create CSV files
@@ -24,9 +22,7 @@ from pathlib import Path
 from collections import Counter
 
 def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 70); print(title); print("=" * 70)
 
 def create_employee_csv():
     separator("1. Create Employee CSV")
@@ -56,10 +52,7 @@ def read_csv_using_dictreader():
     with open("employees.csv", "r") as file:
         reader = csv.DictReader(file)
         for employee in reader:
-            print(
-                employee["name"],
-                employee["role"]
-            )
+            print(employee["name"],employee["role"])
 
 def write_csv_using_dictwriter():
     separator("4. Write CSV Using DictWriter")
@@ -77,20 +70,9 @@ def write_csv_using_dictwriter():
         }
     ]
 
-    with open(
-        file_name,
-        "w",
-        newline=""
-    ) as file:
-        field_names = [
-            "id",
-            "project",
-            "status"
-        ]
-        writer = csv.DictWriter(
-            file,
-            fieldnames=field_names
-        )
+    with open(file_name,"w",newline="") as file:
+        field_names = ["id","project","status"]
+        writer = csv.DictWriter(file,fieldnames=field_names)
         writer.writeheader()
         writer.writerows(projects)
     print("Projects CSV created")
@@ -105,9 +87,7 @@ def employee_salary_analysis():
     with open("employees.csv", "r") as file:
         reader = csv.DictReader(file)
         for employee in reader:
-            salary = int(
-                employee["salary"]
-            )
+            salary = int(employee["salary"])
             total_salary += salary
             employee_count += 1
 
@@ -115,20 +95,9 @@ def employee_salary_analysis():
                 highest_salary = salary
                 highest_employee = employee["name"]
 
-    average_salary = (
-        total_salary / employee_count
-    )
-
-    print(
-        "Average Salary:",
-        average_salary
-    )
-
-    print(
-        "Highest Salary Employee:",
-        highest_employee
-    )
-
+    average_salary = (total_salary / employee_count)
+    print("Average Salary:",average_salary)
+    print("Highest Salary Employee:",highest_employee)
 
 def role_counter():
     separator("6. Role Frequency Analysis")
@@ -138,14 +107,9 @@ def role_counter():
         reader = csv.DictReader(file)
 
         for employee in reader:
-            roles.append(
-                employee["role"]
-            )
-
+            roles.append(employee["role"])
     role_count = Counter(roles)
     print(role_count)
-
-
 
 def filter_csv_data():
     separator("7. Filter CSV Data")
@@ -156,27 +120,12 @@ def filter_csv_data():
             if employee["role"] == "Developer":
                 developers.append(employee)
 
-    with open(
-        "developers.csv",
-        "w",
-        newline=""
-    ) as file:
-        field_names = [
-            "id",
-            "name",
-            "role",
-            "salary"
-        ]
-        writer = csv.DictWriter(
-            file,
-            fieldnames=field_names
-        )
+    with open("developers.csv","w",newline="") as file:
+        field_names = ["id","name","role","salary"]
+        writer = csv.DictWriter(file,fieldnames=field_names)
         writer.writeheader()
         writer.writerows(developers)
-
-    print(
-        "Developer CSV created"
-    )
+    print("Developer CSV created")
 
 def remove_duplicate_records():
     separator("8. Remove Duplicate Records")
@@ -196,22 +145,11 @@ def remove_duplicate_records():
 
 def csv_data_cleaning():
     separator("9. CSV Data Cleaning")
-
     raw_users = [
-        {
-            "name": "Alice",
-            "email": "alice@gmail.com"
-        },
-        {
-            "name": "",
-            "email": "invalid"
-        },
-        {
-            "name": "Bob",
-            "email": "bob@gmail.com"
-        }
+        {"name": "Alice","email": "alice@gmail.com"},
+        {"name": "","email": "invalid"},
+        {"name": "Bob","email": "bob@gmail.com"}
     ]
-
 
     clean_users = [
         user
@@ -224,26 +162,13 @@ def csv_data_cleaning():
 def ai_dataset_preprocessing():
     separator("10. AI Dataset Processing Example")
     documents = [
-        {
-            "id": 1,
-            "text": "Python programming language"
-        },
-        {
-            "id": 2,
-            "text": "AI and Machine Learning"
-        },
-        {
-            "id": 3,
-            "text": ""
-        }
+        {"id": 1,"text": "Python programming language"},
+        {"id": 2,"text": "AI and Machine Learning"},
+        {"id": 3,"text": ""}
     ]
 
-
     processed_documents = [
-        {
-            "id": doc["id"],
-            "length": len(doc["text"])
-        }
+        {"id": doc["id"],"length": len(doc["text"])}
         for doc in documents
         if doc["text"]
     ]
@@ -253,15 +178,8 @@ def pathlib_csv_operations():
     separator("11. CSV File Information")
     file = Path("employees.csv")
     if file.exists():
-        print(
-            "File:",
-            file.name
-        )
-        print(
-            "Size:",
-            file.stat().st_size,
-            "bytes"
-        )
+        print("File:",file.name)
+        print("Size:",file.stat().st_size,"bytes")
 
 def main():
     create_employee_csv()

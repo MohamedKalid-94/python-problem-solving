@@ -2,7 +2,6 @@
 =========================================================
 Topic : File Read and Write Operations
 
-Author: Mohamed Kalid
 
 Covered:
 1. Create and write files
@@ -22,9 +21,7 @@ from pathlib import Path
 from collections import Counter
 
 def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 70); print(title); print("=" * 70)
 
 def create_and_write_file():
     separator("1. Create and Write File")
@@ -33,9 +30,7 @@ def create_and_write_file():
         file.write("Python is powerful\n")
         file.write("Python is used in AI\n")
         file.write("Python supports Generative AI\n")
-
     print("File created successfully")
-
 
 def read_complete_file():
     separator("2. Read Complete File")
@@ -44,14 +39,12 @@ def read_complete_file():
         content = file.read()
     print(content)
 
-
 def read_line_by_line():
     separator("3. Read File Line by Line")
     file_name = "sample.txt"
     with open(file_name, "r") as file:
         for line in file:
             print(line.strip())
-
 
 def count_words():
     separator("4. Word Frequency Counter")
@@ -61,7 +54,6 @@ def count_words():
     words = content.lower().split()
     frequency = Counter(words)
     print(frequency)
-
 
 def search_text():
     separator("5. Search Text in File")
@@ -73,7 +65,6 @@ def search_text():
         print(f"{search_word} found")
     else:
         print(f"{search_word} not found")
-
 
 def replace_text():
     separator("6. Replace Text")
@@ -88,7 +79,6 @@ def replace_text():
         file.write(updated_content)
     print("Text replaced successfully")
 
-
 def copy_file_content():
     separator("7. Copy File Content")
     source = "sample.txt"
@@ -98,7 +88,6 @@ def copy_file_content():
     with open(destination, "w") as destination_file:
         destination_file.write(content)
     print("File copied successfully")
-
 
 def log_file_analyzer():
     separator("8. Log File Analyzer Problem")
@@ -131,7 +120,6 @@ INFO Request Completed
         }
     )
 
-
 def document_processing_example():
     separator("9. AI Document Processing Example")
     documents = """
@@ -148,12 +136,9 @@ def document_processing_example():
         for sentence in content.split(".")
         if sentence.strip()
     ]
-
     print("Document chunks:")
     for chunk in sentences:
         print(chunk)
-
-
 
 def file_information():
     separator("10. File Information")
@@ -162,11 +147,8 @@ def file_information():
         print("File Name:", file.name)
         print("File Size:", file.stat().st_size, "bytes")
         print("Extension:", file.suffix)
-
     else:
         print("File does not exist")
-
-
 
 def main():
     create_and_write_file()
@@ -179,7 +161,6 @@ def main():
     log_file_analyzer()
     document_processing_example()
     file_information()
-
 
 if __name__ == "__main__":
     main()

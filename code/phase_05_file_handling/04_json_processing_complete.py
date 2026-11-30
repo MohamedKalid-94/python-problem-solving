@@ -2,8 +2,6 @@
 =========================================================
 Topic : JSON File Processing in Python
 
-Author: Mohamed Kalid
-
 Covered:
 
 1. Create JSON files
@@ -21,30 +19,16 @@ import json
 from pathlib import Path
 
 def separator(title):
-    print("\n" + "=" * 60)
-    print(title)
-    print("=" * 60)
+    print("\n" + "=" * 70); print(title); print("=" * 70)
 
 def create_json_file():
     separator("1. Create JSON File")
-    user_data = {
-        "id": 101,
-        "name": "Kalid",
-        "role": "AI Engineer",
-        "skills": [
-            "Python",
-            "RAG",
-            "LangChain"
-        ]
+    user_data = {"id": 101,"name": "Kalid","role": "AI Engineer",
+        "skills": ["Python","RAG","LangChain"]
     }
 
     with open("user.json", "w") as file:
-        json.dump(
-            user_data,
-            file,
-            indent=4
-        )
-
+        json.dump(user_data,file,indent=4)
     print("JSON file created")
 
 def read_json_file():
@@ -57,24 +41,15 @@ def update_json_data():
     separator("3. Update JSON Data")
     with open("user.json", "r") as file:
         data = json.load(file)
-    data["skills"].append(
-        "LangGraph"
-    )
+    data["skills"].append("LangGraph")
     data["experience"] = "8 years"
     with open("updated_user.json", "w") as file:
-        json.dump(
-            data,
-            file,
-            indent=4
-        )
+        json.dump(data,file,indent=4)
     print("JSON updated")
 
 def json_to_string_conversion():
     separator("4. JSON Serialization")
-    data = {
-        "model": "LLM",
-        "temperature": 0.7
-    }
+    data = {"model": "LLM","temperature": 0.7}
     json_string = json.dumps(data)
     print(json_string)
 
@@ -138,11 +113,7 @@ def api_response_processing():
         for user in api_response["users"]
         if user["active"]
     ]
-
-    print(
-        "Active Users:",
-        active_users
-    )
+    print("Active Users:",active_users)
 
 def configuration_manager():
     separator("8. Configuration Management")
@@ -153,11 +124,7 @@ def configuration_manager():
     }
 
     with open("config.json", "w") as file:
-        json.dump(
-            config,
-            file,
-            indent=4
-        )
+        json.dump(config,file,indent=4)
 
     with open("config.json", "r") as file:
         loaded_config = json.load(file)
@@ -187,15 +154,8 @@ def rag_metadata_storage():
     }
 
 
-    with open(
-        "metadata.json",
-        "w"
-    ) as file:
-        json.dump(
-            metadata,
-            file,
-            indent=4
-        )
+    with open("metadata.json","w") as file:
+        json.dump(metadata,file,indent=4)
     print(metadata)
 
 def json_data_validation():
@@ -223,15 +183,8 @@ def pathlib_json_operations():
     separator("11. JSON File Information")
     file = Path("user.json")
     if file.exists():
-        print(
-            "File:",
-            file.name
-        )
-        print(
-            "Size:",
-            file.stat().st_size,
-            "bytes"
-        )
+        print("File:",file.name)
+        print("Size:",file.stat().st_size,"bytes")
 
 def main():
     create_json_file()
