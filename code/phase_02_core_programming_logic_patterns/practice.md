@@ -144,4 +144,4 @@ Run each script first. Then solve these. For each problem write a function that 
 93. Solve problem 69 (Two Sum) with a nested loop and with a dictionary. Compare the time for 10,000 numbers.
 94. Choose the pattern for each: "count words of a text", "longest streak of increases", "sum of 100,000 ranges", "group students by grade", "pair that adds up to a number in sorted data".
 95. Take five scripts of this phase and turn them into functions with `assert` checks, including an empty input.
-96. For three scripts, write the
+96. For three scripts, write the time and space complexity in a comment.

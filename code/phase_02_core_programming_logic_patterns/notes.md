@@ -242,4 +242,38 @@ for current in numbers[1:]:
 - Robot: `RIGHT` adds 1, `LEFT` subtracts 1 (final position `2`).
 - Bank: `balance += transaction` for deposits and withdrawals (final `2000`).
 - Game: add the points (final score `40`).
-- Real simulations also need rules for
+- Real simulations also need rules for invalid input (for example withdrawing a negative amount).
+
+## Complexity Cheat Sheet
+
+| Pattern | Time | Space |
+|---|---|---|
+| counter, accumulator, max / min, filter, transform | O(n) | O(1) / O(n) |
+| linear search | O(n) | O(1) |
+| frequency map, grouping, hash map | O(n) | O(n) |
+| two pointers | O(n) | O(1) |
+| sliding window | O(n) | O(1) |
+| prefix sum | O(n) build, O(1) per query | O(n) |
+| nested loops | O(n × m) / O(n²) | O(1) |
+| state tracking | O(n) | O(1) |
+
+## Edge Cases to Always Check
+
+| Case | What can go wrong |
+|---|---|
+| empty list | `numbers[0]` raises `IndexError`; average raises `ZeroDivisionError` |
+| value not found | the script prints nothing, or returns the wrong thing |
+| one item | two-pointer and window loops may not run |
+| `k` larger than the list | the window result is wrong without an error |
+| duplicates / ties | first, last or overwritten value |
+| negative numbers | positive-only assumptions fail |
+| unsorted data | two-pointer pair sum and binary search give wrong answers |
+
+## Quick Revision
+
+- Counter starts at 0, accumulator at 0 or 1, max / min at the first item, search with a flag and `break`.
+- Filter keeps some items, transform changes every item.
+- Frequency map: `get(item, 0) + 1`. Grouping: `setdefault(key, []).append(item)`.
+- Two pointers on sorted data, sliding window add-new-remove-old, prefix sum `prefix[r + 1] - prefix[l]`.
+- Dictionaries and sets turn O(n) lookups into O(1).
+- Always handle empty input and "not found".

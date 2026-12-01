@@ -66,4 +66,43 @@ Empty input (`numbers[0]` raises `IndexError`, an average raises `ZeroDivisionEr
 ### 20. Why is index mapping risky with duplicate values?
 `index_map[value] = index` overwrites earlier entries, so only the **last** index is kept. Store a list of indexes, or check `if value not in index_map` to keep the first.
 
-### 21. How would you detect the first duplicate in one
+### 21. How would you detect the first duplicate in one pass?
+Keep a `seen` set. For each item, if it is already in `seen` it is the first duplicate. Otherwise add it. O(n) time, O(n) space.
+
+### 22. How would you solve Two Sum on unsorted data?
+Loop once and keep a dictionary of value → index. For each number, check whether `target - number` is already in the dictionary. This is O(n). A nested loop is O(n²).
+
+### 23. What is the time complexity of comparing every pair of elements?
+O(n²) (about n × (n - 1) / 2 pairs). `for j in range(i + 1, n)` avoids repeating pairs and comparing an item with itself.
+
+### 24. How do you count changes in a sequence (state tracking)?
+Remember the previous value, compare each current value with it, increase a counter when they differ, then update the previous value. `[Red, Red, Green, Green, Yellow, Red]` has 3 changes.
+
+### 25. Why is the "cache example" in the script not really a cache?
+It calculates and stores one value. A real cache is checked **before every calculation** (`if key in cache: return cache[key]`), and large caches also need a size limit (an LRU policy).
+
+### 26. How do you model a simulation such as a bank account or a robot?
+Keep the state in variables (`balance`, `position`), loop through the events, and update the state with clear rules. Add rules for invalid events, for example reject a withdrawal that would make the balance negative.
+
+### 27. Which pattern would you use for each of these?
+Count words: counter or frequency map. Longest streak of increases: state tracking. Many range sums: prefix sum. Group students by grade: grouping. Pair with a given sum in sorted data: two pointers. Maximum sum of 3 consecutive days: sliding window. Duplicates: hash set.
+
+### 28. Why is `number not in unique_list` slow for big lists?
+`in` on a list scans from the start every time, so the whole loop is O(n²). A set makes each check O(1) on average.
+
+### 29. Why should money calculations like `amount * 83.50` use care?
+Floats cannot represent every decimal exactly, so small errors appear (`0.1 + 0.2` is `0.30000000000000004`). For money use integers (paise or cents) or `decimal.Decimal`.
+
+### 30. How do you move from these scripts to professional code?
+Put each pattern in a **function** that takes input and returns a result, validate the input, handle the empty and not-found cases, add `assert` checks or tests, and state the time and space complexity. Phase 12 does this for the same patterns.
+
+## Practical Tasks
+
+1. Write a function that counts positive numbers and handles an empty list.
+2. Remove duplicates from a list in O(n) and keep the order.
+3. Find a pair with a target sum in sorted data with two pointers.
+4. Find the maximum sum of `k` consecutive numbers in O(n).
+5. Answer 5 range-sum queries with a prefix array.
+6. Solve Two Sum with a dictionary.
+7. Group names by their first letter.
+8. Count how many times a list of states changes.
