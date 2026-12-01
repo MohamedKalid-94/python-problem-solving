@@ -1,361 +1,111 @@
-![Python](https://img.shields.io/badge/Python-Collections-blue)
-Author: Mohamed Kalid
+# Phase 3 - Data Structures and Python Built-ins
 
----
+## Overview
 
-# Overview
+Data structures decide how you store and process data. This phase covers Python's four core containers, **lists, tuples, dictionaries and sets**, and the `collections` module (`Counter`, `defaultdict`, `deque`, `namedtuple`). It ends each topic with interview-style problems and real-world examples.
 
-Python provides a powerful built-in module called:
+## What You Will Learn
 
-```python
-collections
+- Lists: creation, indexing, methods, traversal, searching, sorting, copying, nested lists, comprehensions
+- Tuples: creation, the single-element tuple, packing and unpacking, nested tuples, tuple vs list
+- Dictionaries: access with `[]` and `get()`, update, delete, iteration, nested data, comprehensions, hashing
+- Sets: uniqueness, add / remove, set math (union, intersection, difference), `frozenset`
+- `Counter`, `defaultdict`, `deque`, `namedtuple`
+- Mutability, hashability, shallow vs deep copy
+- Time complexity of the main operations
+- Choosing the right structure for a problem
 
-The collections module contains specialized container
-data structures that extend Python's default:
-- list
-- tuple
-- dictionary
-- set
-These containers provide better performance,
-cleaner code, and useful patterns for real-world
-software development.
-Learning Objectives
-After completing this module, you will understand:
-- How Counter works internally
-- How to count frequencies efficiently
-- How defaultdict avoids KeyError
-- How deque implements queues and stacks
-- How namedtuple creates structured records
-- How to select the correct collection
-- How collections are used in real projects
-Folder Structure
-05_collections_module/
+## Folder Structure
 
-│
-├── 01_counter_complete.py
-│
-├── 02_defaultdict_complete.py
-│
-├── 03_deque_complete.py
-│
-├── 04_namedtuple_complete.py
-│
-├── 05_collections_real_world_examples.py
-│
-├── interview_qanda.md
-│
+```
+phase_03_data_structures_python_builtins/
+├── 01_lists_everything/
+│   ├── 01_list_creation_access_indexing.py
+│   ├── 02_list_operations_methods.py
+│   ├── 03_list_traversal_search_sort.py
+│   ├── 04_list_copy_nested_memory.py
+│   └── 05_list_comprehension_interview.py
+├── 02_tuples_everything/
+│   ├── 01_tuple_creation_access.py
+│   ├── 02_tuple_operations_unpacking.py
+│   ├── 03_nested_tuple_methods.py
+│   ├── 04_tuple_vs_list_memory.py
+│   └── 05_tuple_interview_examples.py
+├── 03_dictionaries_everything/
+│   ├── 01_dictionary_creation_access.py
+│   ├── 02_dictionary_update_delete_methods.py
+│   ├── 03_dictionary_iteration_nested.py
+│   ├── 04_dictionary_comprehension_hashing.py
+│   └── 05_dictionary_interview_examples.py
+├── 04_sets_everything/
+│   ├── 01_set_creation_operations.py
+│   ├── 02_set_add_remove_methods.py
+│   ├── 03_set_mathematical_operations.py
+│   ├── 04_frozenset_hashing_complexity.py
+│   └── 05_set_interview_examples.py
+├── 05_collections_module/
+│   ├── 01_counter_complete.py
+│   ├── 02_defaultdict_complete.py
+│   ├── 03_deque_complete.py
+│   ├── 04_namedtuple_complete.py
+│   └── 05_collections_real_world_examples.py
+├── README.md
+├── notes.md
 ├── practice.md
-│
-└── notes.md
-
-1. Counter
-What is Counter?
-Counter is a dictionary subclass used for
-counting the frequency of hashable objects.
-
-Import:
-from collections import Counter
-
-
-Example:
-from collections import Counternumbers = [1,2,2,3,3,3]count = Counter(numbers)print(count)
-
-
-Output:
-Counter({
-3:3,
-2:2,
-1:1
-})
-
-Counter Important Methods
-Method	Purpose
-most_common()	Find highest frequency items
-elements()	Return repeated elements
-update()	Add counts
-subtract()	Remove counts
-total()	Total count
-
-
-Counter Use Cases
-Examples:
-- Word frequency
-- Log analysis
-- Product analytics
-- NLP preprocessing
-- Recommendation systems
-2. defaultdict
-What is defaultdict?
-defaultdict is a dictionary that automatically
-creates a default value when a missing key is accessed.
-
-Import:
-from collections import defaultdict
-
-
-Example
-Normal dictionary:
-data = {}data["count"] += 1
-
-
-Problem:
-KeyError
-
-Using defaultdict:
-data = defaultdict(int)data["count"] += 1
-
-
-Output:
-count:1
-
-Common Factories
-int
-Counting:
-defaultdict(int)
-
-
-list
-Grouping:
-defaultdict(list)
-
-
-set
-Unique grouping:
-defaultdict(set)
-
-
-lambda
-Custom values:
-defaultdict(lambda:"Unknown")
-
-
-defaultdict Use Cases
-Examples:
-- Group employees
-- Group students
-- Data aggregation
-- Graph representation
-- Data pipelines
-3. deque
-What is deque?
-deque means:
-Double Ended Queue
-
-It allows insertion and deletion from both ends.
-
-Import:
-from collections import deque
-
-
-Why deque?
-List:
-insert(0,value)
-
-
-Complexity:
-O(n)
-
-deque:
-appendleft(value)
-
-
-Complexity:
-O(1)
-
-deque Methods
-Method	Purpose
-append()	Add right
-appendleft()	Add left
-pop()	Remove right
-popleft()	Remove left
-rotate()	Rotate elements
-maxlen	Fixed size queue
-
-
-deque Use Cases
-Examples:
-- Queue systems
-- Stack implementation
-- Browser history
-- BFS traversal
-- Sliding window problems
-- Message queues
-4. namedtuple
-What is namedtuple?
-namedtuple creates tuple-like objects
-with named fields.
-
-Import:
-from collections import namedtuple
-
-
-Example
-Without namedtuple:
-employee[2]
-
-
-Problem:
-
-Unknown meaning.
-
-With namedtuple:
-employee.salary
-
-
-Readable.
-namedtuple Methods
-Method	Purpose
-_fields	Get field names
-_asdict()	Convert to dictionary
-_replace()	Create updated copy
-_make()	Create from iterable
-
-
-namedtuple Use Cases
-Examples:
-- API responses
-- Database rows
-- Configuration objects
-- Lightweight records
-Real World Examples
-This module contains examples of:
-Log Analyzer
-Uses:
-Counter
-
-Purpose:
-
-Count:
-- ERROR
-- WARNING
-- INFO
-E-Commerce Analytics
-Uses:
-Counter + defaultdict
-
-Purpose:
-- Product sales
-- Category grouping
-Task Queue System
-Uses:
-deque
-
-Purpose:
-
-FIFO processing.
-Employee Database
-Uses:
-namedtuple
-
-Purpose:
-
-Store structured records.
-Interview Topics Covered
-This module covers:
-Counter
-- Frequency counting
-- Top K problems
-- Duplicate detection
-- Word analysis
-defaultdict
-- Grouping problems
-- Counting problems
-- Nested dictionaries
-deque
-- Queue implementation
-- Stack implementation
-- Sliding window
-- BFS
-namedtuple
-- Immutable records
-- Data objects
-- Tuple alternatives
-Time Complexity Summary
-Collection	Operation	Complexity
-Counter	Lookup	O(1)
-defaultdict	Lookup	O(1)
-deque	append	O(1)
-deque	appendleft	O(1)
-deque	pop	O(1)
-deque	popleft	O(1)
-namedtuple	Access	O(1)
-
-
-When To Use What?
-Need frequency counting?
-Use:
-Counter
-
-Need grouping?
-Use:
-defaultdict(list)
-
-Need fast queue operations?
-Use:
-deque
-
-Need readable immutable records?
-Use:
-namedtuple
-
-Practice Roadmap
-Complete:
-practice.md
-
-Topics:
-- Counter problems
-- Grouping problems
-- Queue problems
-- Stack problems
-- BFS problems
-- Real-world mini projects
-Interview Preparation
-Review:
-interview_qanda.md
-
-Includes:
-- Concept questions
-- Coding questions
-- Comparison questions
-- Real-world scenarios
-Module Completion Checklist
-Counter
-- [x] Creation
-- [x] Counting
-- [x] Methods
-- [x] Real examples
-defaultdict
-- [x] Factories
-- [x] Grouping
-- [x] Nested structures
-deque
-- [x] Queue
-- [x] Stack
-- [x] Sliding window
-- [x] BFS
-namedtuple
-- [x] Creation
-- [x] Methods
-- [x] Comparisons
-Final Outcome
-After completing this module, you can:
-
-✅ Choose the right Python collection
-✅ Write cleaner Python code
-✅ Solve common interview problems
-✅ Build efficient data processing logic
-✅ Apply collections in AI/Backend projects  
-Next Learning Path
-Continue with:
-Advanced Python Concepts
-
-Topics:
-
-- Comprehensions
-- Iterators
-- Generators
-- Decorators
-- Context Managers
-- Type Hints
-- Async Python
----
+└── interview_questions.md
+```
+
+## What Is In Each Folder
+
+| Folder | Examples |
+|---|---|
+| 01 Lists | `[]`, mixed types, indexing, `append` / `insert` / `extend` / `remove` / `pop` / `clear`, `enumerate`, `index`, `count`, `sort` vs `sorted`, `reverse`, assignment vs `copy()` vs slice vs `deepcopy`, list comprehensions, Celsius to Fahrenheit |
+| 02 Tuples | `()`, `(10)` vs `(10,)`, slicing, packing / unpacking, swap, `*middle`, nested tuples, `count` / `index`, list vs tuple (size, speed, hashing), returning several values, sorting tuples, `enumerate`, `zip` |
+| 03 Dictionaries | `{}`, `dict(...)`, `[]` vs `get()`, `keys` / `values` / `items`, valid key types, duplicate keys, `update`, `setdefault`, `pop`, `popitem`, `del`, `fromkeys`, nested dictionaries, dictionary comprehension, hashing, frequency, `max(..., key=...)`, `\|`, sorting, inverting, grouping |
+| 04 Sets | `set()`, `{}` trap, duplicates, `add` / `update` / `remove` / `discard` / `pop`, union `\|`, intersection `&`, difference `-`, symmetric difference `^`, subset / superset / disjoint, `frozenset`, interview problems |
+| 05 Collections | `Counter` (`update`, `subtract`, `elements`, `most_common`, `total`, arithmetic), `defaultdict` (`int`, `list`, `set`, nested), `deque` (`appendleft`, `popleft`, `rotate`, `maxlen`), `namedtuple` (`_make`, `_asdict`, `_replace`), real-world systems |
+
+## Expected Results of Some Examples
+
+| Example | Output |
+|---|---|
+| `[10, 20, 30]` after append 40, insert 15 at 1, extend 50 and 60, remove 20, pop | `[10, 15, 30, 40, 50]` (pop returns `60`) |
+| `[50, 20, 40, 10, 30]` sorted ascending / descending | `[10, 20, 30, 40, 50]` / `[50, 40, 30, 20, 10]` |
+| Celsius `[0, 20, 30]` to Fahrenheit | `[32.0, 68.0, 86.0]` |
+| `first, *middle, last = (10, 20, 30, 40, 50)` | `10`, `[20, 30, 40]`, `50` |
+| marks `(85, 92, 78, 95, 88)`: max / min / sum / average | `95`, `78`, `438`, `87.6` |
+| `max(employees, key=employees.get)` for Alice 75000, Bob 90000, Chris 82000, David 95000 | `David` |
+| `Counter("MISSISSIPPI")` | `Counter({'I': 4, 'S': 4, 'P': 2, 'M': 1})` |
+| `Counter("programming").most_common(3)` | `[('r', 2), ('g', 2), ('m', 2)]` |
+| `deque([1, 2, 3, 4, 5]).rotate(2)` | `deque([4, 5, 1, 2, 3])` |
+| moving average of `[10, 20, 30, 40, 50]`, window 3 | `20.0`, `30.0`, `40.0` |
+| BFS order of the small graph | `A B C D E` |
+
+## How to Run
+
+```
+cd code/phase_03_data_structures_python_builtins/01_lists_everything
+python 01_list_creation_access_indexing.py
+```
+
+## Things to Know About These Files
+
+- **Dictionary keys `1` and `True` are the same key.** In the "Valid Dictionary Keys" example the entry `1: "Integer Key"` is silently replaced by `True: "Boolean Key"`. The dictionary prints as `{1: 'Boolean Key', 3.14: 'Float Key', 'Python': 'String Key', (10, 20): 'Tuple Key'}`. `1 == True` and `hash(1) == hash(True)`, so Python treats them as one key.
+- **The tuple speed test is misleading.** The file compares `[i for i in range(100000)]` with `tuple(i for i in range(100000))`. The tuple version goes through a generator and is **slower** (about 0.004 s vs 0.003 s on my run), although the text says "tuples are usually faster to create". Tuples are faster when you write a **constant** tuple literal: `(1, 2, 3, 4)` is built once at compile time. Use `timeit` for fair measurements.
+- **Memory:** a 4-item list is 88 bytes and a tuple 72 bytes (`sys.getsizeof`). A `namedtuple` has the **same** size as a plain tuple (64 bytes for 3 items). Its memory advantage is against a normal class instance (about 344 bytes with `__dict__` in my test).
+- **"LRU Cache Concept" is not an LRU cache.** `deque(maxlen=3)` only drops the **oldest inserted** item (a fixed-size FIFO buffer). A real LRU moves an item to the front when it is used (`collections.OrderedDict.move_to_end` or `functools.lru_cache`).
+- **Set printing order changes between runs.** Sets of strings (unique characters, students, skills) can print in any order, because string hashes are randomized for each run. `pop()` removes an arbitrary element. Use `sorted(...)` for stable output.
+- **`list(set(numbers))` removes duplicates but does not keep the order.** Use `list(dict.fromkeys(numbers))` to keep the first-seen order.
+- **`[value for value in list1 if value in list2]`** is O(n × m). Use a set for `list2` or `set(list1) & set(list2)`.
+- **`deque.extendleft([1, 2, 3])`** adds items one by one on the left, so the result is `deque([3, 2, 1, 4, 5, 6])` (reversed).
+- **`Counter(marks)` with a dictionary** uses the values as counts. It does not count the dictionary's items.
+- **Version notes:** `dict | dict` needs Python 3.9+, `Counter.total()` needs 3.10+.
+- Variables are reused between sections (for example `students`, `employee`, `numbers`). A loop variable can overwrite an earlier dictionary of the same name.
+
+## Skills After This Phase
+
+- Choose between list, tuple, dictionary, set, `deque` and `Counter`
+- Use the main methods of each structure correctly
+- Avoid copy, mutability and hashing mistakes
+- Solve common frequency, grouping, duplicate and set-math problems
+- Estimate the time complexity of common operations

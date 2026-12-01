@@ -1,304 +1,114 @@
-interview_qanda.md
-# Python Collections Module - Interview Questions & Answers
+# Interview Questions & Answers - Data Structures and Python Built-ins
 
-Author: Mohamed Kalid
+## Beginner
 
-Topics Covered:
+### 1. What is the difference between a list and a tuple?
+A list is mutable (you can change it), a tuple is immutable. Tuples are slightly smaller, can be dictionary keys (if all items are hashable), and suit fixed records.
 
-- Counter
-- defaultdict
-- deque
-- namedtuple
+### 2. How do you create a tuple with one item?
+`(10,)`. The comma makes it a tuple. `(10)` is just the integer 10.
 
----
+### 3. What is the difference between `sort()` and `sorted()`?
+`list.sort()` sorts in place and returns `None`. `sorted(items)` returns a new sorted list and leaves the original unchanged.
 
-# 1. Counter Interview Questions
+### 4. What is the difference between `d["key"]` and `d.get("key")`?
+`d["key"]` raises `KeyError` if the key is missing. `d.get("key")` returns `None` (or a default you give).
 
----
+### 5. How do you create an empty set?
+`set()`. `{}` creates an empty dictionary.
 
-## Q1. What is Counter in Python?
+### 6. What does a set do with duplicate values?
+It removes them automatically. A set stores unique values only.
 
-### Answer:
+### 7. What is the difference between `remove()` and `discard()` on a set?
+`remove(x)` raises `KeyError` if `x` is missing. `discard(x)` does nothing in that case.
 
-`Counter` is a dictionary subclass from the `collections` module
-used to count the frequency of elements.
+## Intermediate
 
-Example:
+### 8. What is the difference between assignment, shallow copy and deep copy of a list?
+`b = a` makes a second name for the same list. A shallow copy (`a.copy()`, `a[:]`, `list(a)`) makes a new outer list but shares the inner objects. A deep copy (`copy.deepcopy`) copies everything, so nested changes do not affect the original.
 
-```python
-from collections import Counter
+### 9. Why do keys of a dictionary have to be hashable?
+A dictionary uses `hash(key)` to find the slot. Immutable objects (`int`, `str`, `tuple` of hashables, `frozenset`) have a stable hash. Mutable ones (`list`, `dict`, `set`) do not, so they cannot be keys.
 
-numbers = [1,2,2,3,3,3]
+### 10. What happens with `{1: "Integer", True: "Boolean"}`?
+`1 == True` and they have the same hash, so they are one key. The result is `{1: "Boolean"}`: the key stays `1` and the value is replaced.
 
-count = Counter(numbers)
+### 11. What is the time complexity of dictionary and set operations?
+Lookup, insert, update and delete are O(1) on average. Iteration is O(n). `x in list` is O(n), but `x in set` and `key in dict` are O(1) on average.
 
-print(count)
+### 12. How do you remove duplicates from a list while keeping the order?
+`list(dict.fromkeys(items))`. `list(set(items))` removes duplicates but does not guarantee the order.
 
-Output:
-Counter({3:3, 2:2, 1:1})
+### 13. How do you find the common elements of two lists efficiently?
+Convert to sets: `set(a) & set(b)`, which is O(n + m). The comprehension `[x for x in a if x in b]` is O(n × m) because `x in list` scans the list.
 
-Internally:
-Element -> Frequency
+### 14. What is the difference between `|`, `&`, `-` and `^` on sets?
+Union (all items), intersection (items in both), difference (in the first but not the second), symmetric difference (in exactly one of them).
 
-Q2. Why use Counter instead of a normal dictionary?
-Answer:
-Without Counter:
-count = {}for item in data:    if item not in count:        count[item] = 0    count[item] += 1
+### 15. What is a `frozenset`?
+An immutable, hashable set. It can be a dictionary key or an element of another set.
 
+### 16. How do you count items in a list?
+`collections.Counter(items)`. Missing keys count as 0, and `most_common(n)` gives the top `n`. Without `Counter`: `freq[x] = freq.get(x, 0) + 1`.
 
-Using Counter:
-from collections import Countercount = Counter(data)
+### 17. What does `defaultdict` do?
+It creates a default value for a missing key (`int` gives 0, `list` gives `[]`), so `d[key].append(x)` works without checking. It is used for counting and grouping.
 
+## Advanced
 
-Advantages:
-- Less code
-- Cleaner syntax
-- Built-in methods
-- Optimized implementation
-Q3. How do you find the most common elements?
-Answer:
-Using:
-most_common()
+### 18. Does reading a missing key from a `defaultdict` change it?
+Yes. `d["x"]` creates `x` with the default value. `"x" in d` does not create it.
 
+### 19. When do you use `deque` instead of a list?
+For queues and sliding windows. `deque.append`, `appendleft`, `pop` and `popleft` are O(1). `list.pop(0)` and `list.insert(0, x)` are O(n). Indexing in the middle of a deque is O(n).
 
-Example:
-counter.most_common(3)
+### 20. What does `deque(maxlen=3)` do?
+When the deque is full, adding an item drops the item at the opposite end, so it keeps a fixed-size window (browser history, last N events). It is **not** an LRU cache because using an item does not move it.
 
+### 21. How would you implement an LRU cache?
+Use `collections.OrderedDict`: on every access call `move_to_end(key)`, and when the cache is full remove the oldest item with `popitem(last=False)`. Or use `functools.lru_cache` for function results.
 
-Returns top 3 frequent elements.
-Q4. Difference between update() and subtract()?
-update()	subtract()
-Adds counts	Removes counts
-Increases values	Decreases values
+### 22. What does `extendleft([1, 2, 3])` produce on `deque([4, 5, 6])`?
+`deque([3, 2, 1, 4, 5, 6])`. Items are added one by one on the left, so their order is reversed.
 
+### 23. What is a `namedtuple` and when do you use it?
+A tuple subclass with named fields (`e.name`). It is immutable, light and readable, good for records and API results. For mutable data, validation or methods use a class or `@dataclass`.
 
-Example:
-from collections import Counterc = Counter("banana")c.update("apple")c.subtract("ana")
+### 24. Is a `namedtuple` more memory efficient than a tuple?
+No, it has the same size as a plain tuple. It uses much less memory than a normal class instance with a `__dict__`.
 
+### 25. Why can a tuple be unhashable?
+A tuple is hashable only if all its items are hashable. `([1, 2], 3)` contains a list, so `hash()` raises `TypeError`. Such a tuple is also not fully immutable, because the list inside can change.
 
-Q5. What does elements() do?
-Answer:
-Returns elements repeated according to their count.
+### 26. Why does `dict.fromkeys(["a", "b"], [])` cause problems?
+All keys share the **same** list object, so appending to one appears in all. Use a comprehension: `{k: [] for k in keys}`.
 
-Example:
-c = Counter({    "A":3,    "B":2})list(c.elements())
+### 27. Why does the output order of a set of strings change between runs?
+Sets have no order and string hashes are randomized for every process, so the iteration order changes. Use `sorted(my_set)` for stable output.
 
+### 28. Is a tuple faster than a list?
+A constant tuple literal such as `(1, 2, 3)` is built once at compile time and is faster than `[1, 2, 3]`. Building a tuple from a generator is slower than a list comprehension. Always measure with `timeit`.
 
-Output:
-['A','A','A','B','B']
+### 29. How do `Counter` operations `+`, `-`, `&` and `|` work?
+`+` adds counts, `-` subtracts and keeps only positive counts, `&` keeps the minimum count of each key, `|` keeps the maximum.
 
-2. defaultdict Interview Questions
-Q6. What is defaultdict?
-Answer:
-defaultdict is a dictionary subclass that automatically creates
-a default value when a missing key is accessed.
+### 30. How do you merge two dictionaries?
+`a | b` (Python 3.9+) or `{**a, **b}`. For the same key the right-hand value wins. `a.update(b)` changes `a` in place.
 
-Example:
+### 31. What happens if you add or delete keys while iterating over a dictionary?
+Python raises `RuntimeError: dictionary changed size during iteration`. Loop over a copy (`list(d)`) or build a new dictionary with a comprehension.
 
-Normal dictionary:
-data = {}data["count"] += 1
-
-
-Error:
-KeyError
-
-Using defaultdict:
-from collections import defaultdictdata = defaultdict(int)data["count"] += 1
-
-
-Output:
-{'count':1}
-
-Q7. Difference between dict and defaultdict?
-dict	defaultdict
-Missing key gives KeyError	Creates default value
-Manual initialization needed	Automatic
-More code	Less code
-
-
-Q8. Why use defaultdict(list)?
-Answer:
-For grouping data.
-
-Example:
-from collections import defaultdictstudents = defaultdict(list)students["AI"].append("John")students["AI"].append("Alice")
-
-
-Output:
-{
-"AI":["John","Alice"]
-}
-
-Q9. What are common default_factory values?
-Common factories:
-defaultdict(int)defaultdict(list)defaultdict(set)defaultdict(str)
-
-
-Q10. Can defaultdict have a custom default value?
-Yes.
-
-Example:
-data = defaultdict(    lambda:"Unknown")print(data["name"])
-
-
-Output:
-Unknown
-
-3. deque Interview Questions
-Q11. What is deque?
-Answer:
-deque means:
-Double Ended Queue
-
-It allows insertion and deletion from both ends.
-
-Example:
-from collections import dequequeue = deque()queue.append(10)queue.appendleft(20)
-
-
-Q12. Why use deque instead of list?
-Answer:
-Because operations from both ends are faster.
-
-List:
-insert(0,value)
-
-
-Complexity:
-O(n)
-
-deque:
-appendleft(value)
-
-
-Complexity:
-O(1)
-
-Q13. How to implement Queue using deque?
-Queue follows:
-FIFO
-
-First In First Out
-
-Example:
-queue.append(item)queue.popleft()
-
-
-Q14. How to implement Stack using deque?
-Stack follows:
-LIFO
-
-Last In First Out
-
-Example:
-stack.append(item)stack.pop()
-
-
-Q15. What is maxlen in deque?
-Answer:
-maxlen limits the size of deque.
-
-Example:
-history = deque(maxlen=3)history.append(1)history.append(2)history.append(3)history.append(4)
-
-
-Output:
-[2,3,4]
-
-Old values are automatically removed.
-Q16. Where is deque used?
-Real-world:
-- Browser history
-- Task queues
-- BFS algorithms
-- Sliding window problems
-- Undo/Redo systems
-- Message queues
-4. namedtuple Interview Questions
-Q17. What is namedtuple?
-Answer:
-namedtuple is an extension of tuple that allows
-accessing values using names.
-
-Normal tuple:
-employee[0]
-
-
-namedtuple:
-employee.name
-
-
-Q18. Why use namedtuple?
-Advantages:
-- Better readability
-- Immutable
-- Memory efficient
-- Lightweight alternative to class
-Q19. Is namedtuple mutable?
-No.
-
-Example:
-employee.salary = 90000
-
-
-Raises:
-AttributeError
-
-Q20. Difference between tuple and namedtuple?
-tuple	namedtuple
-Access by index	Access by name
-Less readable	More readable
-Immutable	Immutable
-
-
-Q21. Difference between namedtuple and class?
-namedtuple	class
-Immutable	Mutable
-Less code	More code
-Stores data	Stores data + behavior
-Lightweight	More powerful
-
-
-Q22. Difference between namedtuple and dataclass?
-namedtuple	dataclass
-Immutable	Mutable by default
-Less memory	More features
-No methods	Supports methods
-Simple data objects	Business objects
-
-
-5. Combined Collections Questions
-Q23. How would you count log levels?
-Example:
-
-Input:
-INFO
-ERROR
-INFO
-WARNING
-ERROR
-
-Solution:
-from collections import Counterlogs = ["INFO","ERROR","INFO","WARNING","ERROR"]Counter(logs)
-
-
-Output:
-{
-INFO:2,
-ERROR:2,
-WARNING:1
-}
-
-Q24. How do you group employees by department?
-Solution:
-from collections import defaultdictemployees = defaultdict(list)employees["IT"].append("John")employees["HR"].append("Alice")
-
-
-Q25. How do you maintain recent browser history?
-Solution:
-from collections import dequehistory = deque(maxlen=5)
-
-
-Q26. How do you store API response data?
-Solution:
-from collections import namedtupleResponse = namedtuple(    "Response",    [        "status",        "message",        "data"    ])
+### 32. Which data structure would you choose for each case?
+Unique visitors: set. Task queue: `deque`. Fixed order data (id, name, role): tuple or `namedtuple`. Prices by product name: dictionary. Word counts: `Counter`. Items grouped by category: `defaultdict(list)`.
+
+## Practical Tasks
+
+1. Count word frequencies of a sentence and print the top three.
+2. Remove duplicates from a list and keep the order.
+3. Find the common and the different elements of two lists with sets.
+4. Group names by their course with `defaultdict(list)`.
+5. Build a sliding window average with `deque(maxlen=k)`.
+6. Show that a shallow copy of a nested list shares the inner lists.
+7. Explain why `{1: "a", True: "b"}` has one key.
+8. Implement an LRU cache with `OrderedDict`.

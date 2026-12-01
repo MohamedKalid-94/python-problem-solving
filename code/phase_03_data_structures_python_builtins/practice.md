@@ -1,398 +1,104 @@
-# Python Collections Module - Practice Exercises
-
-Topics:
-
-- Counter
-- defaultdict
-- deque
-- namedtuple
-
-Goal:
-
-Practice collections module patterns used in
-Python development, AI engineering, and interviews.
-
----
-
-# Level 1 - Counter Basics
-
----
-
-## 1. Count Elements in a List
-
-Input:
-
-```python
-numbers = [
-    10,
-    20,
-    10,
-    30,
-    20,
-    10
-]
-
-Expected Output:
-10 -> 3
-20 -> 2
-30 -> 1
-
-Task:
-
-Use Counter to find frequency.
-2. Character Frequency
-Input:
-text = "python programming"
-
-
-Find:
-- Most common character
-- Least common character
-3. Word Frequency Analyzer
-Input:
-Python is powerful.
-Python is easy.
-Python is popular.
-
-Find:
-- Word frequency
-- Top 3 words
-4. Find First Non-Repeating Character
-Input:
-text = "aabbcdde"
-
-
-Expected:
-c
-
-Hint:
-
-Use Counter.
-5. Find Most Sold Product
-Input:
-products = ["Laptop","Phone","Laptop","Mouse","Laptop","Phone"]
-
-
-Output:
-Laptop
-
-Level 2 - defaultdict Practice
-6. Group Numbers by Even and Odd
-Input:
-numbers = [1,2,3,4,5,6]
-
-
-Expected:
-{"even":[2,4,6],"odd":[1,3,5]}
-
-
-Use:
-defaultdict(list)
-
-
-7. Group Students by Department
-Input:
-students = [("Alice","AI"),("Bob","Web"),("Chris","AI"),("David","Data")]
-
-
-Expected:
-{"AI":["Alice","Chris"]}
-
-
-8. Count Word Occurrences
-Input:
-words = ["python","java","python","sql"]
-
-
-Use:
-defaultdict(int)
-
-
-9. Group Files by Extension
-Input:
-files = ["app.py","main.py","index.html","style.css"]
-
-
-Expected:
-{".py":["app.py","main.py"]}
-
-
-10. Build Nested Dictionary
-Create:
-companydepartmentemployeeskills
-
-
-Example:
-company["AI"]["Backend"]=["Python","LangChain"]
-
-
-Use:
-nested defaultdict
-
-
-Level 3 - deque Practice
-11. Implement Queue
-Create:
-Customer Queue
-
-Operations:
-- Add customer
-- Serve customer
-- Display queue
-Use:
-deque
-
-
-12. Implement Stack
-Create:
-Browser Back Button
-
-Operations:
-- Visit page
-- Go back
-Use:
-append()pop()
-
-
-13. Reverse String
-Input:
-text = "Python"
-
-
-Expected:
-nohtyP
-
-Use:
-deque
-
-
-14. Sliding Window
-Input:
-numbers = [1,2,3,4,5,6]
-
-
-Window size:
-3
-
-Output:
-1 2 3
-2 3 4
-3 4 5
-4 5 6
-
-15. Recent Search History
-Create:
-Maximum history = 5
-
-When new search comes:
-
-Remove oldest automatically.
-
-Use:
-deque(maxlen=5)
-
-
-Level 4 - namedtuple Practice
-16. Employee Record
-Create:
-Employee
-
-
-Fields:
-id
-name
-department
-salary
-
-Create 5 employees.
-17. Student Database
-Create:
-Student
-
-
-Fields:
-name
-age
-course
-
-Display:
-All students in Python course
-
-18. API Response Object
-Create:
-Response
-
-
-Fields:
-status
-message
-data
-
-Example:
-Response(200,"Success",{})
-
-
-19. Convert namedtuple to Dictionary
-Use:
-_asdict()
-
-
-20. Update namedtuple
-Use:
-_replace()
-
-
-Change:
-employee salary
-
-Level 5 - Real World Mini Projects
-Project 1: Log Analyzer
-Build:
-Log Analyzer System
-
-Input:
-INFO
-ERROR
-WARNING
-ERROR
-INFO
-
-Output:
-ERROR : 2
-INFO  : 2
-WARNING :1
-
-Use:
-Counter
-
-Project 2: E-Commerce Analytics
-Input:
-
-Orders:
-Laptop
-Phone
-Laptop
-Mouse
-
-Generate:
-- Most sold product
-- Product count
-- Category count
-Use:
-Counter
-defaultdict
-
-Project 3: Student Management
-Features:
-- Add students
-- Group by department
-- Count students
-- Display records
-Use:
-defaultdict
-namedtuple
-Counter
-
-Project 4: Task Scheduler
-Features:
-- Add tasks
-- Process tasks
-- Maintain recent tasks
-Use:
-deque
-
-Project 5: Browser History
-Features:
-- Visit website
-- Back button
-- Maximum history limit
-Use:
-deque(maxlen)
-
-Interview Coding Challenges
-Challenge 1
-Find duplicate elements in a list.
-
-Input:
-[1,2,3,2,4,1]
-
-
-Expected:
-1,2
-
-Challenge 2
-Find top 3 most frequent numbers.
-
-Input:
-[1,1,2,2,2,3,4]
-
-
-Expected:
-2,1,3
-
-Challenge 3
-Group anagrams.
-
-Input:
-["eat","tea","tan","ate"]
-
-
-Expected:
-[
-["eat","tea","ate"],
-["tan"]
-]
-
-Hint:
-
-Use:
-defaultdict(list)
-Counter
-
-Challenge 4
-Implement LRU Cache.
-
-Requirements:
-- Store recent items
-- Remove oldest item
-Use:
-deque(maxlen)
-
-Challenge 5
-Perform BFS traversal of graph.
-
-Input:
-graph = {"A":["B","C"],"B":["D"],"C":["E"]}
-
-
-Use:
-deque
-
-Practice Checklist
-Counter
-- [ ] Frequency counting
-- [ ] Top K elements
-- [ ] Duplicate detection
-- [ ] Word analyzer
-defaultdict
-- [ ] Grouping
-- [ ] Counting
-- [ ] Nested structures
-deque
-- [ ] Queue
-- [ ] Stack
-- [ ] Sliding window
-- [ ] BFS
-namedtuple
-- [ ] Data records
-- [ ] API objects
-- [ ] Database rows
-Completion Criteria
-Before moving forward:
-
-✅ Solve Level 1
-✅ Solve Level 2
-✅ Solve Level 3
-✅ Solve Level 4
-✅ Complete at least 3 mini projects
-✅ Solve interview challenges  
+# Practice - Data Structures and Python Built-ins
+
+Run each file first. Then solve these. Write functions that **return** results, and test with an empty input.
+
+## Lists
+
+1. Create a list of 5 numbers. Print the first, last and second last.
+2. Change the second item and print the length.
+3. Add an item at the end and at index 1, extend with two items, and remove one item. Print the list after each step.
+4. What happens with `[1, 2].remove(9)` and `[].pop()`? Handle both errors.
+5. Print the index of a value and how many times it appears.
+6. Sort a list ascending and descending, once in place and once into a new list. What does `numbers.sort()` return?
+7. Reverse a list without using `reverse()` or `[::-1]`.
+8. Make `b = a` and `c = a.copy()`. Change `a` and compare `b` and `c`.
+9. Copy a nested list with `copy()`, change an inner item, and explain the result. Fix it with `deepcopy`.
+10. Use `id()` to show that `a.copy()` is a different object.
+11. Remove duplicates from a list while keeping the order.
+12. Find the common elements of two lists in O(n + m).
+13. Flatten `[[1, 2], [3], [4, 5]]` with a comprehension.
+14. Convert `[0, 37, 100]` degrees Celsius to Fahrenheit with a comprehension.
+15. Find the second largest number without sorting.
+
+## Tuples
+
+16. Create `(10)` and `(10,)`. Print the type of each.
+17. Slice a tuple: first three, the middle values, reversed.
+18. Unpack `("Alice", 22, "Python")` into three variables.
+19. Swap two variables in one line.
+20. Use `first, *middle, last = numbers` on a tuple of 6 items.
+21. Write a function that returns the minimum, maximum and average as a tuple.
+22. Sort a list of `(name, marks)` tuples by marks, highest first.
+23. Use a tuple `(row, column)` as a dictionary key for a seating plan.
+24. Make a tuple that contains a list. Change the list. Is the tuple still hashable? Why?
+25. Compare `sys.getsizeof` of a list and a tuple with the same 4 items.
+26. Measure `[i for i in range(100000)]`, `tuple(i for i in range(100000))` and `tuple(range(100000))` with `timeit`. Which is fastest?
+27. Measure creating the literals `(1, 2, 3, 4)` and `[1, 2, 3, 4]`. Why is the tuple faster?
+28. Use `zip` to pair names and ages, then `dict(...)` to build a dictionary.
+
+## Dictionaries
+
+29. Create a student dictionary and read a value with `[]` and with `get()`. What does each do for a missing key?
+30. Add, update and delete keys. Use `pop` with a default and `popitem`.
+31. Use `setdefault` to add a key only when it is missing.
+32. Loop over a dictionary three ways: keys, values, items.
+33. Build `{1: "Integer", True: "Boolean"}` and print it. Why is there one key? How would you avoid it?
+34. Try `{[1, 2]: "x"}`. What error do you get and why?
+35. Build a dictionary from a list with a comprehension and filter it.
+36. Swap keys and values. What goes wrong when two values are equal?
+37. Count the characters of a word and the words of a sentence with `get()`.
+38. Find the key with the highest value with `max(d, key=d.get)`.
+39. Sort a dictionary by key and by value (descending).
+40. Merge two dictionaries with `|` and with `{**a, **b}`. What if both have the same key?
+41. Group students by course with a plain dictionary and `setdefault`, then with `defaultdict(list)`.
+42. `dict.fromkeys(["a", "b"], [])`: append to one list. What happens? How do you fix it?
+43. Delete a key while looping over the dictionary. What error do you get? How do you do it safely?
+44. Print a nested dictionary of departments with their managers and employee counts.
+
+## Sets
+
+45. Create an empty set and an empty dictionary. Print their types.
+46. Remove duplicates from a list with a set. Does the order stay the same?
+47. Use `add`, `update`, `remove` and `discard`. What happens when you `remove` a missing item?
+48. What does `pop()` remove? Why is the result unpredictable?
+49. Print `A | B`, `A & B`, `A - B`, `A ^ B` for two sets.
+50. Check subset, superset and disjoint for three sets of students.
+51. Find the missing numbers in `[1, 2, 3, 5, 7, 9, 10]` out of 1..10.
+52. Find the duplicates in a list with a `seen` set in one pass.
+53. Find the characters two words have in common.
+54. Check that a user has all required permissions with `<=`.
+55. Create a `frozenset` and use it as a dictionary key and inside another set.
+56. Try adding a list to a set. What error do you get?
+57. Compare `x in a_list` and `x in a_set` with `timeit` for 100,000 items.
+58. Run the sets file three times. Why does the order of the output change?
+
+## collections
+
+59. Count the items of a list with `Counter` and print the two most common.
+60. What does `Counter("banana")["z"]` return? What does a normal dictionary do?
+61. Use `update` and `subtract` on a `Counter`. Can a count become negative?
+62. Compare `a + b`, `a - b`, `a & b`, `a | b` for two counters.
+63. Predict `Counter({"Math": 90, "Science": 85})`. What does it count?
+64. Use `defaultdict(int)` to count and `defaultdict(list)` to group.
+65. Show that `d["x"]` creates the key in a `defaultdict` but `"x" in d` does not.
+66. Build a nested `defaultdict` for company, department and employees.
+67. Use a `deque` as a queue and as a stack.
+68. Use `deque(maxlen=3)` for a browser history of 3 pages.
+69. Predict `deque([4, 5, 6]).extendleft([1, 2, 3])`, then check.
+70. Rotate a `deque` by 2 and by -2.
+71. Write a moving average with `deque(maxlen=k)`.
+72. Write a BFS with `deque` and a `visited` set.
+73. Create an `Employee` namedtuple. Access a field by name and by index. Try to change a field.
+74. Use `_replace`, `_asdict`, `_make` and `_fields`.
+75. Compare the size of a tuple, a namedtuple and a normal class instance.
+76. The file calls `deque(maxlen=3)` an "LRU cache". Why is it not one? Build a real LRU cache with `OrderedDict` and `move_to_end`.
+
+## Challenge Problems
+
+77. Write `most_common_word(text)` without `Counter`, then with `Counter`.
+78. Write `group_anagrams(words)` using a dictionary of sorted-letter tuples.
+79. Write `top_k_frequent(items, k)`.
+80. Find the first non-repeating character with a dictionary.
+81. Merge two lists of dictionaries by `id`.
+82. Implement a stack and a queue with a list and with a `deque`. Time 100,000 `pop(0)` calls on each.
+83. Explain in a comment which structure you would use for: unique visitors, a task queue, an order's fixed data, product prices by name, counting words.
