@@ -1,6 +1,5 @@
 """
 Topic: Cache Example
-
 Problem:
 Demonstrate a simple cache using a dictionary.
 """

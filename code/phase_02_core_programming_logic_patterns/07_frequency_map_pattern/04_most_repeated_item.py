@@ -8,7 +8,6 @@ Find the most frequently occurring element.
 numbers = [2, 4, 2, 5, 6, 2, 4, 5, 5, 5]
 
 frequency = {}
-
 for number in numbers:
     frequency[number] = frequency.get(number, 0) + 1
 

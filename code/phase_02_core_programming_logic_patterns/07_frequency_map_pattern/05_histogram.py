@@ -1,6 +1,5 @@
 """
 Topic: Histogram
-
 Problem:
 Display a simple text histogram.
 """

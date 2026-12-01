@@ -14,7 +14,5 @@ for number in numbers:
 
 left = 1
 right = 3
-
 range_sum = prefix[right + 1] - prefix[left]
-
 print("Range Sum:", range_sum)

@@ -1,458 +1,91 @@
-# Programming Patterns
+# Phase 2 - Core Programming Logic Patterns
 
-A comprehensive collection of Python programs demonstrating the most common programming patterns used in software development, coding interviews, competitive programming, data processing, and AI engineering.
+## Overview
 
-This module focuses on **how to think while solving problems**, rather than memorizing solutions. By mastering these patterns, you can solve hundreds of different programming problems using reusable approaches.
+Most programming problems are a small number of **patterns** in disguise. This phase teaches 15 basic patterns with tiny, runnable scripts: counting, accumulating, finding the largest, searching, filtering, transforming, frequency maps, grouping, two pointers, sliding window, prefix sums, hash maps, nested loops, state tracking and simulation. Each script solves one small problem with plain loops, so you see the logic before you use shortcuts.
 
----
+## What You Will Learn
 
-# Learning Objectives
+- Recognize which pattern a problem needs
+- Write the loop for each pattern from memory
+- Pick the right start value (`0`, `1`, `first item`, `False`, `{}`, `[]`)
+- Use dictionaries and sets to make code faster
+- Replace nested loops with two pointers, a sliding window or prefix sums
+- Track state while looping (previous value, flags, counters)
+- Estimate the time and space cost of a solution
+- Know the edge cases of each pattern (empty input, no match, wrong `k`)
 
-After completing this module, you will be able to:
-
-- Understand common programming patterns
-- Choose the right pattern for a problem
-- Write efficient and readable code
-- Analyze time and space complexity
-- Improve problem-solving skills
-- Prepare for Python coding interviews
-- Build a strong foundation for Data Structures and Algorithms
-
----
-
-# Folder Structure
+## Folder Structure
 
 ```
-programming_patterns/
-
-│
-├── 01_counter_pattern/
-│   ├── 01_count_positive_numbers.py
-│   ├── 02_count_vowels.py
-│   ├── 03_count_words.py
-│   └── 04_count_even_numbers.py
-│
-├── 02_accumulator_pattern/
-│   ├── 01_sum_numbers.py
-│   ├── 02_product_numbers.py
-│   ├── 03_calculate_average.py
-│   └── 04_running_total.py
-│
-├── 03_max_min_pattern/
-│   ├── 01_find_largest.py
-│   ├── 02_find_smallest.py
-│   ├── 03_highest_salary.py
-│   └── 04_longest_word.py
-│
-├── 04_search_pattern/
-│   ├── 01_find_element.py
-│   ├── 02_contains_check.py
-│   ├── 03_linear_search.py
-│   ├── 04_first_occurrence.py
-│   └── 05_last_occurrence.py
-│
-├── 05_filter_pattern/
-│   ├── 01_filter_valid_values.py
-│   ├── 02_remove_duplicates.py
-│   ├── 03_filter_positive_numbers.py
-│   └── 04_filter_even_numbers.py
-│
-├── 06_transform_pattern/
-│   ├── 01_map_values.py
-│   ├── 02_square_numbers.py
-│   ├── 03_uppercase_strings.py
-│   └── 04_currency_conversion.py
-│
-├── 07_frequency_map_pattern/
-│   ├── 01_count_occurrences.py
-│   ├── 02_character_frequency.py
-│   ├── 03_word_frequency.py
-│   ├── 04_most_repeated_item.py
-│   └── 05_histogram.py
-│
-├── 08_grouping_pattern/
-│   ├── 01_group_students.py
-│   ├── 02_group_employees.py
-│   ├── 03_group_products.py
-│   └── 04_group_by_category.py
-│
-├── 09_two_pointer_pattern/
-│   ├── 01_palindrome_check.py
-│   ├── 02_reverse_array.py
-│   ├── 03_merge_sorted_arrays.py
-│   ├── 04_remove_duplicates.py
-│   └── 05_sorted_array_operations.py
-│
-├── 10_sliding_window_pattern/
-│   ├── 01_maximum_sum_subarray.py
-│   ├── 02_longest_substring.py
-│   ├── 03_moving_average.py
-│   └── 04_window_optimization.py
-│
-├── 11_prefix_sum_pattern/
-│   ├── 01_range_sum.py
-│   ├── 02_cumulative_total.py
-│   └── 03_fast_range_calculation.py
-│
-├── 12_hash_map_thinking/
-│   ├── 01_fast_lookup.py
-│   ├── 02_cache_example.py
-│   ├── 03_index_mapping.py
-│   └── 04_duplicate_detection.py
-│
-├── 13_nested_loop_thinking/
-│   ├── 01_matrix_operations.py
-│   ├── 02_grid_traversal.py
-│   ├── 03_pattern_printing.py
-│   └── 04_compare_elements.py
-│
-├── 14_state_tracking_pattern/
-│   ├── 01_previous_current.py
-│   ├── 02_value_transition.py
-│   ├── 03_flag_tracking.py
-│   └── 04_status_changes.py
-│
-├── 15_simulation_pattern/
-│   ├── 01_atm_simulation.py
-│   ├── 02_traffic_light.py
-│   ├── 03_game_simulation.py
-│   ├── 04_robot_movement.py
-│   └── 05_bank_account.py
-│
-├── interview_qanda.md
+phase_02_core_programming_logic_patterns/
+├── 01_counter_pattern/            (4 scripts)
+├── 02_accumulator_pattern/        (4)
+├── 03_max_min_pattern/            (4)
+├── 04_search_pattern/             (5)
+├── 05_filter_pattern/             (4)
+├── 06_transform_pattern/          (4)
+├── 07_frequency_map_pattern/      (5)
+├── 08_grouping_pattern/           (4)
+├── 09_two_pointer_pattern/        (5)
+├── 10_sliding_window_pattern/     (4)
+├── 11_prefix_sum_pattern/         (3)
+├── 12_hash_map_thinking/          (4)
+├── 13_nested_loop_thinking/       (4)
+├── 14_state_tracking_pattern/     (4)
+├── 15_simulation_pattern/         (5)
+├── README.md
 ├── notes.md
 ├── practice.md
-└── README.md
+└── interview_questions.md
 ```
 
----
-
-# Programming Patterns Covered
-
-## 1. Counter Pattern
-
-Counts elements that satisfy a condition.
-
-**Examples:**
-
-- Count vowels
-- Count words
-- Count positive numbers
-- Count even numbers
-
-**Complexity:** `O(n)`
-
----
-
-## 2. Accumulator Pattern
-
-Accumulates a running value while iterating.
-
-**Examples:**
-
-- Sum
-- Product
-- Average
-- Running total
-
-**Complexity:** `O(n)`
-
----
-
-## 3. Max / Min Pattern
-
-Finds the largest or smallest element.
-
-**Examples:**
-
-- Highest salary
-- Lowest temperature
-- Longest word
-
-**Complexity:** `O(n)`
-
----
-
-## 4. Search Pattern
-
-Searches for an element in a collection.
-
-**Examples:**
-
-- Linear search
-- First occurrence
-- Last occurrence
-- Contains check
-
-**Complexity:** `O(n)`
-
----
-
-## 5. Filter Pattern
-
-Creates a new collection containing only matching elements.
-
-**Examples:**
-
-- Positive numbers
-- Even numbers
-- Valid records
-- Remove duplicates
-
-**Complexity:** `O(n)`
-
----
-
-## 6. Transform Pattern
-
-Converts each element into another value.
-
-**Examples:**
-
-- Square numbers
-- Currency conversion
-- Uppercase strings
-
-**Complexity:** `O(n)`
-
----
-
-## 7. Frequency Map Pattern
-
-Uses dictionaries to count occurrences efficiently.
-
-**Examples:**
-
-- Character frequency
-- Word frequency
-- Histograms
-- Duplicate detection
-
-**Complexity:** `O(n)`
-
----
-
-## 8. Grouping Pattern
-
-Groups related data together.
-
-**Examples:**
-
-- Students by grade
-- Employees by department
-- Products by category
-
-**Complexity:** `O(n)`
-
----
-
-## 9. Two Pointer Pattern
-
-Uses two indices moving through a collection.
-
-**Examples:**
-
-- Palindrome check
-- Reverse array
-- Pair sum
-- Merge sorted arrays
-
-**Complexity:** `O(n)`
-
----
-
-## 10. Sliding Window Pattern
-
-Processes a fixed-size or variable-size window efficiently.
-
-**Examples:**
-
-- Maximum subarray sum
-- Longest substring
-- Moving average
-
-**Complexity:** `O(n)`
-
----
-
-## 11. Prefix Sum Pattern
-
-Precomputes cumulative sums for fast range queries.
-
-**Examples:**
-
-- Range sum
-- Cumulative totals
-- Query optimization
-
-**Complexity:**
-
-- Build: `O(n)`
-- Query: `O(1)`
-
----
-
-## 12. Hash Map Thinking
-
-Uses dictionaries for fast lookups.
-
-**Examples:**
-
-- Fast lookup
-- Duplicate detection
-- Caching
-- Index mapping
-
-**Complexity:** `O(1)` average lookup
-
----
-
-## 13. Nested Loop Thinking
-
-Processes multidimensional data or pairwise comparisons.
-
-**Examples:**
-
-- Matrix traversal
-- Grid operations
-- Pattern printing
-
-**Complexity:** Typically `O(n²)`
-
----
-
-## 14. State Tracking Pattern
-
-Tracks changes in values while processing data.
-
-**Examples:**
-
-- Status changes
-- Previous/current comparisons
-- Sensor monitoring
-
-**Complexity:** `O(n)`
-
----
-
-## 15. Simulation Pattern
-
-Models real-world systems by updating state step by step.
-
-**Examples:**
-
-- ATM
-- Banking
-- Traffic lights
-- Robot movement
-
----
-
-# Real-World Applications
-
-These programming patterns are widely used in:
-
-- Backend Development
-- Web Applications
-- Data Engineering
-- Machine Learning
-- Artificial Intelligence
-- Database Systems
-- Financial Software
-- Inventory Management
-- Analytics Dashboards
-- Game Development
-
----
-
-# Skills You Will Gain
-
-After completing this module, you will be able to:
-
-- Solve common coding interview problems
-- Recognize reusable problem-solving patterns
-- Analyze algorithm efficiency
-- Optimize brute-force solutions
-- Write cleaner, maintainable Python code
-- Build confidence in algorithmic thinking
-
----
-
-# Complexity Summary
-
-| Pattern | Time Complexity | Space Complexity |
-|----------|----------------:|-----------------:|
-| Counter | O(n) | O(1) |
-| Accumulator | O(n) | O(1) |
-| Max / Min | O(n) | O(1) |
-| Search | O(n) | O(1) |
-| Filter | O(n) | O(n) |
-| Transform | O(n) | O(n) |
-| Frequency Map | O(n) | O(n) |
-| Grouping | O(n) | O(n) |
-| Two Pointer | O(n) | O(1) |
-| Sliding Window | O(n) | O(1) |
-| Prefix Sum | O(n) Build / O(1) Query | O(n) |
-| Hash Map | O(1) Average Lookup | O(n) |
-| Nested Loop | O(n²) | O(1) |
-| State Tracking | O(n) | O(1) |
-| Simulation | Depends on Input | Depends on State |
-
----
-
-# Recommended Learning Order
-
-1. Counter Pattern
-2. Accumulator Pattern
-3. Max / Min Pattern
-4. Search Pattern
-5. Filter Pattern
-6. Transform Pattern
-7. Frequency Map Pattern
-8. Grouping Pattern
-9. Two Pointer Pattern
-10. Sliding Window Pattern
-11. Prefix Sum Pattern
-12. Hash Map Thinking
-13. Nested Loop Thinking
-14. State Tracking Pattern
-15. Simulation Pattern
-
----
-
-# Included Resources
-
-This module also includes:
-
-- **`notes.md`** – Detailed explanations of every pattern
-- **`practice.md`** – 160+ practice exercises and mini projects
-- **`interview_qanda.md`** – Frequently asked interview questions with answers
-
----
-
-# Prerequisites
-
-Before starting this module, you should be familiar with:
-
-- Variables and Data Types
-- Conditional Statements
-- Loops
-- Functions
-- Strings
-- Collections (Lists, Tuples, Sets, Dictionaries)
-
----
-
-# Next Step
-
-After mastering these programming patterns, continue with:
-
-- Object-Oriented Programming (OOP)
-- File Handling
-- Exception Handling
-- Data Structures
-- Algorithms
-- SQL
-- Python for AI and Machine Learning
-
-These patterns provide the foundation for advanced software development and technical interviews.
+## The 15 Patterns
+
+| # | Pattern | Scripts and results |
+|---|---|---|
+| 01 | Counter | positive numbers in `[-5, 10, 0, 8, -2, 15, -7, 4]` → `4`; vowels in "Python Programming" → `4`; words in "Python is easy to learn" → `5`; evens in `[12, 5, 8, 9, 14, 21, 18]` → `4` |
+| 02 | Accumulator | sum of `[10, 20, 30, 40, 50]` → `150`; product of `[2, 3, 4, 5]` → `120`; average of `[80, 90, 75, 85, 70]` → `80.0`; running total of `[10, 20, 30, 40]` → `10, 30, 60, 100` |
+| 03 | Max / Min | largest `99`, smallest `8`, highest salary `73000`, longest word `Programming` |
+| 04 | Search | element found, `Banana` exists, linear search index `3`, first occurrence `1`, last occurrence `5` |
+| 05 | Filter | remove `None` → `[10, 25, 40, 55]`; unique in order → `[10, 20, 30, 40, 50]`; positives `[5, 8, 12, 20]`; evens `[8, 20, 22, 40]` |
+| 06 | Transform | ×2 → `[20, 40, 60, 80, 100]`; squares `[4, 16, 36, 64]`; uppercase; USD → INR at 83.50 → `[835.0, 2087.5, 4175.0, 8350.0]` |
+| 07 | Frequency map | `{1: 1, 2: 2, 3: 3, 4: 1}`; characters of "programming"; words; most repeated `5` (count `4`); text histogram |
+| 08 | Grouping | students by grade, employees by department, products by category, books by category |
+| 09 | Two pointer | palindrome "madam", reverse → `[50, 40, 30, 20, 10]`, merge two sorted lists, remove duplicates from sorted list, pair with sum 10 → `2 8` |
+| 10 | Sliding window | max sum of 3 → `9`; longest substring without repeats in "abcabcbb" → `3`; moving average → `20.0, 30.0, 40.0`; minimum sum of 3 → `7` |
+| 11 | Prefix sum | range sum (1..3) of `[10, 20, 30, 40, 50]` → `90`; cumulative totals; queries `(0,2)=12`, `(1,4)=28`, `(2,3)=14` |
+| 12 | Hash map thinking | fast lookup `Bob`, cache `{5: 25}`, index map `{10: 0, 20: 1, 30: 2, 40: 3}`, first duplicate `2` |
+| 13 | Nested loops | print a matrix, traverse a grid with `(row, column)`, 5×5 star square, all pairs `(2,4) (2,6) (4,6)` |
+| 14 | State tracking | previous / current, increasing / decreasing (`Increasing, Decreasing, Increasing`), negative flag `True`, traffic signal changes `3` |
+| 15 | Simulation | ATM withdrawal (balance `3800`), traffic light, game score `40`, robot position `2`, bank balance `2000` |
+
+## How to Run
+
+Every file is a plain script with the data written at the top:
+
+```
+cd code/phase_02_core_programming_logic_patterns/01_counter_pattern
+python 01_count_positive_numbers.py
+```
+
+## Things to Know About These Files
+
+- **The scripts have no functions and use fixed data.** They are easy to read but cannot be reused or tested. Phase 12 turns the same patterns into functions with checks.
+- **Empty input crashes some patterns.** `numbers[0]` on an empty list raises `IndexError` (largest, smallest, longest word, remove duplicates from a sorted list). Averages divide by `len(numbers)` and raise `ZeroDivisionError` on an empty list.
+- **Some scripts stay silent when nothing is found.** The first-occurrence script and the sorted pair-sum script print nothing if the value or pair does not exist.
+- **The sliding-window scripts do not check `k`.** If `k` is bigger than the list, `sum(numbers[:k])` just sums the whole list and the answer is wrong, without an error.
+- **Remove duplicates (filter pattern)** uses `number not in unique_numbers`, which scans the list each time: O(n²). A `seen` set keeps the order and makes it O(n).
+- **Ties:** with `>` the first largest item or first longest word wins. `max(frequency, key=frequency.get)` also returns the first one in a tie.
+- **Index mapping** keeps only the **last** index of a repeated value (`[10, 20, 10]` gives `{10: 2, 20: 1}`).
+- **The "Cache Example" is a single calculation**, not a reusable cache. A real cache is checked before every calculation.
+- **"Traffic Light", "Game Simulation" and "Robot Movement"** are simple loops. A real traffic light would be a state machine that switches between states in order.
+- **Money and rates** (`amount * 83.50`) use floats. For real money use integers or `Decimal`.
+- The running-total script (02) and the cumulative-total script (11) use the same loop. The prefix-sum idea is that you **store** the totals and reuse them for range queries.
+
+## Skills After This Phase
+
+- Solve small problems with loops and the right pattern
+- Use dictionaries, sets and prefix sums to avoid slow nested loops
+- Handle empty input and "not found" cases
+- Move on to phase 3 (data structures) and phase 12 (patterns as functions)

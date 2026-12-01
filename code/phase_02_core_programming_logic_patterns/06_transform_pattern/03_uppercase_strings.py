@@ -8,7 +8,6 @@ Convert every string into uppercase.
 languages = ["python", "java", "c++", "javascript"]
 
 uppercase = []
-
 for language in languages:
     uppercase.append(language.upper())
 

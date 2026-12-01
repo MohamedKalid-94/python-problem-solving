@@ -6,11 +6,9 @@ Find the position of an element using linear search.
 """
 
 numbers = [15, 28, 42, 67, 91]
-
 target = 67
 
 position = -1
-
 for index in range(len(numbers)):
     if numbers[index] == target:
         position = index

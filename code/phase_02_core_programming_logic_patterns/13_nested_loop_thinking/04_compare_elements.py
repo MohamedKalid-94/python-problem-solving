@@ -1,6 +1,5 @@
 """
 Topic: Compare Elements
-
 Problem:
 Compare every pair of elements.
 """

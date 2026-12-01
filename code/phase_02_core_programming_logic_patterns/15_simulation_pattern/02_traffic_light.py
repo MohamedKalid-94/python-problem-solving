@@ -1,6 +1,5 @@
 """
 Topic: Traffic Light
-
 Problem:
 Simulate traffic signal behavior.
 """

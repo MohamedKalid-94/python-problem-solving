@@ -1,6 +1,5 @@
 """
 Topic: Group Employees
-
 Problem:
 Group employees by department.
 """

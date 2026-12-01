@@ -13,7 +13,6 @@ books = [
 ]
 
 grouped_books = {}
-
 for book, category in books:
     grouped_books.setdefault(category, []).append(book)
 

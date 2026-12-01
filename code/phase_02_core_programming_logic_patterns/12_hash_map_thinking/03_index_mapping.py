@@ -1,6 +1,5 @@
 """
 Topic: Index Mapping
-
 Problem:
 Create a dictionary mapping values to their indices.
 """

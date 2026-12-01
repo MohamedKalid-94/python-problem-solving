@@ -1,6 +1,5 @@
 """
 Topic: Palindrome Check
-
 Problem:
 Check whether a string is a palindrome using two pointers.
 """

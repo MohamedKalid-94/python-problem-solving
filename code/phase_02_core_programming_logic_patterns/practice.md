@@ -1,794 +1,147 @@
-# Programming Patterns - Practice Exercises
-
-## Overview
-
-This practice file contains exercises covering the most common programming patterns used in coding interviews, competitive programming, software engineering, and AI/data processing.
-
-Practice every problem before looking at the solution.
-
----
-
-# Level 1 - Counter Pattern
-
-## 1. Count positive numbers in a list.
-
----
-
-## 2. Count negative numbers.
-
----
-
-## 3. Count even numbers.
-
----
-
-## 4. Count odd numbers.
-
----
-
-## 5. Count vowels in a sentence.
-
----
-
-## 6. Count consonants.
-
----
-
-## 7. Count uppercase letters.
-
----
-
-## 8. Count lowercase letters.
-
----
-
-## 9. Count digits in a string.
-
----
-
-## 10. Count words in a paragraph.
-
----
-
-# Level 2 - Accumulator Pattern
-
-## 11. Find the sum of numbers.
-
----
-
-## 12. Find the product of numbers.
-
----
-
-## 13. Calculate the average.
-
----
-
-## 14. Find the total salary of employees.
-
----
-
-## 15. Calculate total marks of students.
-
----
-
-## 16. Find the running total.
-
----
-
-## 17. Calculate electricity bill.
-
----
-
-## 18. Calculate shopping cart total.
-
----
-
-## 19. Find total distance traveled.
-
----
-
-## 20. Calculate monthly expenses.
-
----
-
-# Level 3 - Max / Min Pattern
-
-## 21. Find the largest number.
-
----
-
-## 22. Find the smallest number.
-
----
-
-## 23. Find the longest word.
-
----
-
-## 24. Find the shortest word.
-
----
-
-## 25. Find the highest salary.
-
----
-
-## 26. Find the lowest temperature.
-
----
-
-## 27. Find the oldest employee.
-
----
-
-## 28. Find the youngest student.
-
----
-
-## 29. Find the maximum mark.
-
----
-
-## 30. Find the minimum stock price.
-
----
-
-# Level 4 - Search Pattern
-
-## 31. Search for an integer.
-
----
-
-## 32. Search for a string.
-
----
-
-## 33. Find first occurrence.
-
----
-
-## 34. Find last occurrence.
-
----
-
-## 35. Find an employee by ID.
-
----
-
-## 36. Search a product by name.
-
----
-
-## 37. Check whether an email exists.
-
----
-
-## 38. Search a book in a library.
-
----
-
-## 39. Find all matching values.
-
----
-
-## 40. Implement linear search.
-
----
-
-# Level 5 - Filter Pattern
-
-## 41. Filter positive numbers.
-
----
-
-## 42. Filter even numbers.
-
----
-
-## 43. Remove duplicates.
-
----
-
-## 44. Remove negative values.
-
----
-
-## 45. Filter valid email addresses.
-
----
-
-## 46. Filter students who passed.
-
----
-
-## 47. Filter employees with salary above ₹50,000.
-
----
-
-## 48. Filter words longer than five characters.
-
----
-
-## 49. Filter prime numbers.
-
----
-
-## 50. Filter empty strings.
-
----
-
-# Level 6 - Transform Pattern
-
-## 51. Square every number.
-
----
-
-## 52. Cube every number.
-
----
-
-## 53. Convert Celsius to Fahrenheit.
-
----
-
-## 54. Convert USD to INR.
-
----
-
-## 55. Convert strings to uppercase.
-
----
-
-## 56. Convert strings to lowercase.
-
----
-
-## 57. Double every number.
-
----
-
-## 58. Convert marks into grades.
-
----
-
-## 59. Round decimal values.
-
----
-
-## 60. Prefix every username with "@"
-
----
-
-# Level 7 - Frequency Map Pattern
-
-## 61. Count number frequencies.
-
----
-
-## 62. Count character frequencies.
-
----
-
-## 63. Count word frequencies.
-
----
-
-## 64. Find duplicate values.
-
----
-
-## 65. Find the most frequent element.
-
----
-
-## 66. Find the least frequent element.
-
----
-
-## 67. Build a histogram.
-
----
-
-## 68. Count votes in an election.
-
----
-
-## 69. Count product sales.
-
----
-
-## 70. Count website visits.
-
----
-
-# Level 8 - Grouping Pattern
-
-## 71. Group students by grade.
-
----
-
-## 72. Group employees by department.
-
----
-
-## 73. Group books by category.
-
----
-
-## 74. Group products by type.
-
----
-
-## 75. Group orders by customer.
-
----
-
-## 76. Group transactions by month.
-
----
-
-## 77. Group users by country.
-
----
-
-## 78. Group movies by genre.
-
----
-
-## 79. Group files by extension.
-
----
-
-## 80. Group emails by domain.
-
----
-
-# Level 9 - Two Pointer Pattern
-
-## 81. Check palindrome.
-
----
-
-## 82. Reverse a list.
-
----
-
-## 83. Merge two sorted arrays.
-
----
-
-## 84. Remove duplicates from a sorted list.
-
----
-
-## 85. Find two numbers whose sum equals a target.
-
----
-
-## 86. Reverse a string.
-
----
-
-## 87. Compare characters from both ends.
-
----
-
-## 88. Move zeros to the end of a list.
-
----
-
-## 89. Separate even and odd numbers.
-
----
-
-## 90. Remove spaces from a string using two pointers.
-
----
-
-# Level 10 - Sliding Window Pattern
-
-## 91. Maximum sum subarray.
-
----
-
-## 92. Minimum sum subarray.
-
----
-
-## 93. Moving average.
-
----
-
-## 94. Longest substring without repeating characters.
-
----
-
-## 95. Maximum number of vowels in a window.
-
----
-
-## 96. Average marks of every three students.
-
----
-
-## 97. Maximum sales in three consecutive days.
-
----
-
-## 98. Minimum temperature over five days.
-
----
-
-## 99. Find the longest sequence of positive numbers.
-
----
-
-## 100. Count windows whose sum exceeds a target.
-
----
-
-# Level 11 - Prefix Sum Pattern
-
-## 101. Build a prefix sum array.
-
----
-
-## 102. Calculate range sums.
-
----
-
-## 103. Answer multiple range sum queries.
-
----
-
-## 104. Find cumulative totals.
-
----
-
-## 105. Calculate cumulative rainfall.
-
----
-
-## 106. Prefix averages.
-
----
-
-## 107. Prefix product (optional).
-
----
-
-## 108. Running account balance.
-
----
-
-## 109. Total marks between student indices.
-
----
-
-## 110. Monthly cumulative expenses.
-
----
-
-# Level 12 - Hash Map Thinking
-
-## 111. Fast student lookup by ID.
-
----
-
-## 112. Cache square values.
-
----
-
-## 113. Detect duplicates.
-
----
-
-## 114. Build an index map.
-
----
-
-## 115. Store login sessions.
-
----
-
-## 116. Find repeated words.
-
----
-
-## 117. Implement a phone directory.
-
----
-
-## 118. Cache API responses.
-
----
-
-## 119. Store employee records.
-
----
-
-## 120. Track inventory by product ID.
-
----
-
-# Level 13 - Nested Loop Thinking
-
-## 121. Print matrix.
-
----
-
-## 122. Traverse a grid.
-
----
-
-## 123. Print star patterns.
-
----
-
-## 124. Compare every pair of numbers.
-
----
-
-## 125. Matrix addition.
-
----
-
-## 126. Matrix multiplication.
-
----
-
-## 127. Chessboard coordinates.
-
----
-
-## 128. Tic-Tac-Toe board traversal.
-
----
-
-## 129. Multiplication table.
-
----
-
-## 130. Print pyramid patterns.
-
----
-
-# Level 14 - State Tracking Pattern
-
-## 131. Compare previous and current values.
-
----
-
-## 132. Detect increasing sequences.
-
----
-
-## 133. Detect decreasing sequences.
-
----
-
-## 134. Track status changes.
-
----
-
-## 135. Detect repeated sensor values.
-
----
-
-## 136. Monitor stock price movement.
-
----
-
-## 137. Detect login/logout transitions.
-
----
-
-## 138. Count traffic light changes.
-
----
-
-## 139. Detect duplicate consecutive values.
-
----
-
-## 140. Track machine status.
-
----
-
-# Level 15 - Simulation Pattern
-
-## 141. ATM simulation.
-
----
-
-## 142. Bank account simulation.
-
----
-
-## 143. Traffic light simulation.
-
----
-
-## 144. Robot movement.
-
----
-
-## 145. Elevator simulation.
-
----
-
-## 146. Shopping cart simulation.
-
----
-
-## 147. Inventory simulation.
-
----
-
-## 148. Dice rolling simulation.
-
----
-
-## 149. Simple game score simulation.
-
----
-
-## 150. Parking lot simulation.
-
----
-
-# Mini Projects
-
-## 151. Student Management System
-
-Features:
-
-- Add student
-- Search student
-- Update student
-- Delete student
-- Display all students
-
----
-
-## 152. Contact Book
-
-Features:
-
-- Add contact
-- Search contact
-- Update contact
-- Delete contact
-
----
-
-## 153. Inventory Management System
-
-Features:
-
-- Add products
-- Search products
-- Update quantity
-- Remove products
-
----
-
-## 154. Banking System
-
-Features:
-
-- Deposit
-- Withdraw
-- Balance enquiry
-- Transaction history
-
----
-
-## 155. Library Management System
-
-Features:
-
-- Add books
-- Search books
-- Borrow books
-- Return books
-
----
-
-## 156. Shopping Cart System
-
-Features:
-
-- Add products
-- Remove products
-- Calculate total
-- Display invoice
-
----
-
-## 157. Employee Management System
-
-Features:
-
-- Add employees
-- Search employees
-- Group by department
-- Highest salary
-
----
-
-## 158. Traffic Signal Simulator
-
-Features:
-
-- Red
-- Yellow
-- Green
-- Cycle simulation
-
----
-
-## 159. Robot Navigation Simulator
-
-Features:
-
-- Move
-- Left
-- Right
-- Track position
-
----
-
-## 160. Expense Tracker
-
-Features:
-
-- Add expenses
-- Calculate totals
-- Monthly summary
-- Highest expense
-
----
-
-# Self-Assessment Checklist
-
-After completing these exercises, you should be able to:
-
-- [ ] Apply Counter Pattern
-- [ ] Apply Accumulator Pattern
-- [ ] Find Maximum and Minimum values
-- [ ] Implement Linear Search
-- [ ] Filter collections based on conditions
-- [ ] Transform data into new forms
-- [ ] Build Frequency Maps using dictionaries
-- [ ] Group related data efficiently
-- [ ] Solve problems using the Two Pointer technique
-- [ ] Apply the Sliding Window technique
-- [ ] Use Prefix Sum for efficient range queries
-- [ ] Leverage Hash Maps for fast lookups
-- [ ] Solve matrix and grid problems using Nested Loops
-- [ ] Track changing states over time
-- [ ] Build real-world simulations
-
----
-
-# Final Challenge
-
-Build a **Student Analytics Dashboard** using all the programming patterns learned.
-
-### Features
-
-- Load student records
-- Search by ID or name
-- Filter passed students
-- Transform marks into grades
-- Count grade distribution
-- Group students by class
-- Find highest and lowest marks
-- Calculate class averages
-- Generate cumulative reports
-- Simulate semester updates
-- Display summary statistics
-
-This project combines all programming patterns into a single real-world application and serves as an excellent portfolio project.
+# Practice - Core Programming Logic Patterns
+
+Run each script first. Then solve these. For each problem write a function that **returns** the result, handle empty input, and test with at least three inputs.
+
+## 01 Counter
+
+1. Count the negative numbers in a list.
+2. Count the numbers greater than 50.
+3. Count the consonants in a sentence (ignore spaces and punctuation).
+4. Count the words that start with a capital letter.
+5. Count the numbers divisible by both 3 and 5.
+6. Count how many times a given character appears in a text without using `str.count`.
+
+## 02 Accumulator
+
+7. Find the sum of the digits of a number (`2024` → `8`).
+8. Find the sum of only the even numbers of a list.
+9. Calculate the factorial of `n` with a loop.
+10. Join a list of words into one sentence without using `join`.
+11. Calculate the average, and return `None` for an empty list.
+12. Find the total price of a cart given `(item, price, quantity)` tuples.
+13. Print the running total of a list of daily sales, and the day when it first passes 1000.
+
+## 03 Max / Min
+
+14. Find the second largest number without sorting.
+15. Find the largest and smallest in **one** loop.
+16. Find the index of the largest number.
+17. Find the shortest word in a list. What happens when two words have the same length?
+18. Find the employee with the highest salary and return the **name** (from `(name, salary)` tuples).
+19. Find the largest negative number in a list that contains positive numbers too.
+
+## 04 Search
+
+20. Check whether a name exists in a list, ignoring upper / lower case.
+21. Find the first number greater than 50. Return `None` if there is none.
+22. Return the index of a target with linear search, or `-1`.
+23. Find the first **and** the last occurrence in one function, with a clear message when the value is missing.
+24. Find all positions of a value.
+25. Find a student in a list of dictionaries by `id`.
+26. Make the first-occurrence script print "Not found" when the value is missing.
+
+## 05 Filter
+
+27. Keep only the strings longer than 3 characters.
+28. Remove `None` and empty strings from a list. What do `0` and `False` do with your condition?
+29. Remove duplicates but keep the order, in O(n) with a set.
+30. Keep the numbers between 10 and 50.
+31. Keep the words that start with a vowel.
+32. Keep the dictionaries whose `"active"` key is `True`.
+
+## 06 Transform
+
+33. Convert a list of Celsius temperatures to Fahrenheit.
+34. Add 18% tax to a list of prices and round to 2 decimals.
+35. Capitalize every word of a sentence.
+36. Convert a list of numbers as text (`["1", "2", "x"]`) to integers, skipping the invalid ones.
+37. Convert a list of names to a list of their lengths.
+38. Convert `[("Alice", 90), ("Bob", 80)]` to `["Alice: 90", "Bob: 80"]`.
+
+## 07 Frequency Map
+
+39. Count the letters of a word and print them sorted by count, then alphabetically.
+40. Find the first character that appears only once.
+41. Check whether two words are anagrams using frequency maps.
+42. Find the most repeated word of a sentence. What happens in a tie? Return all tied words.
+43. Count the numbers of a list that appear more than once.
+44. Print a histogram with the number next to each bar (`3 ***`).
+
+## 08 Grouping
+
+45. Group words by their length.
+46. Group numbers into `"even"` and `"odd"`.
+47. Group names by first letter.
+48. Group `(name, score)` pairs into `"Pass"` (>= 50) and `"Fail"`.
+49. Count the members of each group after grouping.
+50. Group the same data again with `defaultdict(list)` (phase 3) and compare the code.
+
+## 09 Two Pointers
+
+51. Check a palindrome that ignores spaces, case and punctuation.
+52. Reverse a string with two pointers (convert to a list first).
+53. Merge two sorted lists into one sorted list.
+54. Remove duplicates from a sorted list **in place** and return the new length.
+55. Find a pair that sums to a target in a sorted list. Return both **indexes**, or `None` if there is no pair.
+56. Move all zeros of a list to the end with two pointers.
+57. Check whether the list is sorted, using neighbouring pairs.
+
+## 10 Sliding Window
+
+58. Find the maximum sum of `k` consecutive numbers. Raise an error when `k` is bigger than the list.
+59. Find the minimum average of `k` consecutive numbers.
+60. Compute the moving average and return it as a list.
+61. Find the longest substring without repeating characters, and return the substring, not only the length.
+62. Count the windows of size `k` whose sum is at least a limit.
+63. Why is `sum(numbers[i:i + k])` for every window slower than the sliding version? State both complexities.
+
+## 11 Prefix Sum
+
+64. Answer 5 range-sum queries on a list with one prefix array.
+65. Find the index where the sum on the left equals the sum on the right.
+66. Count the subarrays whose sum equals `k` (use a dictionary of prefix sums).
+67. Compute a running maximum.
+68. Why does the prefix array start with `0`?
+
+## 12 Hash Map Thinking
+
+69. Two Sum: return the indexes of two numbers that add up to a target, in one pass with a dictionary.
+70. Find the first duplicate and **all** duplicates.
+71. Store the **first** index of every value in an index map instead of the last.
+72. Build a real cache: check a dictionary before every calculation of a slow function.
+73. Compare the time of `x in a_list` and `x in a_dict` for 100,000 items.
+74. Check whether two lists have any common element in O(n + m).
+
+## 13 Nested Loops
+
+75. Print a right-angled star triangle of height 5.
+76. Print the multiplication table of 1 to 9.
+77. Find the sum of each row and each column of a matrix.
+78. Find the largest value in a matrix and its `(row, column)`.
+79. Print all pairs of a list whose sum is even.
+80. Transpose a matrix with loops.
+81. Check whether a matrix is symmetric.
+
+## 14 State Tracking
+
+82. Count how many times a list of numbers changes direction.
+83. Find the longest increasing run in a list.
+84. Count the changes of a state list (`["on", "on", "off", "on"]`).
+85. Find the first day the temperature drops compared to the day before.
+86. Check whether the brackets of a string are balanced using a counter (only one type of bracket).
+
+## 15 Simulation
+
+87. Make the ATM script handle several withdrawals and reject negative amounts.
+88. Simulate a bank account where a withdrawal that would make the balance negative is rejected, and print the final balance and the number of rejected transactions.
+89. Make the robot move on a 2-D grid (`UP`, `DOWN`, `LEFT`, `RIGHT`) and print its final position.
+90. Turn the traffic light into a real state machine (`Red → Green → Yellow → Red`) and print the signal after 10 steps.
+91. Simulate a queue at a counter: customers arrive, one is served per step, print the queue length at each step.
+92. Simulate a simple game score with bonus points and penalties and a score that never goes below 0.
+
+## Challenge Problems
+
+93. Solve problem 69 (Two Sum) with a nested loop and with a dictionary. Compare the time for 10,000 numbers.
+94. Choose the pattern for each: "count words of a text", "longest streak of increases", "sum of 100,000 ranges", "group students by grade", "pair that adds up to a number in sorted data".
+95. Take five scripts of this phase and turn them into functions with `assert` checks, including an empty input.
+96. For three scripts, write the

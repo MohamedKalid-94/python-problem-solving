@@ -6,7 +6,6 @@ Check whether a list contains a given value.
 """
 
 fruits = ["Apple", "Banana", "Orange", "Mango"]
-
 item = "Banana"
 
 if item in fruits:

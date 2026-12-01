@@ -14,7 +14,6 @@ products = [
 ]
 
 categories = {}
-
 for product, category in products:
     categories.setdefault(category, []).append(product)
 

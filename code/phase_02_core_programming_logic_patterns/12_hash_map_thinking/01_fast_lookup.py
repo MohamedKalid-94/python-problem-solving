@@ -5,11 +5,7 @@ Problem:
 Use a dictionary for fast key lookup.
 """
 
-students = {
-    101: "Alice",
-    102: "Bob",
-    103: "Charlie"
-}
+students = {101: "Alice",102: "Bob",103: "Charlie"}
 
 student_id = 102
 

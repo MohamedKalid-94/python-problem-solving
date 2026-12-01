@@ -12,4 +12,3 @@ running_total = 0
 for number in numbers:
     running_total += number
     print(running_total)
-    

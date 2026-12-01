@@ -1,6 +1,5 @@
 """
 Topic: Game Simulation
-
 Problem:
 Simple score simulation.
 """
