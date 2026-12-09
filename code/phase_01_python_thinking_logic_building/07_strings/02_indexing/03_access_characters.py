@@ -1,8 +1,6 @@
 """
 Topic: Access Characters
-
-Problem:
-Access different characters from a string.
+Problem:Access different characters from a string.
 """
 
 language = "Programming"

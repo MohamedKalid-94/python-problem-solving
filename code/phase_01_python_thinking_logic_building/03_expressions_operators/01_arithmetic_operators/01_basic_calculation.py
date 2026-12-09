@@ -1,17 +1,9 @@
 """
 Topic: Arithmetic Operators
-
-Concept:
-Basic mathematical operations using operators.
+Concept:Basic mathematical operations using operators.
 
 Operators:
-+
--
-*
-/
-%
-//
-**
++ - * / % // **
 """
 
 number_1 = 20
@@ -28,7 +20,6 @@ power = number_1 ** 2
 
 print("Basic Calculations")
 print("------------------")
-
 print("Addition :", addition)
 print("Subtraction :", subtraction)
 print("Multiplication :", multiplication)

@@ -1,8 +1,6 @@
 """
 Topic: Case Methods
-
-Problem:
-Convert strings to different letter cases.
+Problem:Convert strings to different letter cases.
 """
 
 text = "python Programming"

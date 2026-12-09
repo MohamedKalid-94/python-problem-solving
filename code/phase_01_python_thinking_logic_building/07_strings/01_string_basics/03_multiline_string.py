@@ -1,8 +1,6 @@
 """
 Topic: Multiline Strings
-
-Problem:
-Create a multiline string.
+Problem:Create a multiline string.
 """
 
 message = """

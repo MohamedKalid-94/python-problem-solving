@@ -1,649 +1,147 @@
-# Phase 1 - Step 4: Decision Making Notes
+# Notes - Decision Making
 
-## Overview
-
-Decision making allows a program to execute different blocks of code based on conditions.
-
-In Python, decision making is performed using conditional statements.
-
-These statements help programs:
-
-- Make decisions
-- Validate input
-- Choose between multiple options
-- Control program flow
-- Handle different real-world scenarios
-
-Examples:
-
-- Login systems
-- ATM withdrawal
-- Student grading
-- Online shopping discounts
-- Ticket booking
-- Banking applications
-
----
-
-# What is a Condition?
-
-A condition is an expression that evaluates to either:
-
-```
-True
-
-or
-
-False
-```
-
-Example:
+## 1. Simple `if`
 
 ```python
-age = 20
-
-age >= 18
+number = 10
+if number > 0:
+    print("Number is positive")
 ```
 
-Result:
+- The condition ends with `:`. The body is **indented** (4 spaces).
+- If the condition is false, nothing happens.
+- Conditions are any expression that is true or false: `number % 2 == 0`, `logged_in`, `temperature > 35`.
 
-```
-True
-```
-
----
-
-# Decision Making Flow
-
-```
-Condition
-
-      │
-
-      ▼
-
-True --------► Execute Code
-
-False -------► Skip or Execute Another Block
-```
-
----
-
-# 1. Simple if Statement
-
-The `if` statement executes a block of code only when the condition is True.
-
-Syntax:
+## 2. `if / else`
 
 ```python
-if condition:
-    statement
-```
-
-Example:
-
-```python
-age = 20
-
-if age >= 18:
-    print("Eligible to vote")
-```
-
-Output:
-
-```
-Eligible to vote
-```
-
-If the condition is False, nothing inside the `if` block executes.
-
-Example:
-
-```python
-temperature = 38
-
-if temperature > 35:
-    print("High Temperature")
-```
-
----
-
-## When to Use
-
-Use a simple `if` when only one action is required.
-
-Examples:
-
-- Check positive number
-- Check login status
-- Check high temperature
-- Check even number
-
----
-
-# 2. if else Statement
-
-The `if else` statement provides two possible outcomes.
-
-Syntax:
-
-```python
-if condition:
-    statement
-else:
-    statement
-```
-
-Example:
-
-```python
-marks = 45
-
 if marks >= 50:
-    print("Pass")
+    print("Student Passed")
 else:
-    print("Fail")
+    print("Student Failed")
 ```
 
-Output:
+- Exactly **one** of the two blocks runs.
+- Even or odd: `if number % 2 == 0: ... else: ...`.
+- Eligibility: `if age >= 18: ... else: ...`.
+- One-line form (conditional expression): `status = "Passed" if marks >= 50 else "Failed"`.
 
-```
-Fail
-```
-
-Flow:
-
-```
-Condition
-
-   │
-
-True ─────► if block
-
-False ───► else block
-```
-
----
-
-## When to Use
-
-Use `if else` when there are only two possible outcomes.
-
-Examples:
-
-- Pass or Fail
-- Even or Odd
-- Eligible or Not Eligible
-- Discount Available or Not
-
----
-
-# 3. if elif else Statement
-
-Used when there are multiple conditions.
-
-Syntax:
+## 3. `if / elif / else`
 
 ```python
-if condition1:
-    statement
-
-elif condition2:
-    statement
-
-elif condition3:
-    statement
-
-else:
-    statement
-```
-
-Example:
-
-```python
-marks = 82
-
 if marks >= 90:
-    print("Grade A")
-
+    grade = "A"
 elif marks >= 75:
-    print("Grade B")
-
+    grade = "B"
 elif marks >= 50:
-    print("Grade C")
-
+    grade = "C"
 else:
-    print("Fail")
+    grade = "Fail"
 ```
 
-Output:
+- Python checks from the top and runs the **first** true block, then skips the rest.
+- **Order matters.** Put the highest range first. If `marks >= 50` came first, 90 would give `C`.
+- `else` is the "none of the above" case and is optional.
+- Use `elif` (not several `if`s) when the cases exclude each other.
+- Typical uses: grades, ticket categories (child / adult / senior), salary bonus levels, weather categories.
 
-```
-Grade B
-```
-
-Only one block executes.
-
----
-
-## When to Use
-
-Examples:
-
-- Student grades
-- Salary bonus
-- Ticket categories
-- Weather classification
-
----
-
-# 4. Nested if
-
-A nested `if` means an `if` statement inside another `if`.
-
-Syntax:
+## 4. Nested `if`
 
 ```python
-if condition1:
-
-    if condition2:
-        statement
-```
-
-Example:
-
-```python
-username = "admin"
-password = "admin123"
-
 if username == "admin":
-
-    if password == "admin123":
-        print("Login Successful")
+    if password == "1234":
+        print("Login successful")
+    else:
+        print("Wrong password")
+else:
+    print("Unknown user")
 ```
 
-Flow:
+- A decision inside a decision. Each level adds indentation.
+- Use it when the second check only makes sense after the first passes (role after login, balance after account is active).
+- If the inner check has no `else`, you can often flatten it: `if username == "admin" and password == "1234":`.
+- More than 2 or 3 levels are hard to read. Use guard clauses.
 
-```
-Condition 1
-
-     │
-
-True
-
-     │
-
-Condition 2
-
-     │
-
-True
-
-     ▼
-
-Execute
-```
-
----
-
-## When to Use
-
-When one decision depends on another.
-
-Examples:
-
-- Login systems
-- Bank withdrawal
-- Student admission
-- Employee promotion
-
----
-
-# 5. Multiple Conditions
-
-Multiple conditions are created using logical operators.
-
-Operators:
-
-```
-and
-
-or
-
-not
-```
-
----
-
-## AND Operator
-
-Both conditions must be True.
-
-Example:
+## 5. Multiple Conditions
 
 ```python
 if age >= 18 and citizen:
+    print("Eligible for voting")
+if experience >= 2 and (skill == "Python" or skill == "AI"):
+    print("Eligible for interview")
 ```
 
-Used for:
+- `and`: all conditions must be true. `or`: at least one. `not`: reverses.
+- Precedence: `not`, then `and`, then `or`. Use parentheses.
+- Real rules: voting, job application, credit card approval (income, credit score), exam eligibility (attendance and marks).
+- Chained comparison: `18 <= age < 60`.
 
-- Voting eligibility
-- Exam eligibility
-- Job applications
+## 6. Guard Clauses
 
----
-
-## OR Operator
-
-At least one condition must be True.
-
-Example:
+Reject invalid cases **first**, then continue with the normal case.
 
 ```python
-if is_admin or is_manager:
+def validate_age(age):
+    if age < 18:
+        return "Access denied: Age must be 18 or above"
+    if age > 120:
+        return "Invalid age"
+    return "Access granted"
 ```
 
-Used for:
+- No deep nesting. The "good path" is at the left margin.
+- A guard uses an early `return` (or `raise`, or `continue` in a loop), so it needs a function or a loop.
+- In scripts, the same idea is an `if` / `elif` chain that checks the bad cases first and keeps the success message in `else`.
+- Examples: validate age, username (length), payment (completed, enough balance), file (exists, allowed type).
+- Use `if not payment_completed:` instead of `if payment_completed == False:`.
 
-- Permission systems
-- User roles
+## 7. Decision Patterns
 
----
+| Pattern | Idea | Example |
+|---|---|---|
+| range checking | `if score >= 90 ... elif score >= 75 ...` | score 78 → `Very Good` |
+| category selection | map a value to a category | `gold` → `Gold Customer` |
+| validation | check every rule, report the first failure | registration |
+| decision tree | a chain of questions that ends in a result | promotion recommended |
 
-## NOT Operator
+- A dictionary can replace a long chain of `elif` for exact matches: `discounts = {"gold": 20, "silver": 10}`.
+- `match` / `case` (Python 3.10+) is another option for exact matches.
 
-Reverses a condition.
+## 8. Truthiness
 
-Example:
+These are false: `False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, `{}`. Everything else is true.
 
 ```python
-if not logged_in:
+if name:                 # not empty
+if items:                # list has items
+if value is None:        # correct test for None
 ```
 
-Used for:
-
-- Validation
-- Authentication
-- Security checks
-
----
-
-# 6. Guard Clauses
-
-A guard clause checks invalid conditions first.
-
-Instead of deeply nested code, invalid cases are handled immediately.
-
-Example:
-
-Instead of:
-
-```python
-if payment:
-
-    if amount > 0:
-
-        print("Success")
-```
-
-Use:
-
-```python
-if not payment:
-    print("Payment Failed")
-
-elif amount <= 0:
-    print("Invalid Amount")
-
-else:
-    print("Payment Successful")
-```
-
-Advantages:
-
-- Easier to read
-- Less nesting
-- Better debugging
-- Cleaner code
-
----
-
-# 7. Decision Making Patterns
-
-Decision making follows common logic patterns used in software development.
-
----
-
-## Validation Pattern
-
-Checks whether the input is valid.
-
-Examples:
-
-- Username validation
-- Password validation
-- Age validation
-- File validation
-
-Example:
-
-```python
-if age < 18:
-    print("Invalid")
-```
-
----
-
-## Range Checking
-
-Checks whether a value falls within a range.
-
-Example:
-
-```
-90-100 → Excellent
-
-75-89 → Good
-
-50-74 → Average
-
-Below 50 → Fail
-```
-
-Examples:
-
-- Marks
-- Salary slabs
-- Age groups
-- Temperature
-
----
-
-## Category Selection
-
-Selects one option from multiple categories.
-
-Example:
-
-```
-Premium
-
-Gold
-
-Regular
-```
-
-Examples:
-
-- Customer types
-- Membership plans
-- Product categories
-
----
-
-## Decision Tree
-
-A decision tree contains multiple connected decisions.
-
-Example:
-
-```
-Login
-
-   │
-
-Username Valid?
-
-   │
-
-Password Valid?
-
-   │
-
-Access Granted
-```
-
-Examples:
-
-- Banking
-- Recruitment
-- Online shopping
-- Insurance approval
-
----
-
-# Best Practices
-
-✔ Write meaningful conditions
-
-✔ Keep conditions simple
-
-✔ Avoid unnecessary nesting
-
-✔ Use `elif` instead of multiple `if` statements when only one result is required
-
-✔ Use guard clauses for invalid inputs
-
-✔ Indent code properly
-
----
-
-# Common Mistakes
-
-❌ Missing colon
-
-```python
-if age > 18
-```
-
-Correct:
-
-```python
-if age > 18:
-```
-
----
-
-❌ Wrong indentation
-
-```python
-if age > 18:
-print("Eligible")
-```
-
-Correct:
-
-```python
-if age > 18:
-    print("Eligible")
-```
-
----
-
-❌ Using `=` instead of `==`
-
-Wrong:
-
-```python
-if age = 18:
-```
-
-Correct:
-
-```python
-if age == 18:
-```
-
----
-
-# Real-World Applications
-
-## Banking
-
-- Withdraw money
-- Check balance
-- Loan approval
-
----
-
-## Education
-
-- Grade calculation
-- Attendance check
-- Admission process
-
----
-
-## E-Commerce
-
-- Discount calculation
-- Payment validation
-- Product availability
-
----
-
-## Authentication
-
-- Login
-- Role verification
-- Permission checking
-
----
-
-# Quick Revision
-
-| Concept | Purpose |
-|----------|----------|
-| if | Execute when condition is True |
-| if else | Two possible outcomes |
-| if elif else | Multiple choices |
-| Nested if | Decision inside another decision |
-| Multiple Conditions | Combine conditions |
-| Guard Clauses | Handle invalid cases first |
-| Validation | Check correctness of input |
-| Range Checking | Check value ranges |
-| Category Selection | Choose one category |
-| Decision Tree | Multiple connected decisions |
-
----
-
-# Summary
-
-After completing this module, you can:
-
-- Write conditional statements
-- Build decision-making logic
-- Validate user input
-- Handle multiple scenarios
-- Reduce nested code
-- Apply common programming patterns
-
----
-
-## Next Module
-
-```
-Phase 1 – Step 5
-
-Loops & Iteration
-```
+## 9. Testing Decisions
+
+- Every branch needs at least one test input.
+- Test the **boundaries**: age 17, 18, 19; marks 49, 50, 51.
+- Test invalid and empty input.
+- The scripts use fixed data, so change the values to reach each branch.
+
+## Common Mistakes
+
+| Mistake | Result |
+|---|---|
+| `=` instead of `==` in a condition | syntax error |
+| missing `:` or wrong indentation | `SyntaxError` / `IndentationError` |
+| wrong `elif` order | a higher category is never reached |
+| several separate `if`s instead of `elif` | more than one block runs |
+| `flag == True` or `flag == False` | not Pythonic, use `flag` / `not flag` |
+| no `else` or default case | nothing happens for unexpected input |
+| `>` instead of `>=` | the boundary value is treated wrongly |
+| deep nesting | hard to read |
+
+## Quick Revision
+
+- `if` runs a block when true. `else` is the other case. `elif` adds more cases.
+- The first true branch in an `elif` chain wins, so order matters.
+- Nested `if` for dependent checks, `and` / `or` for combined checks.
+- Guard clauses handle bad input first (with `return` in a function).
+- Use `if flag:`, `if not flag:` and `is None`.
+- Test every branch and every boundary.

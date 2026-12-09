@@ -1,751 +1,95 @@
-# Phase 1 - Step 8: Collections Interview Questions & Answers
+# Interview Questions & Answers - Collections
 
-## Overview
+## Beginner
 
-This document contains the most frequently asked **Python Collections Interview Questions**, covering:
+### 1. What are the four main collections in Python?
+List (ordered, mutable), tuple (ordered, immutable), set (unique, unordered) and dictionary (key-value pairs).
 
-- Lists
-- Tuples
-- Sets
-- Dictionaries
-- Nested Collections
-- Searching
-- Sorting
-- Copying
-- Common Collection Algorithms
+### 2. What is the difference between a list and a tuple?
+A list can be changed after it is created. A tuple cannot. Tuples are used for fixed data and can be dictionary keys.
 
----
+### 3. What is a set and what is it used for?
+A collection of unique values with no order. It is used to remove duplicates, test membership quickly and do set math (union, intersection).
 
-# Lists
+### 4. How do you create an empty set?
+`set()`. `{}` creates an empty dictionary.
 
-## 1. What is a list in Python?
+### 5. How do you access a value in a dictionary?
+`student["name"]` (raises `KeyError` if the key is missing) or `student.get("name", default)`.
 
-### Answer
+### 6. What is the difference between `sort()` and `sorted()`?
+`list.sort()` sorts in place and returns `None`. `sorted(items)` returns a new sorted list and leaves the original unchanged.
 
-A list is an **ordered, mutable collection** that can store multiple items of different data types.
+### 7. What is the difference between `append()` and `extend()`?
+`append(x)` adds `x` as one item. `extend(items)` adds every item of `items`.
 
-Example
+## Intermediate
 
-```python
-numbers = [10, 20, 30]
-```
+### 8. What is the difference between `remove()` and `pop()` on a list?
+`remove(value)` deletes the first item equal to the value and raises `ValueError` if it is missing. `pop(index)` removes and returns the item at the index (the last one by default).
 
----
+### 9. What is the difference between `remove()` and `discard()` on a set?
+`remove(x)` raises `KeyError` when `x` is missing. `discard(x)` does nothing.
 
-## 2. What are the characteristics of a list?
+### 10. What is the difference between assignment, shallow copy and deep copy?
+`b = a` makes both names refer to the same list. A shallow copy (`a.copy()`, `a[:]`) creates a new outer list but shares the inner lists. A deep copy (`copy.deepcopy`) copies everything.
 
-### Answer
+### 11. Why does a shallow copy of a nested list still change?
+The inner lists are shared. Changing `original[0][0]` also changes `shallow[0][0]`, because both point to the same inner list.
 
-- Ordered
-- Mutable
-- Allows duplicates
-- Dynamic size
-- Supports indexing
-- Supports slicing
+### 12. How do you create a tuple with one item?
+`(100,)`. The comma makes it a tuple. `(100)` is just an int.
 
----
+### 13. What are union, intersection, difference and symmetric difference?
+`a | b` all items, `a & b` items in both, `a - b` items in `a` but not in `b`, `a ^ b` items in exactly one of them.
 
-## 3. How do you create a list?
+### 14. Does a printed set always have the same order?
+No. Sets are unordered, and for strings the order can change from one run to the next. Use `sorted(my_set)` for a stable result.
 
-```python
-numbers = [1, 2, 3]
-```
+### 15. How do you remove duplicates from a list?
+`list(set(items))` (the order is lost) or `list(dict.fromkeys(items))` (the order is kept).
 
----
+### 16. How do you count how often each item appears?
+Use a dictionary: `frequency[item] = frequency.get(item, 0) + 1`, or `collections.Counter(items)`.
 
-## 4. How do you access list elements?
+### 17. How do you loop over a dictionary?
+`for key in d`, `for value in d.values()`, or `for key, value in d.items()`.
 
-Using indexing.
+## Advanced
 
-```python
-numbers[0]
-numbers[-1]
-```
+### 18. Why can a tuple be a dictionary key but a list cannot?
+A dictionary key must be hashable, which needs an immutable object. Tuples of immutable items are hashable. Lists can change, so they are not.
 
----
+### 19. What is the time complexity of `in` for a list, a set and a dictionary?
+List: O(n). Set and dictionary: O(1) on average, because they use hashing.
 
-## 5. What is negative indexing?
+### 20. What happens with `numbers = numbers.sort()`?
+`sort()` returns `None`, so `numbers` becomes `None` and the list is lost.
 
-Negative indexing starts from the end.
+### 21. How would you store several records and find one by an ID quickly?
+A dictionary keyed by the ID (`students[101]`) gives O(1) lookup. A list of dictionaries needs a loop (O(n)).
 
-```
-Python List
+### 22. Which collection would you pick for a shopping cart, a pair of coordinates, a set of unique visitors and a phone book?
+Shopping cart: list. Coordinates: tuple. Unique visitors: set. Phone book: dictionary (name → number).
 
-10 20 30 40
+### 23. How do you merge two lists, two sets and two dictionaries?
+Lists: `a + b` or `a.extend(b)`. Sets: `a | b`. Dictionaries: `a | b` (Python 3.9+), `{**a, **b}` or `a.update(b)`.
 
-0  1  2  3
+### 24. Why does `get()` help in the contact book example?
+`contacts.get(name, "Contact Not Found")` returns a message instead of raising `KeyError` when the name does not exist.
 
--4 -3 -2 -1
-```
+### 25. How do you access `matrix[1][2]` and what does it mean?
+The first index picks the row (the second inner list), the second index picks the item inside that row. For `[[1, 2, 3], [4, 5, 6]]` the result is `6`.
 
----
+### 26. How would you find the common elements of two lists efficiently?
+`set(a) & set(b)`, which is O(n + m). A nested loop is O(n × m).
 
-## 6. What is slicing?
+## Practical Tasks
 
-Extracting a portion of a list.
-
-```python
-numbers[1:4]
-```
-
----
-
-## 7. How do you reverse a list?
-
-Method 1
-
-```python
-numbers.reverse()
-```
-
-Method 2
-
-```python
-numbers[::-1]
-```
-
----
-
-## 8. Difference between append() and insert()?
-
-| append() | insert() |
-|-----------|----------|
-| Adds at end | Adds at specific position |
-
----
-
-## 9. Difference between extend() and append()?
-
-### append()
-
-Adds one object.
-
-```python
-a.append([4,5])
-```
-
-Output
-
-```
-[1,2,3,[4,5]]
-```
-
-### extend()
-
-Adds every element.
-
-```python
-a.extend([4,5])
-```
-
-Output
-
-```
-[1,2,3,4,5]
-```
-
----
-
-## 10. Difference between remove() and pop()?
-
-| remove() | pop() |
-|-----------|--------|
-| Removes by value | Removes by index |
-
----
-
-## 11. Difference between sort() and sorted()?
-
-| sort() | sorted() |
-|----------|----------|
-| Changes original list | Returns new list |
-
----
-
-## 12. Difference between reverse() and reversed()?
-
-| reverse() | reversed() |
-|------------|------------|
-| Changes original | Returns iterator |
-
----
-
-## 13. How do you check whether an element exists?
-
-```python
-if 20 in numbers:
-    print("Found")
-```
-
----
-
-## 14. What does index() do?
-
-Returns first occurrence.
-
-```python
-numbers.index(20)
-```
-
----
-
-## 15. What does count() do?
-
-Counts occurrences.
-
-```python
-numbers.count(20)
-```
-
----
-
-# Copying Lists
-
-## 16. What happens during assignment?
-
-```python
-a = [1,2]
-
-b = a
-```
-
-Both variables reference the same list.
-
----
-
-## 17. How do you copy a list?
-
-```python
-b = a.copy()
-```
-
----
-
-## 18. Copy using slicing?
-
-```python
-b = a[:]
-```
-
----
-
-## 19. Difference between shallow and deep copy?
-
-### Shallow Copy
-
-Copies outer object only.
-
-Nested objects remain shared.
-
-### Deep Copy
-
-Copies every nested object.
-
-Uses
-
-```python
-copy.deepcopy()
-```
-
----
-
-# Tuples
-
-## 20. What is a tuple?
-
-A tuple is an **ordered, immutable collection**.
-
-```python
-numbers = (1,2,3)
-```
-
----
-
-## 21. Difference between list and tuple?
-
-| List | Tuple |
-|-------|-------|
-| Mutable | Immutable |
-| [] | () |
-
----
-
-## 22. Why use tuples?
-
-- Faster
-- Read-only data
-- Safe
-- Can be dictionary keys
-
----
-
-## 23. What is tuple unpacking?
-
-```python
-name, age = ("Alice",25)
-```
-
----
-
-## 24. Tuple methods?
-
-Only two methods:
-
-```python
-count()
-
-index()
-```
-
----
-
-# Sets
-
-## 25. What is a set?
-
-An unordered collection of unique values.
-
-```python
-numbers = {1,2,3}
-```
-
----
-
-## 26. Why use sets?
-
-- Remove duplicates
-- Fast searching
-- Mathematical operations
-
----
-
-## 27. Can a set contain duplicates?
-
-No.
-
-Duplicates are automatically removed.
-
----
-
-## 28. Difference between remove() and discard()?
-
-| remove() | discard() |
-|-----------|-----------|
-| Error if missing | No error |
-
----
-
-## 29. What is union?
-
-Combines both sets.
-
-```python
-A | B
-```
-
----
-
-## 30. What is intersection?
-
-Common values.
-
-```python
-A & B
-```
-
----
-
-## 31. What is difference?
-
-Elements only in first set.
-
-```python
-A - B
-```
-
----
-
-## 32. What is symmetric difference?
-
-Elements present in either set but not both.
-
-```python
-A ^ B
-```
-
----
-
-# Dictionaries
-
-## 33. What is a dictionary?
-
-Stores key-value pairs.
-
-```python
-student = {
-    "name":"Alice",
-    "age":25
-}
-```
-
----
-
-## 34. Characteristics of dictionaries
-
-- Mutable
-- Ordered (Python 3.7+)
-- Unique keys
-- Fast lookup
-
----
-
-## 35. Difference between key and value?
-
-Key identifies data.
-
-Value stores information.
-
-Example
-
-```
-"name" : "Alice"
-
-Key     Value
-```
-
----
-
-## 36. How do you access dictionary values?
-
-```python
-student["name"]
-```
-
-or
-
-```python
-student.get("name")
-```
-
----
-
-## 37. Difference between [] and get()?
-
-| [] | get() |
-|----|--------|
-| KeyError | Returns None/default |
-
----
-
-## 38. How do you update values?
-
-```python
-student["age"] = 30
-```
-
----
-
-## 39. How do you add new key-value pairs?
-
-```python
-student["city"] = "Chennai"
-```
-
----
-
-## 40. How do you delete dictionary items?
-
-```python
-del student["age"]
-```
-
-or
-
-```python
-student.pop("age")
-```
-
----
-
-## 41. What do keys(), values(), and items() return?
-
-```python
-keys()
-
-values()
-
-items()
-```
-
----
-
-## 42. How do you iterate through a dictionary?
-
-```python
-for key, value in student.items():
-    print(key, value)
-```
-
----
-
-# Nested Collections
-
-## 43. What is a nested list?
-
-A list containing another list.
-
-```python
-matrix = [
-    [1,2],
-    [3,4]
-]
-```
-
----
-
-## 44. What is a list of dictionaries?
-
-```python
-students = [
-    {"name":"A"},
-    {"name":"B"}
-]
-```
-
----
-
-## 45. What is a dictionary of lists?
-
-```python
-student = {
-    "subjects":["Python","SQL"]
-}
-```
-
----
-
-## 46. What is a nested dictionary?
-
-```python
-company = {
-    "emp1":{
-        "name":"Alice"
-    }
-}
-```
-
----
-
-# Scenario-Based Questions
-
-## 47. How do you remove duplicates?
-
-```python
-list(set(numbers))
-```
-
----
-
-## 48. How do you count frequencies?
-
-```python
-frequency[item] = frequency.get(item,0)+1
-```
-
----
-
-## 49. How do you sort a dictionary?
-
-```python
-sorted(dictionary.items())
-```
-
----
-
-## 50. How do you merge dictionaries?
-
-```python
-merged = dict1 | dict2
-```
-
-(Python 3.9+)
-
-or
-
-```python
-dict1.update(dict2)
-```
-
----
-
-# Advanced Questions
-
-## 51. Which collection is fastest for searching?
-
-Set
-
-Average complexity:
-
-```
-O(1)
-```
-
----
-
-## 52. Which collection allows duplicate values?
-
-- Lists
-- Tuples
-- Dictionaries (values)
-
-Sets do not.
-
----
-
-## 53. Which collection allows duplicate keys?
-
-None.
-
-Dictionary keys must be unique.
-
----
-
-## 54. Which collection is immutable?
-
-Tuple
-
----
-
-## 55. Can lists contain different data types?
-
-Yes.
-
-```python
-[1,"Python",3.14,True]
-```
-
----
-
-## 56. Can dictionary keys be lists?
-
-No.
-
-Lists are mutable.
-
-Keys must be immutable.
-
----
-
-## 57. Which objects can be dictionary keys?
-
-Examples
-
-- int
-- float
-- string
-- tuple
-
----
-
-## 58. Difference between mutable and immutable collections?
-
-| Mutable | Immutable |
-|----------|-----------|
-| List | Tuple |
-| Dictionary | String |
-| Set | Integer |
-
----
-
-## 59. Time complexity of searching?
-
-| Collection | Average |
-|------------|----------|
-| List | O(n) |
-| Tuple | O(n) |
-| Set | O(1) |
-| Dictionary | O(1) |
-
----
-
-## 60. Real-world uses of collections?
-
-Lists
-
-- Shopping cart
-- Playlist
-- Student marks
-
-Tuples
-
-- Coordinates
-- Database records
-
-Sets
-
-- Unique visitors
-- Tags
-- Duplicate removal
-
-Dictionaries
-
-- Employee records
-- JSON data
-- Contact book
-- Configuration files
-
----
-
-# Quick Revision Table
-
-| Collection | Ordered | Mutable | Duplicates |
-|------------|----------|----------|------------|
-| List | ✅ | ✅ | ✅ |
-| Tuple | ✅ | ❌ | ✅ |
-| Set | ❌ | ✅ | ❌ |
-| Dictionary | ✅ | ✅ | Keys ❌ Values ✅ |
-
----
-
-# Common Interview Programs
-
-Practice writing these without looking at notes:
-
-- Create a list.
-- Reverse a list.
-- Sort a list.
-- Find duplicates.
-- Remove duplicates.
-- Find the maximum and minimum values.
-- Count element frequency.
-- Merge two lists.
-- Merge two dictionaries.
-- Create a student record system.
-- Implement a contact book.
-- Perform set operations.
-- Use tuple unpacking.
-- Traverse nested collections.
-- Copy lists using different methods.
-- Demonstrate shallow vs deep copy.
-
----
-
-# Interview Checklist
-
-- [ ] Explain Lists.
-- [ ] Explain Tuples.
-- [ ] Explain Sets.
-- [ ] Explain Dictionaries.
-- [ ] Compare all collection types.
-- [ ] Explain mutability.
-- [ ] Explain indexing and slicing.
-- [ ] Explain list methods.
-- [ ] Explain dictionary methods.
-- [ ] Explain set operations.
-- [ ] Explain tuple unpacking.
-- [ ] Explain shallow vs deep copy.
-- [ ] Solve duplicate removal problems.
-- [ ] Solve frequency counter problems.
-- [ ] Work with nested collections.
-- [ ] Build simple CRUD programs using collections.
-```
+1. Remove duplicates from a list and keep the order.
+2. Count the frequency of items in a list with a dictionary.
+3. Show that a shallow copy of a nested list shares the inner lists.
+4. Find the common and different items of two lists with sets.
+5. Build a small student record system with a list of dictionaries.
+6. Read a value from a dictionary safely.
+7. Choose the right collection for four given situations and explain why.

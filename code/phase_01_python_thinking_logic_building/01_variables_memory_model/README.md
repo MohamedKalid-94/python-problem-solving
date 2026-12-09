@@ -2,124 +2,75 @@
 
 ## Overview
 
-This topic builds the foundation of Python: how variables, objects, references and memory actually work. Everything later (loops, functions, OOP, algorithms) depends on this mental model.
+This topic builds the mental model that everything else in Python depends on: a variable is a **name** that refers to an **object**. You learn what happens when you assign, share, copy, change and delete values, and how Python frees memory. Every file is a short script with hardcoded data.
 
 ## What You Will Learn
 
-- Variables as names that refer to objects
-- Object references and shared objects
-- Assignment, multiple assignment and unpacking
-- Dynamic typing
-- Mutable vs immutable objects
-- Copy vs reference
-- Object identity with `id()`, `==` and `is`
-- Reference counting and garbage collection
-
-## Learning Flow
-
-Variables → Object References → Assignment → Dynamic Typing → Mutable vs Immutable → Memory Concepts → Object Identity → Garbage Collection
+- Variables as names for objects, and simple calculations with them
+- Shared references: several names for one object
+- Assignment: swap, multiple assignment, tuple unpacking, reassignment
+- Dynamic typing: `type()`, changing type, type conversion
+- Mutable (list, dict) vs immutable (str, tuple, int) objects
+- Reference vs copy, and the memory behavior behind it
+- Object identity with `id()`, `is` and `==`
+- Reference counting, `del` and the `gc` module
 
 ## Folder Structure
 
 ```
 01_variables_memory_model/
-├── 01_variables/
-├── 02_object_references/
-├── 03_assignment/
-├── 04_dynamic_typing/
-├── 05_mutable_vs_immutable/
-├── 06_memory_concepts/
-├── 07_object_identity/
-├── 08_garbage_collection/
+├── 01_variables/               (4 scripts)
+├── 02_object_references/       (4)
+├── 03_assignment/              (4)
+├── 04_dynamic_typing/          (4)
+├── 05_mutable_vs_immutable/    (5)
+├── 06_memory_concepts/         (5)
+├── 07_object_identity/         (4)
+├── 08_garbage_collection/      (4)
 ├── README.md
 ├── notes.md
 ├── practice.md
 └── interview_questions.md
 ```
 
-## Steps
+## What Each Subfolder Shows
 
-### 1. Variables (`01_variables/`)
-Files: student info, employee salary, rectangle area, circle area.
-Key idea: a variable is a name that refers to an object.
-
-```python
-student_name = "Kalid"   # the name student_name refers to a str object
-```
-
-### 2. Object References (`02_object_references/`)
-Files: shared shopping cart, team members, bank account, reference vs copy.
-Key idea: mutating an object through one name is visible through every name that refers to it.
-
-```python
-cart_1 = cart
-cart_2 = cart            # one list, three names
-```
-
-### 3. Assignment (`03_assignment/`)
-Files: swap numbers, multiple assignment, tuple unpacking, reassignment.
-
-```python
-a, b = b, a              # swap in one statement
-x = y = 0                # chained assignment
-name, age = ("Kalid", 28)
-first, *rest = [1, 2, 3, 4]
-```
-
-### 4. Dynamic Typing (`04_dynamic_typing/`)
-Files: change data type, type checking, type conversion, user input conversion.
-Key idea: types belong to objects, not names. A name can be rebound to an object of any type.
-
-### 5. Mutable vs Immutable (`05_mutable_vs_immutable/`)
-Files: list, string, tuple, dictionary, copy vs reference.
-- Mutable: list, dict, set
-- Immutable: int, float, str, tuple, bool
-
-### 6. Memory Concepts (`06_memory_concepts/`)
-Files: same reference, list copy, integer memory, string memory, memory visualization.
-
-```
-Reference:  name_a ─┐
-                    ├──► [one object]
-            name_b ─┘
-
-Copy:       name_a ───► [object 1]
-            name_b ───► [object 2]
-```
-
-### 7. Object Identity (`07_object_identity/`)
-Files: `id()`, `is` vs `==`, identity examples, identity practice.
-- `==` compares values
-- `is` compares identity (same object)
-
-### 8. Garbage Collection (`08_garbage_collection/`)
-Files: reference counting, `del`, `gc` module, `gc.collect()`.
-- CPython frees an object when its reference count reaches 0.
-- The cyclic garbage collector handles reference cycles.
+| Subfolder | Scripts and results |
+|---|---|
+| 01 Variables | student info (Kalid, 28), employee salary (gross from basic + HRA + allowance), rectangle 10 × 5 → area `50`, circle radius 7 → `153.94` |
+| 02 Object references | shared shopping cart (both names show `['Laptop', 'Mouse', 'Keyboard']`), team members, bank account dictionary (balance `15000` through both names), reference vs copy |
+| 03 Assignment | swap `10, 20` → `20, 10`, multiple assignment, tuple unpacking, salary reassigned `50000 → 55000 → 60000` |
+| 04 Dynamic typing | `100` (int) → `"Python"` (str) → `10.5` (float), `type()` of str / int / float / bool, `"100"` → `100`, `"28"` → `28` |
+| 05 Mutable vs immutable | list `append`, string concatenation, tuple, dictionary update, reference vs copy (`[1, 2, 3, 4]`, `[1, 2, 3, 4]`, `[1, 2, 3, 5]`) |
+| 06 Memory concepts | same reference, list copy, integer rebinding (`100 100` → `100 200`), string rebinding, `id()` of two names for one string |
+| 07 Object identity | `id()`, `==` is `True` but `is` is `False` for equal lists, same-object lists, `id` changes when `100` becomes `200` |
+| 08 Garbage collection | reference example, `del`, `gc.isenabled()` → `True`, `gc.collect()` → `0` |
 
 ## How to Run
 
-From the repository root:
-
 ```
-python code/phase_01_python_thinking_logic_building/01_variables_memory_model/01_variables/01_student_info.py
-```
-
-Or `cd` into the topic folder and run:
-
-```
-python 01_variables/01_student_info.py
+cd code/phase_01_python_thinking_logic_building/01_variables_memory_model
+python 02_object_references/01_shared_shopping_cart.py
 ```
 
-## Notes
+## Things to Know About These Files
 
-- `id()` values are different on every run. Do not hard-code them.
-- Never use `is` to compare values (use `==`). The one correct use is `is None`.
+- **`05_mutable_vs_immutable/03_tuple_immutable.py` crashes.** The line `coordinates[0] = 50` is not commented out, so the script ends with `TypeError: 'tuple' object does not support item assignment` and the message "Tuple cannot be modified" never prints. Comment the line out, or wrap it in `try / except TypeError as error: print(error)`.
+- **`02_string_immutable.py` shows rebinding, not immutability.** `name = name + " Programming"` makes a new string and rebinds the name, so it looks like the string changed. The real proof is `name[0] = "J"`, which raises `TypeError`, and `id(name)` before and after.
+- **`03_integer_memory.py` and `04_string_memory.py`** also only rebind a name (`100 100` → `100 200`). Print `id()` before and after to show a new object.
+- **`04_user_input_conversion.py` does not call `input()`.** It converts a fixed string `"28"`.
+- **`01_reference_counting.py` prints the data but never a count.** Use `sys.getrefcount(data)`. It reads one higher than you expect, because passing the object as an argument adds a temporary reference.
+- **`02_del_keyword.py` says "deleted successfully" without proof.** `del` removes the **name**, not the object. After it, using the name raises `NameError`.
+- **`04_gc_collect.py` prints `Objects Collected: 0`.** No reference cycle exists, so there is nothing to collect. A cycle (`a = []; b = [a]; a.append(b)`, then `del a, b`) gives a non-zero number.
+- **`id()` values change on every run** (for example `140117528269888`). Never hard-code them.
+- **`.copy()` is a shallow copy.** It is fine for flat lists. With nested lists the inner lists are still shared (`copy.deepcopy` copies everything).
+- `02_object_references/04_reference_vs_copy.py`, `05_mutable_vs_immutable/05_copy_vs_reference.py` and `06_memory_concepts/02_list_copy.py` repeat the same idea.
+- Never use `is` to compare values. The correct use is `is None`.
 
 ## Skills After This Topic
 
-- Predict the output of code that shares or copies objects
-- Tell mutation apart from rebinding
+- Predict the output of code that shares, copies or changes objects
+- Tell mutation from rebinding
 - Identify mutable and immutable objects
-- Debug reference-related bugs
-- Explain Python memory management in interviews
+- Use `id()`, `is` and `==` correctly
+- Explain how Python frees memory

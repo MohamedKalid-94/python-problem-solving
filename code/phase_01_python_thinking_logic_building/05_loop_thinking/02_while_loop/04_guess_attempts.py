@@ -1,8 +1,6 @@
 """
 Topic: while Loop
-
-Problem:
-Allow only three guessing attempts.
+Problem:Allow only three guessing attempts.
 """
 
 attempt = 1

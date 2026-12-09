@@ -1,8 +1,6 @@
 """
 Topic: Nested Lists
-
-Problem:
-Access nested list elements.
+Problem:Access nested list elements.
 """
 
 matrix = [
@@ -12,7 +10,5 @@ matrix = [
 ]
 
 print(matrix)
-
 print(matrix[0])
-
 print(matrix[1][2])

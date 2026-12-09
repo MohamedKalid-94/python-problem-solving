@@ -1,8 +1,6 @@
 """
 Topic: Percentage Formatting
-
-Problem:
-Use old-style formatting.
+Problem:Use old-style formatting.
 """
 
 name = "Kalid"

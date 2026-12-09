@@ -1,12 +1,9 @@
 """
 Topic: in Operator
-
-Problem:
-Check whether an element exists in a list.
+Problem:Check whether an element exists in a list.
 """
 
 fruits = ["Apple", "Banana", "Orange", "Mango"]
-
 print("Apple" in fruits)
 print("Grapes" in fruits)
 

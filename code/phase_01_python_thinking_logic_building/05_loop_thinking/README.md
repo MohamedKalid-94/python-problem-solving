@@ -1,497 +1,77 @@
-# Phase 1 - Step 5: Loop Thinking
+# Topic 05 - Loop Thinking
 
 ## Overview
 
-Loops are one of the most fundamental concepts in programming. They allow us to execute a block of code repeatedly without writing the same statements multiple times.
+A loop repeats work. This topic teaches `for` and `while` loops, nested loops, loop control (`break`, `continue`, `pass`), the `for ... else` construct, infinite loops, sentinel loops and the most common loop patterns (counting, searching, filtering, repeating, simulation).
 
-Python provides two primary looping constructs:
+## What You Will Learn
 
-- **for loop**
-- **while loop**
+- `for` with `range()` and `while` with a counter
+- Nested loops for patterns and grids
+- `break` (stop), `continue` (skip) and `pass` (do nothing)
+- `for ... else`: the `else` runs when the loop was **not** stopped by `break`
+- Infinite loops with `while True` and how to leave them
+- Sentinel loops: repeat until the user types a stop value
+- Loop patterns: counting, searching with a flag, filtering, repeating, simulation
 
-In addition to these, Python offers several loop control statements and advanced looping techniques such as:
-
-- Nested loops
-- `break`
-- `continue`
-- `pass`
-- Loop `else`
-- Infinite loops
-- Sentinel loops
-- Common loop patterns
-
-Mastering loops is essential for solving programming problems, processing collections, automating repetitive tasks, and building real-world applications.
-
----
-
-# Learning Objectives
-
-After completing this module, you will be able to:
-
-- Understand loop fundamentals
-- Write `for` loops
-- Write `while` loops
-- Use nested loops
-- Control loop execution using `break`
-- Skip iterations using `continue`
-- Use `pass` as a placeholder
-- Understand loop `else`
-- Create infinite loops safely
-- Build sentinel-controlled loops
-- Apply common loop patterns
-- Solve beginner and intermediate loop problems
-
----
-
-# Prerequisites
-
-Before starting this module, you should know:
-
-- Variables
-- Data Types
-- Expressions
-- Operators
-- Decision Making (`if`, `if else`, `if elif else`)
-
-Previous Module:
-
-```
-Phase 1 – Step 4
-Decision Making
-```
-
----
-
-# Learning Flow
-
-```
-for Loop
-      ↓
-while Loop
-      ↓
-Nested Loops
-      ↓
-break
-      ↓
-continue
-      ↓
-pass
-      ↓
-Loop else
-      ↓
-Infinite Loops
-      ↓
-Sentinel Loops
-      ↓
-Loop Patterns
-      ↓
-Problem Solving
-```
-
----
-
-# Repository Structure
+## Folder Structure
 
 ```
 05_loop_thinking/
-
-│
+├── 01_for_loop/            (4 scripts)
+├── 02_while_loop/          (4)
+├── 03_nested_loops/        (4)
+├── 04_break_statement/     (4)
+├── 05_continue_statement/  (4)
+├── 06_pass_statement/      (4)
+├── 07_loop_else/           (4)
+├── 08_infinite_loops/      (4)
+├── 09_sentinel_loops/      (4)
+├── 10_loop_patterns/       (5)
 ├── README.md
 ├── notes.md
 ├── practice.md
-├── interview_questions.md
-│
-├── 01_for_loop/
-│   ├── 01_print_numbers.py
-│   ├── 02_print_even_numbers.py
-│   ├── 03_multiplication_table.py
-│   └── 04_sum_of_numbers.py
-│
-├── 02_while_loop/
-│   ├── 01_print_numbers.py
-│   ├── 02_countdown.py
-│   ├── 03_sum_until_limit.py
-│   └── 04_guess_attempts.py
-│
-├── 03_nested_loops/
-│   ├── 01_number_pattern.py
-│   ├── 02_star_pattern.py
-│   ├── 03_multiplication_grid.py
-│   └── 04_coordinate_pairs.py
-│
-├── 04_break_statement/
-│   ├── 01_stop_at_number.py
-│   ├── 02_search_item.py
-│   ├── 03_exit_on_password.py
-│   └── 04_break_nested_loop.py
-│
-├── 05_continue_statement/
-│   ├── 01_skip_even_numbers.py
-│   ├── 02_skip_negative_numbers.py
-│   ├── 03_skip_specific_character.py
-│   └── 04_skip_invalid_marks.py
-│
-├── 06_pass_statement/
-│   ├── 01_empty_if.py
-│   ├── 02_empty_loop.py
-│   ├── 03_placeholder_program.py
-│   └── 04_future_logic.py
-│
-├── 07_loop_else/
-│   ├── 01_search_number.py
-│   ├── 02_find_prime.py
-│   ├── 03_login_attempt.py
-│   └── 04_search_name.py
-│
-├── 08_infinite_loops/
-│   ├── 01_basic_infinite_loop.py
-│   ├── 02_break_infinite_loop.py
-│   ├── 03_menu_program.py
-│   └── 04_continuous_counter.py
-│
-├── 09_sentinel_loops/
-│   ├── 01_exit_on_zero.py
-│   ├── 02_exit_on_quit.py
-│   ├── 03_sum_until_negative.py
-│   └── 04_student_marks_input.py
-│
-└── 10_loop_patterns/
-    ├── 01_counting_pattern.py
-    ├── 02_searching_pattern.py
-    ├── 03_filtering_pattern.py
-    ├── 04_repeating_pattern.py
-    └── 05_simulation_pattern.py
+└── interview_questions.md
 ```
 
----
-
-# Topics Covered
-
-## 1. for Loop
-
-Used when the number of iterations is known.
-
-Examples:
-
-- Print numbers
-- Even numbers
-- Multiplication tables
-- Sum of numbers
-
----
-
-## 2. while Loop
-
-Used when the number of iterations depends on a condition.
-
-Examples:
-
-- Countdown
-- Guess attempts
-- Menu systems
-- User input
-
----
-
-## 3. Nested Loops
-
-A loop inside another loop.
-
-Examples:
-
-- Star patterns
-- Number patterns
-- Multiplication grids
-- Coordinate pairs
-
----
-
-## 4. break Statement
-
-Stops the loop immediately.
-
-Examples:
-
-- Search operations
-- Login validation
-- Menu exit
-- Early termination
-
----
-
-## 5. continue Statement
-
-Skips the current iteration.
-
-Examples:
-
-- Skip even numbers
-- Ignore invalid marks
-- Skip unwanted characters
-
----
-
-## 6. pass Statement
-
-Acts as a placeholder.
-
-Examples:
-
-- Empty blocks
-- Future implementation
-- Template code
-
----
-
-## 7. Loop else
-
-Executes when the loop finishes normally (without `break`).
-
-Examples:
-
-- Search operations
-- Prime number checking
-- Login validation
-
----
-
-## 8. Infinite Loops
-
-Loops that continue until explicitly stopped.
-
-Examples:
-
-- Game loops
-- ATM menus
-- Chat applications
-- Monitoring systems
-
----
-
-## 9. Sentinel Loops
-
-Loops that stop when a special value (sentinel) is entered.
-
-Examples:
-
-- Enter `0` to stop
-- Enter `quit` to exit
-- Enter `-1` to finish input
-
----
-
-## 10. Loop Patterns
-
-Common ways loops are used:
-
-- Counting
-- Searching
-- Filtering
-- Repeating
-- Simulation
-
----
-
-# Skills Developed
-
-After completing this module, you will be able to:
-
-- Write efficient loops
-- Control loop execution
-- Avoid infinite loops
-- Process sequences
-- Search and filter data
-- Build menu-driven programs
-- Solve iterative programming problems
-- Apply loop patterns in real-world scenarios
-
----
-
-# Real-World Applications
-
-## Banking
-
-- ATM menu
-- PIN attempts
-- Transaction processing
-
----
-
-## Education
-
-- Attendance processing
-- Grade calculation
-- Student record search
-
----
-
-## E-Commerce
-
-- Shopping cart
-- Product filtering
-- Order processing
-
----
-
-## Gaming
-
-- Game loop
-- Score tracking
-- Turn-based actions
-
----
-
-## Data Processing
-
-- File reading
-- Log analysis
-- Record searching
-- Data filtering
-
----
-
-# How to Run
-
-Run any Python file individually.
-
-Example:
-
-```bash
-python 01_for_loop/01_print_numbers.py
-```
-
----
-
-# Learning Checklist
-
-## for Loop
-
-- [ ] Print numbers
-- [ ] Even numbers
-- [ ] Multiplication table
-- [ ] Sum of numbers
-
-## while Loop
-
-- [ ] Print numbers
-- [ ] Countdown
-- [ ] Sum until limit
-- [ ] Guess attempts
-
-## Nested Loops
-
-- [ ] Number pattern
-- [ ] Star pattern
-- [ ] Multiplication grid
-- [ ] Coordinate pairs
-
-## break
-
-- [ ] Stop at number
-- [ ] Search item
-- [ ] Exit on password
-- [ ] Break nested loop
-
-## continue
-
-- [ ] Skip even numbers
-- [ ] Skip negatives
-- [ ] Skip characters
-- [ ] Skip invalid marks
-
-## pass
-
-- [ ] Empty if
-- [ ] Empty loop
-- [ ] Placeholder
-- [ ] Future logic
-
-## Loop else
-
-- [ ] Search number
-- [ ] Prime check
-- [ ] Login attempt
-- [ ] Search name
-
-## Infinite Loops
-
-- [ ] Basic infinite loop
-- [ ] Break infinite loop
-- [ ] Menu program
-- [ ] Continuous counter
-
-## Sentinel Loops
-
-- [ ] Exit on zero
-- [ ] Exit on quit
-- [ ] Sum until negative
-- [ ] Student marks input
-
-## Loop Patterns
-
-- [ ] Counting
-- [ ] Searching
-- [ ] Filtering
-- [ ] Repeating
-- [ ] Simulation
-
----
-
-# Interview Preparation
-
-Be prepared to answer:
-
-- What is a loop?
-- Difference between `for` and `while`
-- What is `range()`?
-- What is a nested loop?
-- Difference between `break` and `continue`
-- Purpose of `pass`
-- How does loop `else` work?
-- What is an infinite loop?
-- What is a sentinel loop?
-- Explain counting, searching, and filtering patterns.
-
----
-
-# Module Summary
-
-In this module, you learned how to use loops to automate repetitive tasks and solve iterative problems.
-
-You explored:
-
-- `for` loops
-- `while` loops
-- Nested loops
-- Loop control statements
-- Infinite and sentinel loops
-- Common looping patterns
-
-These concepts are essential for writing efficient programs and form the foundation for advanced topics such as functions, data structures, file handling, algorithms, and problem solving.
-
----
-
-# Next Module
+## What Each Subfolder Shows
+
+| Subfolder | Scripts and results |
+|---|---|
+| 01 for | print `1..10`, even numbers `2, 4, ... 20` (`range(2, 21, 2)`), table of 5, sum of `1..10` → `55` |
+| 02 while | print `1..10`, countdown `10..1` then "Blast Off!", sum until 10 → `55`, three guess attempts |
+| 03 nested | triangle `1 / 12 / 123 / 1234 / 12345`, star triangle, 3×3 multiplication grid with tabs, coordinate pairs `(1,1) ... (3,3)` |
+| 04 break | stop at 5 → `1 2 3 4`, search `18` → "Number Found", password check ("Checking: abc", then "Login Successful"), `break` in a nested loop |
+| 05 continue | skip evens → `1 3 5 7 9`, skip negatives → `10 25 40`, skip the letter `a` in "kalid" → `k l i d`, skip invalid marks → `85 90 75` |
+| 06 pass | empty `if`, empty loop, placeholder program, "Future logic will be added later." |
+| 07 loop else | search `30` found, prime check of `13` → "Prime Number", login `kalid`, student `Kiran` |
+| 08 infinite | `while True: print("Running...")` (never ends), `break` at 5, menu loop (type `2` to exit), counter to 10 |
+| 09 sentinel | stop on `0`, on `quit`, on a negative number, on `-1` |
+| 10 patterns | counting → `10`, searching with a flag, filtering odd numbers → `10 20 30`, repeating 5 times, traffic signals Red / Yellow / Green |
+
+## How to Run
 
 ```
-Phase 1 – Step 6
-
-Functions
+cd code/phase_01_python_thinking_logic_building/05_loop_thinking/01_for_loop
+python 01_print_numbers.py
 ```
 
-Topics include:
+## Things to Know About These Files
 
-- Function basics
-- Parameters
-- Return values
-- Variable scope
-- Lambda functions
-- Recursion (introduction)
+- **`08_infinite_loops/01_basic_infinite_loop.py` never ends.** It prints "Running..." forever. Stop it with `Ctrl + C`. Do not run it from an editor that cannot be interrupted.
+- **Sentinel scripts use `int(input())`.** Typing text such as `abc` raises `ValueError` and stops the program. Wrap the conversion in `try / except ValueError`.
+- **`04_guess_attempts.py` does not read guesses.** It only counts attempts 1 to 3. A real guessing game compares each guess with a secret number.
+- **The `for ... else` scripts only run the `break` path.** The `else` branch ("Number Not Found", "User Not Found") never prints with the sample data. Change the search value to see it.
+- **Prime check bug for small numbers:** `for value in range(2, number)` is empty for `0`, `1` and negatives, so the `else` prints "Prime Number" for them. Add a check `number < 2` first. For speed, loop only up to the square root of the number.
+- **`break` in a nested loop stops only the inner loop.** The `04_break_nested_loop.py` output is `1 2` on each of the three rows.
+- **`pass` scripts print almost nothing.** `pass` is a placeholder so the code is valid while you write the real logic later.
+- Some scripts write `total = total + number`. The shorter form is `total += number`.
+- The multiplication table is fixed to 5. Change `table` to see another one.
 
----
+## Skills After This Topic
 
-# Author
-
-**Mohamed Kalid**
-
-**Python Problem Solving Journey**
+- Choose between `for` and `while`
+- Control loops with `break`, `continue` and `else`
+- Print patterns with nested loops
+- Write safe input loops with a stop value
+- Spot infinite loops and off-by-one mistakes

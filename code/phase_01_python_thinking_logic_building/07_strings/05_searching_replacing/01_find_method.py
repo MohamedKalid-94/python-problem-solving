@@ -1,8 +1,6 @@
 """
 Topic: find()
-
-Problem:
-Find the position of a substring.
+Problem:Find the position of a substring.
 """
 
 text = "Python Programming"

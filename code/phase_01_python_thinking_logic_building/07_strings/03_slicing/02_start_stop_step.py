@@ -1,12 +1,9 @@
 """
 Topic: Start, Stop and Step
-
-Problem:
-Use different slicing options.
+Problem:Use different slicing options.
 """
 
 text = "PythonProgramming"
-
 print(text[0:6])
 print(text[:6])
 print(text[6:])

@@ -1,1027 +1,226 @@
-# Phase 1 - Step 8: Collections Notes
+# Notes - Collections
 
-## Overview
+## Quick Chooser
 
-Python Collections are data structures used to store and manage multiple values in a single variable.
+| Need | Use |
+|---|---|
+| ordered, changeable items | `list` `[1, 2, 3]` |
+| fixed items that must not change | `tuple` `(1, 2, 3)` |
+| unique items, fast "is it there?" | `set` `{1, 2, 3}` |
+| look up a value by a key | `dict` `{"name": "Alice"}` |
 
-Python provides four main built-in collection types:
-
-1. List
-2. Tuple
-3. Set
-4. Dictionary
-
-Collections help in:
-
-- Storing data
-- Searching data
-- Updating information
-- Removing data
-- Sorting data
-- Processing large amounts of information
-
----
-
-# 1. Lists
-
-## What is a List?
-
-A list is an **ordered, mutable collection** that stores multiple values.
-
-Example:
+## 1. Lists
 
 ```python
-numbers = [10, 20, 30, 40]
+numbers = [10, 20, 30, 40, 50]
+numbers[0]       # 10
+numbers[-1]      # 50
+numbers[1] = 99  # lists are mutable
+len(numbers)
 ```
 
----
+### Slicing
 
-## Characteristics of Lists
+`list[start:stop:step]` (the stop is not included).
 
-- Ordered
-- Mutable
-- Allows duplicate values
-- Supports indexing
-- Supports slicing
-- Dynamic size
-- Can store different data types
+| Slice | Meaning |
+|---|---|
+| `numbers[:3]` | first three |
+| `numbers[2:5]` | items at index 2, 3, 4 |
+| `numbers[4:]` | from index 4 to the end |
+| `numbers[::-1]` | reversed |
+| `numbers[::2]` | every second item |
 
-Example:
+## 2. List Operations
+
+| Method | Does | Notes |
+|---|---|---|
+| `append(x)` | add at the end | |
+| `insert(i, x)` | add at index `i` | |
+| `extend(items)` or `a + b` | add many / join two lists | |
+| `remove(x)` | remove the first `x` | `ValueError` if missing |
+| `pop()` / `pop(i)` | remove and return the last / index `i` item | `IndexError` if empty |
+| `clear()` | remove everything | |
+| `numbers[i] = value` | update | |
 
 ```python
-data = [10, "Python", 3.14, True]
+fruits = ["Apple", "Banana"]
+fruits.insert(1, "Mango")     # ['Apple', 'Mango', 'Banana']
 ```
 
----
-
-# Creating Lists
-
-## Empty List
+## 3. Traversal
 
 ```python
-numbers = []
-```
-
----
-
-## List with Values
-
-```python
-numbers = [1,2,3,4]
-```
-
----
-
-## Mixed Data Types
-
-```python
-data = [
-    10,
-    "Python",
-    5.5,
-    True
-]
-```
-
----
-
-# List Indexing
-
-Lists use index positions to access elements.
-
-Example:
-
-```python
-fruits = [
-    "Apple",
-    "Banana",
-    "Orange"
-]
-```
-
-Index:
-
-```
-Apple    Banana    Orange
- 0         1          2
-```
-
-Access:
-
-```python
-fruits[0]
-```
-
-Output:
-
-```
-Apple
-```
-
----
-
-# Negative Indexing
-
-Negative indexes start from the end.
-
-```
-Apple    Banana    Orange
-
--3        -2        -1
-```
-
-Example:
-
-```python
-fruits[-1]
-```
-
-Output:
-
-```
-Orange
-```
-
----
-
-# List Slicing
-
-Slicing extracts a portion of a list.
-
-Syntax:
-
-```python
-list[start:stop:step]
-```
-
-Example:
-
-```python
-numbers = [10,20,30,40,50]
-
-print(numbers[1:4])
-```
-
-Output:
-
-```
-[20,30,40]
-```
-
----
-
-## Reverse List
-
-```python
-numbers[::-1]
-```
-
----
-
-## Step Slicing
-
-```python
-numbers[::2]
-```
-
-Output:
-
-```
-[10,30,50]
-```
-
----
-
-# List Operations
-
-## append()
-
-Adds element at the end.
-
-```python
-numbers.append(60)
-```
-
----
-
-## insert()
-
-Adds element at specific position.
-
-```python
-numbers.insert(1,15)
-```
-
----
-
-## extend()
-
-Adds multiple elements.
-
-```python
-numbers.extend([70,80])
-```
-
----
-
-## remove()
-
-Removes element by value.
-
-```python
-numbers.remove(20)
-```
-
----
-
-## pop()
-
-Removes element by index.
-
-```python
-numbers.pop()
-```
-
-Default removes last element.
-
----
-
-## clear()
-
-Removes all elements.
-
-```python
-numbers.clear()
-```
-
----
-
-# Updating Lists
-
-Lists are mutable.
-
-Example:
-
-```python
-numbers[0] = 100
-```
-
-Before:
-
-```
-[10,20,30]
-```
-
-After:
-
-```
-[100,20,30]
-```
-
----
-
-# Traversing Lists
-
-## Using for Loop
-
-```python
-for item in numbers:
-    print(item)
-```
-
----
-
-## Using while Loop
-
-```python
+for item in numbers: ...
+for index, value in enumerate(numbers): ...
 index = 0
-
-while index < len(numbers):
-
-    print(numbers[index])
-
-    index += 1
+while index < len(numbers): ...; index += 1
+for row in matrix:                 # nested list
+    for value in row: ...
 ```
 
----
-
-## Using enumerate()
-
-Returns index and value.
+## 4. Searching and Sorting
 
 ```python
-for index,value in enumerate(numbers):
-
-    print(index,value)
-```
-
----
-
-# Searching in Lists
-
-## in Operator
-
-Checks existence.
-
-```python
-20 in numbers
-```
-
----
-
-## index()
-
-Returns position.
-
-```python
-numbers.index(20)
-```
-
----
-
-## count()
-
-Counts occurrences.
-
-```python
-numbers.count(20)
-```
-
----
-
-# Sorting Lists
-
-## sort()
-
-Changes original list.
-
-```python
-numbers.sort()
-```
-
-Descending:
-
-```python
+40 in numbers            # True / False
+numbers.index(30)        # position (ValueError if missing)
+numbers.count(20)        # how many
+numbers.sort()           # in place, returns None
 numbers.sort(reverse=True)
+sorted(numbers)          # new list, original unchanged
+numbers.reverse()        # in place
 ```
 
----
+- `sort()` changes the list and returns `None`. `sorted()` returns a new list.
+- `in` on a list scans the items (O(n)).
 
-## sorted()
+## 5. Copying Lists
 
-Creates new sorted list.
+| Way | Result |
+|---|---|
+| `b = a` | the **same** list (a change shows in both) |
+| `a.copy()` / `a[:]` / `list(a)` | shallow copy: a new outer list |
+| `copy.deepcopy(a)` | deep copy: everything new |
 
 ```python
-new_list = sorted(numbers)
+original = [[1, 2], [3, 4]]
+shallow = original.copy()
+deep = copy.deepcopy(original)
+original[0][0] = 100
+# original -> [[100, 2], [3, 4]]
+# shallow  -> [[100, 2], [3, 4]]   (inner list is shared)
+# deep     -> [[1, 2], [3, 4]]     (independent)
 ```
 
----
+- A shallow copy is fine for lists of numbers or strings. Use a deep copy for nested lists.
+- `a is b` tells you if two names refer to the same object.
 
-# Reversing Lists
-
-## reverse()
+## 6. Tuples
 
 ```python
-numbers.reverse()
+point = (10, 20, 30)
+single = (100,)            # the comma matters
+point[0]                   # 10
+name, age, course = ("Kalid", 25, "Python")      # unpacking
+point.count(20), point.index(30)
 ```
 
----
+- A tuple is **immutable**: `point[0] = 5` raises `TypeError`.
+- Use tuples for fixed records (coordinates, a row of data) and as dictionary keys.
+- Only `count` and `index` exist as methods.
 
-## Slicing Method
+## 7. Sets
 
 ```python
-numbers[::-1]
+numbers = {10, 20, 30, 40}
+numbers.add(50)
+numbers.remove(20)          # KeyError if missing
+numbers.discard(99)         # no error if missing
+10 in numbers               # True (fast)
 ```
 
----
-
-# Copying Lists
-
-## Assignment Copy
+| Operation | Operator | Method |
+|---|---|---|
+| union | `a \| b` | `a.union(b)` |
+| intersection | `a & b` | `a.intersection(b)` |
+| difference | `a - b` | `a.difference(b)` |
+| symmetric difference | `a ^ b` | `a.symmetric_difference(b)` |
 
 ```python
-list2 = list1
+a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+a | b      # {1, 2, 3, 4, 5, 6}
+a & b      # {3, 4}
+a - b      # {1, 2}
+a ^ b      # {1, 2, 5, 6}
 ```
 
-Both variables point to same object.
+- A set keeps only **unique** values and has **no order** and no indexing.
+- The printed order can change between runs. Use `sorted(...)`.
+- `set()` is an empty set. `{}` is an empty dictionary.
 
----
-
-## copy()
+## 8. Dictionaries
 
 ```python
-list2 = list1.copy()
+student = {"name": "Alice", "age": 22}
+student["name"]                       # Alice (KeyError if missing)
+student.get("grade", "Not Found")     # safe access with a default
+student["age"] = 26                   # update
+student["course"] = "Python"          # add
+del student["age"]                    # delete
 ```
 
-Creates independent copy.
-
----
-
-## Slice Copy
+| Method | Does |
+|---|---|
+| `keys()`, `values()`, `items()` | views to loop over |
+| `pop(key)` | remove and return a value |
+| `clear()` | remove everything |
+| `update(other)` | add or overwrite many keys |
 
 ```python
-list2 = list1[:]
+for key, value in student.items():
+    print(key, value)
 ```
 
----
+- Keys are unique and must be immutable (strings, numbers, tuples). Values can be anything.
+- A dictionary keeps the insertion order (Python 3.7+).
+- `"name" in student` checks the **keys**.
 
-# Shallow Copy
+## 9. Nested Collections
 
-Copies only outer object.
+| Structure | Example | Access |
+|---|---|---|
+| list of lists | `matrix = [[1, 2, 3], [4, 5, 6]]` | `matrix[1][2]` → `6` |
+| list of dictionaries | `[{"name": "Alice"}, {"name": "Bob"}]` | `students[0]["name"]` |
+| dictionary of lists | `{"Python": ["Alice", "Bob"]}` | `courses["Python"][0]` |
+| nested dictionary | `{"emp1": {"name": "Alice", "salary": 60000}}` | `data["emp1"]["salary"]` |
 
-Example:
+- Loop level by level with nested `for` loops.
+- Access with several brackets, one per level.
+
+## 10. Collection Patterns
+
+### Frequency counter
 
 ```python
-import copy
-
-copy.copy(data)
+frequency = {}
+for number in [1, 2, 2, 3, 3, 3, 4]:
+    frequency[number] = frequency.get(number, 0) + 1
+# {1: 1, 2: 2, 3: 3, 4: 1}
 ```
 
-Nested objects are shared.
-
----
-
-# Deep Copy
-
-Copies all nested objects.
+### Remove duplicates
 
 ```python
-copy.deepcopy(data)
+unique = list(set(numbers))               # order not guaranteed
+unique = list(dict.fromkeys(numbers))     # keeps the first-seen order
 ```
 
----
-
-# 2. Tuples
-
-## What is a Tuple?
-
-A tuple is an ordered and immutable collection.
-
-Example:
-
-```python
-numbers = (10,20,30)
-```
-
----
-
-# Tuple Characteristics
-
-- Ordered
-- Immutable
-- Allows duplicates
-- Faster than lists
-- Supports indexing
-- Supports slicing
-
----
-
-# Creating Tuple
-
-```python
-values = (1,2,3)
-```
-
-Single element tuple:
-
-```python
-value = (10,)
-```
-
----
-
-# Tuple Access
-
-```python
-values[0]
-```
-
----
-
-# Tuple Slicing
-
-```python
-values[1:3]
-```
-
----
-
-# Tuple Unpacking
-
-Example:
-
-```python
-student = (
-    "Kalid",
-    25,
-    "Python"
-)
-
-name,age,course = student
-```
-
----
-
-# Tuple Methods
-
-Only two methods:
-
-## count()
-
-```python
-numbers.count(10)
-```
-
-## index()
-
-```python
-numbers.index(20)
-```
-
----
-
-# List vs Tuple
-
-| List | Tuple |
-|-|-|
-| Mutable | Immutable |
-| [] | () |
-| More memory | Less memory |
-| More methods | Limited methods |
-
----
-
-# 3. Sets
-
-## What is a Set?
-
-A set is an unordered collection of unique values.
-
-Example:
-
-```python
-numbers = {1,2,3}
-```
-
----
-
-# Set Characteristics
-
-- Unordered
-- Mutable
-- No duplicates
-- Fast searching
-
----
-
-# Creating Set
-
-```python
-numbers = {10,20,30}
-```
-
-Empty set:
-
-```python
-set()
-```
-
----
-
-# Adding Elements
-
-```python
-numbers.add(40)
-```
-
----
-
-# Removing Elements
-
-## remove()
-
-```python
-numbers.remove(20)
-```
-
-Raises error if value does not exist.
-
----
-
-## discard()
-
-```python
-numbers.discard(20)
-```
-
-No error.
-
----
-
-# Set Operations
-
-## Union
-
-Combines values.
-
-```python
-A | B
-```
-
----
-
-## Intersection
-
-Common values.
-
-```python
-A & B
-```
-
----
-
-## Difference
-
-Values only in A.
-
-```python
-A - B
-```
-
----
-
-## Symmetric Difference
-
-Different values from both sets.
-
-```python
-A ^ B
-```
-
----
-
-# 4. Dictionaries
-
-## What is a Dictionary?
-
-A dictionary stores data as key-value pairs.
-
-Example:
-
-```python
-student = {
-
-"name":"Kalid",
-
-"age":25
-
-}
-```
-
----
-
-# Dictionary Characteristics
-
-- Mutable
-- Ordered
-- Keys are unique
-- Fast lookup
-
----
-
-# Creating Dictionary
-
-```python
-person = {
-
-"name":"John",
-
-"age":30
-
-}
-```
-
----
-
-# Accessing Values
-
-Using key:
-
-```python
-person["name"]
-```
-
-Using get():
-
-```python
-person.get("name")
-```
-
----
-
-# Adding Values
-
-```python
-person["city"]="Chennai"
-```
-
----
-
-# Updating Values
-
-```python
-person["age"]=31
-```
-
----
-
-# Removing Values
-
-## del
-
-```python
-del person["age"]
-```
-
----
-
-## pop()
-
-```python
-person.pop("age")
-```
-
----
-
-# Dictionary Methods
-
-## keys()
-
-Returns keys.
-
-```python
-person.keys()
-```
-
----
-
-## values()
-
-Returns values.
-
-```python
-person.values()
-```
-
----
-
-## items()
-
-Returns key-value pairs.
-
-```python
-person.items()
-```
-
----
-
-# Dictionary Traversal
-
-```python
-for key,value in person.items():
-
-    print(key,value)
-```
-
----
-
-# Nested Collections
-
-Collections can contain other collections.
-
----
-
-# Nested List
-
-Example:
-
-```python
-matrix = [
-
-[1,2,3],
-
-[4,5,6]
-
-]
-```
-
-Access:
-
-```python
-matrix[0][1]
-```
-
----
-
-# List of Dictionaries
-
-Example:
-
-```python
-students = [
-
-{
-"name":"A"
-},
-
-{
-"name":"B"
-}
-
-]
-```
-
----
-
-# Dictionary of Lists
-
-Example:
-
-```python
-student = {
-
-"subjects":[
-"Python",
-"SQL"
-]
-
-}
-```
-
----
-
-# Nested Dictionary
-
-Example:
-
-```python
-company = {
-
-"employee":{
-
-"name":"John"
-
-}
-
-}
-```
-
----
-
-# Collection Algorithms
-
-## Frequency Counter
-
-Count occurrences.
-
-Example:
-
-```python
-numbers=[1,2,2,3]
-```
-
-Output:
-
-```python
-{
-1:1,
-2:2,
-3:1
-}
-```
-
-Implementation:
-
-```python
-frequency[item] = frequency.get(item,0)+1
-```
-
----
-
-# Remove Duplicates
-
-Using set:
-
-```python
-unique = list(set(numbers))
-```
-
----
-
-# Collection Comparison
-
-| Collection | Ordered | Mutable | Duplicate |
-|-|-|-|-|
-| List | Yes | Yes | Yes |
-| Tuple | Yes | No | Yes |
-| Set | No | Yes | No |
-| Dictionary | Yes | Yes | Keys No |
-
----
-
-# Real World Applications
-
-## Lists
-
-Used for:
-
-- Shopping carts
-- Student marks
-- Playlist
-
----
-
-## Tuples
-
-Used for:
-
-- Coordinates
-- Database records
-- Fixed configuration
-
----
-
-## Sets
-
-Used for:
-
-- Removing duplicates
-- Unique users
-- Tags
-
----
-
-## Dictionaries
-
-Used for:
-
-- JSON data
-- User profiles
-- Configuration
-- Database records
-
----
-
-# Important Interview Concepts
-
-## Mutable Collections
-
-Can change after creation:
-
-- List
-- Set
-- Dictionary
-
----
-
-## Immutable Collections
-
-Cannot change:
-
-- Tuple
-
----
-
-## Fast Searching
-
-Set and Dictionary:
-
-Average:
-
-```
-O(1)
-```
-
-List:
-
-```
-O(n)
-```
-
----
-
-# Final Learning Checklist
-
-- [ ] Understand Lists
-- [ ] Perform List Operations
-- [ ] Traverse Lists
-- [ ] Search and Sort Lists
-- [ ] Copy Lists
-- [ ] Understand Shallow and Deep Copy
-- [ ] Understand Tuples
-- [ ] Understand Sets
-- [ ] Perform Set Operations
-- [ ] Understand Dictionaries
-- [ ] Work with Nested Collections
-- [ ] Solve Collection Algorithms
-- [ ] Build Real-World Collection Programs
+### Record systems
+
+- Student records: a list of dictionaries (`{"roll": 1, "name": "Alice"}`).
+- Inventory: a dictionary of item → quantity (`inventory["Mouse"] += 5`).
+- Contact book: a dictionary of name → phone, with `get(name, "Contact Not Found")`.
+
+## Common Mistakes
+
+| Mistake | Result |
+|---|---|
+| `b = a` and expecting a copy | both change |
+| shallow copy of a nested list | inner lists shared |
+| `remove()` for a missing item | `ValueError` |
+| `d["missing"]` | `KeyError` (use `get`) |
+| `(100)` instead of `(100,)` | an int, not a tuple |
+| `{}` for an empty set | creates a dict |
+| `sorted_list = numbers.sort()` | `None` |
+| expecting set order | can change between runs |
+
+## Quick Revision
+
+- List: ordered, mutable. Tuple: ordered, immutable. Set: unique, unordered. Dict: key → value.
+- Slice `[start:stop:step]`, stop excluded.
+- `sort()` in place (returns `None`), `sorted()` new list.
+- `.copy()` is shallow, `deepcopy` is deep.
+- `get(key, default)` avoids `KeyError`.
+- `a | b`, `a & b`, `a - b`, `a ^ b` for sets.
+- `dict.get(key, 0) + 1` counts items.

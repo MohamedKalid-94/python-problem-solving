@@ -1,8 +1,6 @@
 """
 Topic: Index Practice
-
-Problem:
-Display specific characters.
+Problem:Display specific characters.
 """
 
 word = "Developer"

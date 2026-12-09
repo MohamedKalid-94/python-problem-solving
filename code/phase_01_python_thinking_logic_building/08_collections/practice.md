@@ -1,674 +1,89 @@
-# Phase 1 - Step 8: Collections Practice
-
-## Overview
-
-This practice file contains collection-based exercises covering:
-
-- Lists
-- Tuples
-- Sets
-- Dictionaries
-- Nested Collections
-- Searching
-- Sorting
-- Copying
-- Real-world Collection Problems
-
-Complete these problems in order from beginner to advanced.
-
----
-
-# Level 1 - Lists Basics
-
-## 1. Create a list of 5 numbers and print it.
-
-Example:
-
-```text
-Input:
-[10,20,30,40,50]
-
-Output:
-[10,20,30,40,50]
-```
-
----
-
-## 2. Create a list containing different data types.
-
-Example:
-
-```python
-[10, "Python", 3.14, True]
-```
-
----
-
-## 3. Access the first and last element of a list.
-
----
-
-## 4. Access elements using negative indexing.
-
----
-
-## 5. Find the length of a list.
-
----
-
-## 6. Check whether an element exists in a list.
-
-Example:
-
-```text
-List:
-[10,20,30]
-
-Search:
-20
-
-Output:
-Found
-```
-
----
-
-## 7. Change the value of an existing list element.
-
-Example:
-
-```python
-Before:
-[10,20,30]
-
-After:
-[10,50,30]
-```
-
----
-
-# Level 2 - List Operations
-
-## 8. Add an element at the end of a list using append().
-
----
-
-## 9. Insert an element at a specific position.
-
----
-
-## 10. Add multiple elements using extend().
-
----
-
-## 11. Remove an element using remove().
-
----
-
-## 12. Remove the last element using pop().
-
----
-
-## 13. Remove all elements using clear().
-
----
-
-## 14. Concatenate two lists.
-
-Example:
-
-```text
-List1:
-[1,2,3]
-
-List2:
-[4,5,6]
-
-Output:
-[1,2,3,4,5,6]
-```
-
----
-
-# Level 3 - List Traversal
-
-## 15. Print all elements using a for loop.
-
----
-
-## 16. Print all elements using a while loop.
-
----
-
-## 17. Print index and value using enumerate().
-
-Example:
-
-```text
-0 Python
-1 Java
-2 C++
-```
-
----
-
-## 18. Find the sum of all numbers in a list.
-
----
-
-## 19. Find the maximum number in a list.
-
----
-
-## 20. Find the minimum number in a list.
-
----
-
-## 21. Count even and odd numbers in a list.
-
----
-
-# Level 4 - Searching and Sorting
-
-## 22. Find the position of an element using index().
-
----
-
-## 23. Count occurrences of an element using count().
-
-Example:
-
-```python
-numbers = [1,2,2,3,2]
-```
-
-Output:
-
-```text
-2 occurs 3 times
-```
-
----
-
-## 24. Sort a list in ascending order.
-
----
-
-## 25. Sort a list in descending order.
-
----
-
-## 26. Compare sort() and sorted().
-
----
-
-## 27. Reverse a list.
-
----
-
-## 28. Find the second largest number in a list.
-
----
-
-## 29. Find duplicate elements in a list.
-
----
-
-# Level 5 - List Copying
-
-## 30. Copy a list using assignment.
-
-Observe the behavior.
-
----
-
-## 31. Copy a list using copy().
-
----
-
-## 32. Copy a list using slicing.
-
----
-
-## 33. Demonstrate shallow copy.
-
----
-
-## 34. Demonstrate deep copy.
-
----
-
-# Level 6 - Tuple Practice
-
-## 35. Create a tuple containing 5 numbers.
-
----
-
-## 36. Access tuple elements using indexing.
-
----
-
-## 37. Slice a tuple.
-
----
-
-## 38. Count an element in a tuple.
-
----
-
-## 39. Find the index of an element.
-
----
-
-## 40. Perform tuple unpacking.
-
-Example:
-
-```python
-student = ("Kalid",25,"Python")
-```
-
-Extract:
-
-```text
-Name
-Age
-Course
-```
-
----
-
-## 41. Convert a list into a tuple.
-
----
-
-## 42. Convert a tuple into a list.
-
----
-
-# Level 7 - Set Practice
-
-## 43. Create a set of numbers.
-
----
-
-## 44. Add elements to a set.
-
----
-
-## 45. Remove elements from a set.
-
----
-
-## 46. Remove duplicate values from a list using set.
-
-Example:
-
-```text
-Input:
-[1,2,2,3,4,4]
-
-Output:
-[1,2,3,4]
-```
-
----
-
-## 47. Find union of two sets.
-
----
-
-## 48. Find intersection of two sets.
-
----
-
-## 49. Find difference between two sets.
-
----
-
-## 50. Find symmetric difference.
-
----
-
-## 51. Check whether a value exists in a set.
-
----
-
-# Level 8 - Dictionary Practice
-
-## 52. Create a dictionary for a student.
-
-Example:
-
-```python
-{
-"name":"John",
-"age":20,
-"course":"Python"
-}
-```
-
----
-
-## 53. Access dictionary values using keys.
-
----
-
-## 54. Access values using get().
-
----
-
-## 55. Add a new key-value pair.
-
----
-
-## 56. Update an existing value.
-
----
-
-## 57. Delete a dictionary key.
-
----
-
-## 58. Print all dictionary keys.
-
----
-
-## 59. Print all dictionary values.
-
----
-
-## 60. Print all key-value pairs.
-
----
-
-## 61. Count the number of keys in a dictionary.
-
----
-
-# Level 9 - Nested Collections
-
-## 62. Create a matrix using nested lists.
-
-Example:
-
-```python
-[
-[1,2,3],
-[4,5,6],
-[7,8,9]
-]
-```
-
----
-
-## 63. Access values from a nested list.
-
----
-
-## 64. Traverse a nested list using loops.
-
----
-
-## 65. Create a list of student dictionaries.
-
-Example:
-
-```python
-[
-{"name":"A"},
-{"name":"B"}
-]
-```
-
----
-
-## 66. Create a dictionary containing lists.
-
-Example:
-
-```python
-{
-"subjects":["Python","SQL","AI"]
-}
-```
-
----
-
-## 67. Create a nested employee dictionary.
-
----
-
-# Level 10 - Collection Algorithms
-
-## 68. Count frequency of elements in a list.
-
-Example:
-
-Input:
-
-```text
-[1,2,2,3,3,3]
-```
-
-Output:
-
-```text
-{
-1:1,
-2:2,
-3:3
-}
-```
-
----
-
-## 69. Find the most repeated element.
-
----
-
-## 70. Remove duplicates without using set().
-
----
-
-## 71. Find common elements between two lists.
-
-Example:
-
-```text
-List1:
-[1,2,3,4]
-
-List2:
-[3,4,5,6]
-
-Output:
-[3,4]
-```
-
----
-
-## 72. Merge two dictionaries.
-
----
-
-## 73. Sort dictionary based on values.
-
----
-
-## 74. Find the key with maximum value.
-
-Example:
-
-```python
-{
-"A":50,
-"B":90,
-"C":70
-}
-```
-
-Output:
-
-```text
-B
-```
-
----
-
-# Real-World Mini Projects
-
-## 75. Student Record Management System
-
-Features:
-
-- Add student
-- Search student
-- Update marks
-- Delete student
-- Display all students
-
----
-
-## 76. Contact Book
-
-Features:
-
-- Add contact
-- Search contact
-- Update phone number
-- Delete contact
-
----
-
-## 77. Inventory Management System
-
-Features:
-
-- Add product
-- Update quantity
-- Search product
-- Display inventory
-
----
-
-## 78. Shopping Cart System
-
-Features:
-
-- Add items
-- Remove items
-- Calculate total price
-- Display cart
-
----
-
-## 79. Employee Management System
-
-Features:
-
-- Store employee details
-- Search employee
-- Update salary
-- Display employees
-
----
-
-# Interview Coding Challenges
-
-## 80. Find duplicate characters using dictionary.
-
----
-
-## 81. Find unique characters using set.
-
----
-
-## 82. Find first non-repeating element.
-
----
-
-## 83. Find common values between multiple lists.
-
----
-
-## 84. Flatten a nested list.
-
-Example:
-
-Input:
-
-```python
-[
-[1,2],
-[3,4]
-]
-```
-
-Output:
-
-```text
-[1,2,3,4]
-```
-
----
-
-## 85. Group data using dictionary.
-
-Example:
-
-Input:
-
-```text
-Apple
-Banana
-Apple
-Orange
-```
-
-Output:
-
-```python
-{
-"Apple":2,
-"Banana":1,
-"Orange":1
-}
-```
-
----
-
-# Self Assessment Checklist
-
-After completing this practice:
-
-- [ ] Create and modify lists
-- [ ] Use list indexing and slicing
-- [ ] Perform list operations
-- [ ] Traverse collections
-- [ ] Search and sort lists
-- [ ] Understand list copying
-- [ ] Work with tuples
-- [ ] Perform set operations
-- [ ] Create and manipulate dictionaries
-- [ ] Handle nested collections
-- [ ] Solve collection-based algorithms
-- [ ] Build small CRUD applications
-
----
-
-# Final Challenge
-
-Build a complete **Library Management System** using collections.
-
-Features:
-
-- Add books
-- Search books
-- Issue books
-- Return books
-- Track users
-- Display available books
-- Store data using lists and dictionaries
-
-This project combines all Python collection concepts.
+# Practice - Collections
+
+Run each script first. Then solve these.
+
+## Lists
+
+1. Create a list of five fruits. Print the first, last and second last.
+2. Print `fruits[1:4]`, `fruits[::-1]` and `fruits[::2]`.
+3. Replace the second fruit and print the list and its length.
+4. Add an item at the end, at index 1, and extend with two items.
+5. Remove an item by value and the last item with `pop()`. What do they return?
+6. What happens with `remove("Kiwi")` when Kiwi is not in the list? Handle it safely.
+7. What happens with `[].pop()`? Handle it.
+8. Create a list that mixes numbers, text and `True`.
+
+## Traversal, Searching, Sorting
+
+9. Loop over a list with `for`, `while` and `enumerate`.
+10. Print every item of a 3×3 matrix with nested loops.
+11. Check whether a value is in a list. Find its index and count it.
+12. Sort a list ascending and descending in place.
+13. Sort a copy with `sorted()` and show that the original is unchanged.
+14. Print `numbers.sort()`. What do you see? Why?
+15. Reverse a list with `reverse()` and with a slice.
+16. Find the largest and smallest item without `max` and `min`.
+
+## Copying
+
+17. Make `b = a`, change `b`, and print `a`. Explain.
+18. Make a copy with `copy()` and with a slice. Change the copy and print the original.
+19. Copy `[[1, 2], [3, 4]]` with `copy()`, change an inner value, and print both lists.
+20. Repeat with `copy.deepcopy`. What is different?
+21. Use `a is b` and `id()` to show which lists share memory.
+
+## Tuples
+
+22. Create a tuple and print the first item and a slice.
+23. Create a tuple with one item (`(100,)`). Print its type. What is `type((100))`?
+24. Unpack `("Kalid", 25, "Python")` into three variables.
+25. Use `count` and `index` on a tuple.
+26. Try `point[0] = 5` and write the error.
+27. Swap two variables using a tuple.
+
+## Sets
+
+28. Create a set from a list with duplicates. What is left?
+29. Add and remove items. What is the difference between `remove` and `discard` for a missing item?
+30. Print the union, intersection, difference and symmetric difference of two sets.
+31. Find the students who are in both the Python and the AI course.
+32. Check membership with `in`.
+33. Run the same script twice. Does a printed set always have the same order? What would you use for a stable order?
+34. What does `{}` create? How do you create an empty set?
+
+## Dictionaries
+
+35. Create a student dictionary with four keys.
+36. Read a value with `[]` and with `get()`. What does each do for a missing key?
+37. Add a key, update a key, delete a key.
+38. Loop over `keys()`, `values()` and `items()`.
+39. Use `pop("age")` and print the result. Use `clear()`.
+40. Check whether a key exists with `in`.
+41. Merge two dictionaries with `update()`.
+42. Create a dictionary from two lists.
+
+## Nested Collections
+
+43. Create a 3×3 matrix and print `matrix[1][2]`.
+44. Create a list of three student dictionaries and print all names.
+45. Create a dictionary of lists (course → students) and print each course with its students.
+46. Create a nested dictionary of employees and print an employee's salary.
+47. Find the student with the highest marks in a list of dictionaries.
+48. Add a new key to every dictionary of a list.
+
+## Patterns
+
+49. Count how often each number appears in `[1, 2, 2, 3, 3, 3, 4]`.
+50. Count the characters of a word with a dictionary.
+51. Remove duplicates from a list in two ways. Which one keeps the order?
+52. Build a student record system: add, view and search students (list of dictionaries).
+53. Build an inventory: increase and decrease quantities, print low stock.
+54. Build a contact book: add, search (with a "not found" message) and delete.
+55. Group a list of words by their length in a dictionary of lists.
+
+## Challenge
+
+56. Find the common elements of two lists, using sets.
+57. Find the item that appears most often in a list.
+58. Merge two sorted lists into one sorted list.
+59. Explain in a comment when you would choose each of the four collections.

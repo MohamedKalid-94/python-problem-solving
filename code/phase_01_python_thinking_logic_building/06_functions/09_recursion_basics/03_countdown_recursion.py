@@ -1,19 +1,13 @@
 """
 Topic: Countdown
-
 Problem:
 Print countdown using recursion.
 """
 
-
 def countdown(number):
-
     if number == 0:
         return
-
     print(number)
-
     countdown(number - 1)
-
 
 countdown(5)

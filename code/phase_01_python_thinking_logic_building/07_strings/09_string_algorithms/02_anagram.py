@@ -1,8 +1,6 @@
 """
 Topic: Anagram
-
-Problem:
-Check whether two words are anagrams.
+Problem:Check whether two words are anagrams.
 """
 
 word1 = input("First word: ")

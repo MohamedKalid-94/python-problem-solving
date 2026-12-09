@@ -1,8 +1,6 @@
 """
 Topic: List of Dictionaries
-
-Problem:
-Store multiple students.
+Problem:Store multiple students.
 """
 
 students = [

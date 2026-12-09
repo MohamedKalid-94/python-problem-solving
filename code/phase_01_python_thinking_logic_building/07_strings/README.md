@@ -1,391 +1,83 @@
-# Phase 1 - Step 7: Strings
+# Topic 07 - Strings
 
 ## Overview
 
-Strings are one of the most important and frequently used data types in Python. They are used to store and manipulate text such as names, messages, passwords, file paths, URLs, and user input.
+A string is a sequence of characters. This topic covers creating strings, indexing and slicing, looping over strings, searching and replacing, formatting, splitting and joining, the common string methods, and small string algorithms (palindrome, anagram, character frequency, reverse words, validators, compression).
 
-This module covers everything from creating strings to solving common string-based interview problems. By the end of this step, you will be able to confidently perform text processing, validation, formatting, and implement common string algorithms.
+## What You Will Learn
 
----
+- Creating strings with single, double and triple quotes, and escape characters
+- Positive and negative indexing
+- Slicing `[start:stop:step]` and reversing with `[::-1]`
+- Looping over a string with `for`, `while` and `enumerate`
+- `find`, `index`, `replace`, `count`
+- Formatting with f-strings, `.format()`, `%` and alignment
+- `split`, `splitlines`, `join`
+- Case, check and strip methods
+- String algorithms and input validation
 
-# Learning Objectives
+## Folder Structure
 
-After completing this module, you will be able to:
-
-- Create strings using different quotation styles.
-- Understand string immutability.
-- Access characters using indexing.
-- Extract substrings using slicing.
-- Iterate through strings using loops.
-- Search and replace text.
-- Format strings using modern Python techniques.
-- Split and join strings.
-- Use commonly used string methods.
-- Solve popular string interview questions.
-- Build real-world string-processing programs.
-
----
-
-# Folder Structure
-
-```text
+```
 07_strings/
-│
+├── 01_string_basics/         (4 scripts)
+├── 02_indexing/              (4)
+├── 03_slicing/               (4)
+├── 04_string_iteration/      (4)
+├── 05_searching_replacing/   (4)
+├── 06_string_formatting/     (4)
+├── 07_splitting_joining/     (4)
+├── 08_string_methods/        (4)
+├── 09_string_algorithms/     (4)
+├── 10_string_patterns/       (5)
 ├── README.md
 ├── notes.md
 ├── practice.md
-├── interview_questions.md
-│
-├── 01_string_basics/
-│   ├── 01_create_string.py
-│   ├── 02_single_double_quotes.py
-│   ├── 03_multiline_string.py
-│   └── 04_escape_characters.py
-│
-├── 02_indexing/
-│   ├── 01_positive_indexing.py
-│   ├── 02_negative_indexing.py
-│   ├── 03_access_characters.py
-│   └── 04_index_practice.py
-│
-├── 03_slicing/
-│   ├── 01_basic_slicing.py
-│   ├── 02_start_stop_step.py
-│   ├── 03_reverse_string.py
-│   └── 04_slice_practice.py
-│
-├── 04_string_iteration/
-│   ├── 01_for_loop_iteration.py
-│   ├── 02_while_loop_iteration.py
-│   ├── 03_enumerate_string.py
-│   └── 04_iteration_practice.py
-│
-├── 05_searching_replacing/
-│   ├── 01_find_method.py
-│   ├── 02_index_method.py
-│   ├── 03_replace_method.py
-│   └── 04_count_occurrences.py
-│
-├── 06_string_formatting/
-│   ├── 01_f_string.py
-│   ├── 02_format_method.py
-│   ├── 03_percentage_formatting.py
-│   └── 04_alignment_formatting.py
-│
-├── 07_splitting_joining/
-│   ├── 01_split_method.py
-│   ├── 02_splitlines_method.py
-│   ├── 03_join_method.py
-│   └── 04_csv_processing.py
-│
-├── 08_string_methods/
-│   ├── 01_case_methods.py
-│   ├── 02_check_methods.py
-│   ├── 03_strip_methods.py
-│   └── 04_method_practice.py
-│
-├── 09_string_algorithms/
-│   ├── 01_palindrome.py
-│   ├── 02_anagram.py
-│   ├── 03_character_frequency.py
-│   └── 04_reverse_words.py
-│
-└── 10_string_patterns/
-    ├── 01_vowel_counter.py
-    ├── 02_word_counter.py
-    ├── 03_password_validator.py
-    ├── 04_email_validator.py
-    └── 05_string_compression.py
+└── interview_questions.md
 ```
 
----
+## What Each Subfolder Shows
 
-# Topics Covered
+| Subfolder | Scripts and results |
+|---|---|
+| 01 Basics | `"Hello, Python!"`, single vs double quotes, multiline string with `"""`, escapes (`\n`, `\t`, `\"`, `\'`, `\\`) |
+| 02 Indexing | `"Python"[0]` → `P`, `[-1]` → `n`, `"Programming"` first `P` / middle `a` / last `g`, `"Developer"` → `D v l r` |
+| 03 Slicing | `"Python Programming"[0:6]` → `Python`, `[7:18]` → `Programming`, `"PythonProgramming"[::2]` → `PtoPormig`, `[1::2]` → `yhnrgamn`, `"Python"[::-1]` → `nohtyP` |
+| 04 Iteration | `for`, `while` with an index, `enumerate` (`0 P`, `1 y`, ...), "Developer" letter by letter |
+| 05 Search / replace | `find("Program")` → `7`, `find("Java")` → `-1`, `index("Python")` → `0`, `"I like Java".replace("Java", "Python")`, `"Programming".count("m")` → `2` |
+| 06 Formatting | f-string, `"{} from {}".format(...)`, `%s` and `%d`, alignment `<15`, `^15`, `>15` |
+| 07 Split / join | `split()` → `['Python', 'is', 'easy', 'to', 'learn']`, `splitlines()`, `", ".join(...)`, CSV line split on `,` |
+| 08 Methods | `upper`, `lower`, `title`, `capitalize`, `swapcase`, `isalpha`, `isdigit`, `isalnum`, `islower`, `isupper`, `strip`, `lstrip`, `rstrip` |
+| 09 Algorithms | palindrome (`input`), anagram (`input`), character frequency (`input`), reverse words → `learn to easy is Python` |
+| 10 Patterns | vowel counter, word counter, password length check (8+), email check (`@` and `.`), string compression (`aaabbc` style, e.g. `m1a1d1a1m1` for "madam") |
 
-## 1. String Basics
+## How to Run
 
-Learn how to:
-
-- Create strings
-- Use single and double quotes
-- Create multiline strings
-- Use escape characters
-
----
-
-## 2. Indexing
-
-Learn:
-
-- Positive indexing
-- Negative indexing
-- Accessing characters
-- Index-based operations
-
----
-
-## 3. Slicing
-
-Learn:
-
-- Basic slicing
-- Start, stop, and step
-- Reverse strings
-- Extract substrings
-
----
-
-## 4. String Iteration
-
-Learn:
-
-- `for` loop iteration
-- `while` loop iteration
-- `enumerate()`
-- Character traversal
-
----
-
-## 5. Searching & Replacing
-
-Learn:
-
-- `find()`
-- `index()`
-- `replace()`
-- `count()`
-
----
-
-## 6. String Formatting
-
-Learn:
-
-- f-strings
-- `format()`
-- `%` formatting
-- Text alignment
-
----
-
-## 7. Splitting & Joining
-
-Learn:
-
-- `split()`
-- `splitlines()`
-- `join()`
-- Processing CSV-style text
-
----
-
-## 8. String Methods
-
-Learn:
-
-- Case conversion methods
-- Validation methods
-- Whitespace removal
-- Common utility methods
-
----
-
-## 9. String Algorithms
-
-Implement:
-
-- Palindrome checker
-- Anagram checker
-- Character frequency counter
-- Reverse words
-
----
-
-## 10. String Patterns
-
-Build programs for:
-
-- Vowel counting
-- Word counting
-- Password validation
-- Email validation
-- String compression
-
----
-
-# Skills You'll Gain
-
-After completing this module, you will be able to:
-
-- Create and manipulate strings.
-- Access characters using indexes.
-- Extract data using slicing.
-- Iterate through strings efficiently.
-- Search and replace text.
-- Format output professionally.
-- Parse text using split and join.
-- Use built-in string methods effectively.
-- Solve common string algorithms.
-- Build real-world text-processing programs.
-
----
-
-# Real-World Applications
-
-The concepts in this module are used in:
-
-- Login systems
-- Registration forms
-- Password validation
-- Email validation
-- Search engines
-- Chat applications
-- File processing
-- CSV processing
-- Data cleaning
-- Log analysis
-- Web scraping
-- Natural Language Processing (NLP)
-- AI and Machine Learning preprocessing
-
----
-
-# Recommended Learning Order
-
-```text
-String Basics
-        ↓
-Indexing
-        ↓
-Slicing
-        ↓
-Iteration
-        ↓
-Searching
-        ↓
-Replacing
-        ↓
-Formatting
-        ↓
-Splitting
-        ↓
-Joining
-        ↓
-String Methods
-        ↓
-String Algorithms
-        ↓
-Pattern-Based Problems
+```
+cd code/phase_01_python_thinking_logic_building/07_strings/03_slicing
+python 03_reverse_string.py
 ```
 
----
+Scripts in folders 09 and 10 ask for input, so they wait for you to type.
 
-# Prerequisites
+## Things to Know About These Files
 
-Before starting this module, you should understand:
+- **Strings are immutable.** Methods such as `upper()`, `strip()` and `replace()` return a **new** string. The original does not change, so `text.strip()` alone changes nothing unless you store the result.
+- **Slicing never raises `IndexError`.** `text[7:100]` just stops at the end, but `text[100]` raises `IndexError`.
+- **`find` returns `-1` and `index` raises `ValueError`** when the text is missing. The scripts only show the found case for `index`.
+- **The multiline string** starts with a newline (the first line after `"""`), so `print` shows an empty line first.
+- **Palindrome check is case- and space-sensitive.** "Madam" is not a palindrome here. Use `text.lower()` and remove spaces first.
+- **Character frequency** counts with `text.count(character)` for each distinct character, which is O(n × k). It also counts spaces and is case-sensitive. `collections.Counter` (phase 3) is the one-pass version.
+- **Email validation** only checks `"@" in email and "." in email`, so `@.` passes. Real validation is stricter (a regular expression or a library).
+- **Password validation** only checks the length (8 or more).
+- **Vowel counter** counts only `aeiou` after `lower()`.
+- **`%` formatting** (`"Name: %s" % name`) is old style. Prefer f-strings.
+- **CSV split** with `split(",")` breaks on commas inside quotes. Use the `csv` module for real files.
+- Test string compression with an empty string and one-character strings.
 
-- Variables
-- Data Types
-- Input and Output
-- Operators
-- Conditional Statements
-- Loops
-- Functions
+## Skills After This Topic
 
----
-
-# Practice Recommendations
-
-To master strings:
-
-- Complete every example.
-- Type the programs instead of copying.
-- Modify the input values.
-- Experiment with different string methods.
-- Solve all practice exercises.
-- Attempt interview coding questions without referring to solutions.
-
----
-
-# Common Interview Questions
-
-This module prepares you to answer questions such as:
-
-- What is a string?
-- Why are strings immutable?
-- Explain indexing and slicing.
-- What is the difference between `find()` and `index()`?
-- How do you reverse a string?
-- How do you count character frequencies?
-- How do you check if a string is a palindrome?
-- What is an anagram?
-- Explain `split()` and `join()`.
-- What are f-strings?
-- How do you validate an email or password?
-- How do you remove duplicate characters from a string?
-
----
-
-# Learning Resources
-
-This module includes:
-
-- **README.md** – Module overview and roadmap.
-- **notes.md** – Detailed theory and explanations.
-- **practice.md** – Hands-on exercises.
-- **interview_questions.md** – Frequently asked interview questions with answers.
-
----
-
-# Best Practices
-
-- Use meaningful variable names.
-- Prefer **f-strings** for formatting.
-- Use `find()` when the substring may not exist.
-- Use `strip()` to clean user input.
-- Use `join()` for efficient string concatenation.
-- Avoid unnecessary string copies.
-- Keep string operations simple and readable.
-- Write reusable functions for repeated string operations.
-
----
-
-# Module Completion Checklist
-
-- [ ] Understand string creation.
-- [ ] Understand string immutability.
-- [ ] Use indexing and negative indexing.
-- [ ] Use slicing effectively.
-- [ ] Iterate through strings.
-- [ ] Search and replace text.
-- [ ] Format strings using f-strings.
-- [ ] Split and join strings.
-- [ ] Apply built-in string methods.
-- [ ] Solve palindrome and anagram problems.
-- [ ] Implement character frequency counting.
-- [ ] Build basic validation programs.
-- [ ] Complete all practice exercises.
-- [ ] Review interview questions.
-
----
-
-# What's Next?
-
-After completing **Phase 1 – Step 7: Strings**, continue with:
-
-**Phase 1 – Step 8: Lists**
-
-Topics include:
-
-- List Basics
-- List Indexing
-- List Slicing
-- List Methods
-- Nested Lists
-- List Comprehensions
-- Sorting
-- Searching
-- List Algorithms
-- Real-World List Applications
-
-Mastering strings first will make working with lists, dictionaries, files, and data structures much easier.
+- Index, slice, loop and format strings
+- Use the main string methods correctly
+- Solve basic string problems (palindrome, anagram, frequency)
+- Validate text input and know the limits of simple checks

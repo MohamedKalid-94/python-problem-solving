@@ -1,8 +1,6 @@
 """
 Topic: Negative Indexing
-
-Problem:
-Access characters using negative indexes.
+Problem:Access characters using negative indexes.
 """
 
 text = "Python"

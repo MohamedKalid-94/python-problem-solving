@@ -1,465 +1,93 @@
-# Phase 1 - Step 7: Strings Practice
-
-## Overview
-
-This practice file contains **60 progressively challenging exercises** to help you master Python strings.
-
-Topics Covered:
-
-- String Creation
-- Indexing
-- Slicing
-- Iteration
-- Searching
-- Replacing
-- Formatting
-- Splitting
-- Joining
-- String Methods
-- String Algorithms
-- Real-world String Problems
-
----
-
-# Level 1 – Basics
-
-## 1.
-Create a string containing your name and print it.
-
----
-
-## 2.
-Create a string using single quotes.
-
----
-
-## 3.
-Create a string using double quotes.
-
----
-
-## 4.
-Create a multiline string using triple quotes.
-
----
-
-## 5.
-Print a string containing a new line using `\n`.
-
----
-
-## 6.
-Print a string containing a tab using `\t`.
-
----
-
-## 7.
-Print a sentence containing double quotes.
-
----
-
-## 8.
-Print a Windows file path using escape characters.
-
----
-
-# Level 2 – Indexing
-
-## 9.
-Print the first character of a string.
-
----
-
-## 10.
-Print the last character using negative indexing.
-
----
-
-## 11.
-Print the third character of a string.
-
----
-
-## 12.
-Access the middle character of a word.
-
----
-
-## 13.
-Print every character using indexing.
-
----
-
-## 14.
-Try accessing an invalid index and observe the error.
-
----
-
-# Level 3 – Slicing
-
-## 15.
-Extract the first five characters.
-
----
-
-## 16.
-Extract the last four characters.
-
----
-
-## 17.
-Extract characters from index 3 to 8.
-
----
-
-## 18.
-Reverse a string using slicing.
-
----
-
-## 19.
-Print every second character.
-
----
-
-## 20.
-Print every third character.
-
----
-
-## 21.
-Remove the first character using slicing.
-
----
-
-## 22.
-Remove the last character using slicing.
-
----
-
-# Level 4 – Iteration
-
-## 23.
-Print every character using a `for` loop.
-
----
-
-## 24.
-Print every character using a `while` loop.
-
----
-
-## 25.
-Print the index and character using `enumerate()`.
-
----
-
-## 26.
-Count the number of characters without using `len()`.
-
----
-
-## 27.
-Print only vowels from a string.
-
----
-
-## 28.
-Print only consonants from a string.
-
----
-
-# Level 5 – Searching & Replacing
-
-## 29.
-Find the position of a substring using `find()`.
-
----
-
-## 30.
-Search for a substring using `index()`.
-
----
-
-## 31.
-Replace one word with another.
-
----
-
-## 32.
-Replace all spaces with hyphens.
-
----
-
-## 33.
-Count the occurrences of a character.
-
----
-
-## 34.
-Count the occurrences of a word in a sentence.
-
----
-
-# Level 6 – Formatting
-
-## 35.
-Display your name and age using an f-string.
-
----
-
-## 36.
-Display the same output using `format()`.
-
----
-
-## 37.
-Display the same output using `%` formatting.
-
----
-
-## 38.
-Print a table using alignment formatting.
-
----
-
-## 39.
-Display a floating-point number with two decimal places.
-
----
-
-# Level 7 – Splitting & Joining
-
-## 40.
-Split a sentence into words.
-
----
-
-## 41.
-Split a CSV string into a list.
-
----
-
-## 42.
-Split a multiline string into a list.
-
----
-
-## 43.
-Join a list of names using commas.
-
----
-
-## 44.
-Join a list using a hyphen (`-`).
-
----
-
-# Level 8 – String Methods
-
-## 45.
-Convert a sentence to uppercase.
-
----
-
-## 46.
-Convert a sentence to lowercase.
-
----
-
-## 47.
-Convert a sentence to title case.
-
----
-
-## 48.
-Capitalize only the first letter of a sentence.
-
----
-
-## 49.
-Remove leading and trailing spaces.
-
----
-
-## 50.
-Check whether a string contains only alphabets.
-
----
-
-## 51.
-Check whether a string contains only digits.
-
----
-
-## 52.
-Check whether a string starts with `"Py"`.
-
----
-
-## 53.
-Check whether a filename ends with `.txt`.
-
----
-
-# Level 9 – String Algorithms
-
-## 54.
-Check whether a word is a palindrome.
-
----
-
-## 55.
-Check whether two words are anagrams.
-
----
-
-## 56.
-Count the frequency of every character in a string.
-
----
-
-## 57.
-Reverse the order of words in a sentence.
-
----
-
-# Level 10 – Real-World Problems
-
-## 58.
-Count the number of vowels in a sentence.
-
----
-
-## 59.
-Validate a password using the following rules:
-
-- Minimum 8 characters
-- At least one uppercase letter
-- At least one lowercase letter
-- At least one digit
-
----
-
-## 60.
-Validate an email address using basic checks:
-
-- Contains `@`
-- Contains `.`
-- Does not contain spaces
-
----
-
-# Mini Challenges
-
-### Challenge 1
-Find the longest word in a sentence.
-
----
-
-### Challenge 2
-Count uppercase and lowercase letters separately.
-
----
-
-### Challenge 3
-Remove all spaces from a string.
-
----
-
-### Challenge 4
-Reverse each word in a sentence while keeping the word order the same.
-
-**Example**
-
-Input
-
-```text
-Python is easy
-```
-
-Output
-
-```text
-nohtyP si ysae
-```
-
----
-
-### Challenge 5
-Find the most frequently occurring character in a string.
-
----
-
-### Challenge 6
-Compress a string.
-
-Example
-
-Input
-
-```text
-aaabbcccc
-```
-
-Output
-
-```text
-a3b2c4
-```
-
----
-
-### Challenge 7
-Count the number of words, vowels, consonants, digits, and spaces in a sentence.
-
----
-
-### Challenge 8
-Check whether two sentences are identical, ignoring case and extra spaces.
-
----
-
-# Interview Coding Practice
-
-- Reverse a string without using slicing.
-- Reverse a string using slicing.
-- Count vowels in a string.
-- Count consonants in a string.
-- Count words in a sentence.
-- Find duplicate characters.
-- Remove duplicate characters.
-- Find the first non-repeating character.
-- Find the first repeating character.
-- Check if two strings are anagrams.
-- Check if a string is a palindrome.
-- Reverse the words in a sentence.
-- Replace multiple spaces with a single space.
-- Convert a sentence to title case without using `title()`.
-- Count character frequency using a dictionary.
-
----
-
-# Self-Assessment Checklist
-
-After completing this practice set, you should be able to:
-
-- [ ] Create strings in different ways.
-- [ ] Use escape characters correctly.
-- [ ] Access characters using indexing.
-- [ ] Use positive and negative indexing.
-- [ ] Extract substrings using slicing.
-- [ ] Reverse strings using slicing.
-- [ ] Iterate through strings using `for` and `while`.
-- [ ] Use `enumerate()` effectively.
-- [ ] Search strings using `find()` and `index()`.
-- [ ] Replace text using `replace()`.
-- [ ] Count occurrences using `count()`.
-- [ ] Format strings using f-strings, `format()`, and `%`.
-- [ ] Split and join strings.
-- [ ] Apply common string methods.
-- [ ] Solve palindrome and anagram problems.
-- [ ] Count character frequencies.
-- [ ] Validate passwords and email addresses.
-- [ ] Solve common string interview problems.
-- [ ] Write clean and efficient string-processing code.
+# Practice - Strings
+
+Run each script first. Then solve these.
+
+## Basics
+
+1. Create strings with single, double and triple quotes.
+2. Print `He said, "Python is awesome!"` and `It's a beautiful day.` with and without escape characters.
+3. Print a Windows path `C:\Users\Kalid` correctly. Then use a raw string.
+4. Print a table row with a tab between "Name" and "Age".
+5. What is the length of `"Hello, Python!"`?
+
+## Indexing
+
+6. Print the first, middle and last character of any word.
+7. Print the second last character with a negative index.
+8. What happens with `text[100]`? Write the error.
+9. Try `text[0] = "J"`. Write the error and fix it with slicing.
+
+## Slicing
+
+10. Get the first 5 characters and the last 5 characters of a sentence.
+11. Print every second character, starting from index 1.
+12. Reverse a string.
+13. Slice `"Artificial Intelligence"` into the two words without typing the numbers (use `find`).
+14. What does `text[3:100]` return?
+15. Print a word without its first and last character.
+
+## Iteration
+
+16. Print each character on a new line with `for`, `while` and `enumerate`.
+17. Count the uppercase letters of a string.
+18. Print the characters at even indexes only.
+19. Build a new string with every character doubled.
+
+## Searching and Replacing
+
+20. Find the position of a word. What do `find` and `index` do when it is missing?
+21. Count how many times a letter appears.
+22. Replace every space with an underscore.
+23. Replace only the first occurrence (`replace(old, new, 1)`).
+24. Check whether a string starts and ends with given text (`startswith`, `endswith`).
+
+## Formatting
+
+25. Print your name and age with an f-string.
+26. Print a price with exactly 2 decimals and with thousands separators.
+27. Print the same sentence with `.format()` and `%`.
+28. Print a table with left, center and right aligned columns.
+29. Format a number as a percentage (`f"{0.256:.1%}"`).
+
+## Splitting and Joining
+
+30. Split a sentence into words and count them.
+31. Join a list of words with ` - `.
+32. Split text into lines with `splitlines()`.
+33. Split `"Apple,Banana,Orange"` and print each item.
+34. Why does `"a,b,\"c,d\"".split(",")` give the wrong result for real CSV? What would you use instead?
+35. Join a list of numbers into one string (convert them first).
+
+## Methods
+
+36. Convert `"python programming"` to upper, lower, title and capitalized form.
+37. Check whether strings are alphabetic, numeric or alphanumeric.
+38. Remove spaces from both ends, the left only and the right only.
+39. Does `text.strip()` change `text`? Prove it.
+40. Check why `"-5".isdigit()` is `False` and convert such input safely.
+41. Clean `"  PyThOn  "` into `"python"` in one line.
+
+## Algorithms
+
+42. Check a palindrome ignoring case and spaces (`"A man a plan a canal Panama"`).
+43. Check whether two words are anagrams.
+44. Count the frequency of each character with `Counter`.
+45. Reverse the words of a sentence. Then reverse each word but keep the order.
+46. Find the first non-repeating character.
+47. Check whether two strings are rotations of each other.
+
+## Patterns and Validators
+
+48. Count vowels and consonants.
+49. Count the words of a sentence that has extra spaces.
+50. Write a password check: at least 8 characters, a digit, an uppercase and a lowercase letter.
+51. Write an email check with `re`. Which inputs does the simple `"@" in email and "." in email` accept wrongly?
+52. Compress `"aaabbbcc"` to `"a3b3c2"`. Test with `""` and `"a"`.
+53. Decompress `"a3b3c2"` back.
+
+## Challenge
+
+54. Write a program that reads a sentence and prints the longest word.
+55. Write a Caesar cipher that shifts letters by 3.
+56. Count how many times each word appears in a paragraph, ignoring case and punctuation.
+57. Explain in a comment why `"".join(parts)` is better than `+=` in a loop.

@@ -1,8 +1,6 @@
 """
 Topic: Dictionary of Lists
-
-Problem:
-Store subjects for students.
+Problem:Store subjects for students.
 """
 
 student = {

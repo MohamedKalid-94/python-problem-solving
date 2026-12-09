@@ -1,8 +1,6 @@
 """
 Topic: Access Elements
-
-Problem:
-Access elements from a list.
+Problem:Access elements from a list.
 """
 
 fruits = ["Apple", "Banana", "Orange", "Mango"]

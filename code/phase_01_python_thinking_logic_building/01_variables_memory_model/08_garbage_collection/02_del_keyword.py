@@ -1,20 +1,10 @@
 """
 Topic: Garbage Collection
-
-Concept:
-del removes a variable reference.
+Concept:del removes a variable reference.
 """
 
 student = "Kalid"
-
-
-print("Before Delete")
-print(student)
-
+print("Before Delete:",student)
 
 del student
-
-
-print()
-
 print("Variable deleted successfully")

@@ -1,655 +1,88 @@
-# Phase 1 - Step 4: Decision Making Interview Questions & Answers
+# Interview Questions & Answers - Decision Making
 
-## Overview
+## Beginner
 
-This document contains commonly asked Python interview questions on decision making, from beginner to intermediate level.
+### 1. What is a decision-making statement?
+A statement that runs a block of code only when a condition is true: `if`, `if / else` and `if / elif / else`.
 
-Topics Covered:
+### 2. How does Python know which lines belong to an `if`?
+By **indentation** (usually 4 spaces) after the line that ends with a colon.
 
-- if
-- if else
-- if elif else
-- Nested if
-- Multiple Conditions
-- Guard Clauses
-- Decision Patterns
+### 3. What is the difference between `if` and `if / else`?
+`if` runs a block only when the condition is true. `if / else` also runs another block when it is false, so exactly one of them runs.
 
----
+### 4. What does `elif` do?
+It adds another condition that is checked only when the earlier ones were false. Python runs the first true block and skips the rest.
 
-# Beginner Level
+### 5. Is `else` required?
+No. It is the default case when none of the conditions were true.
 
-## 1. What is decision making in Python?
+### 6. What is a nested `if`?
+An `if` inside another `if`. The inner check runs only when the outer one is true.
 
-### Answer
+### 7. What values are false in a condition?
+`False`, `None`, `0`, `0.0`, `""`, `[]`, `()`, `{}` and `set()`. Other values are true.
 
-Decision making allows a program to execute different blocks of code based on a condition.
+## Intermediate
 
-Python uses conditional statements to make decisions.
+### 8. Why does the order of `elif` blocks matter?
+The first true condition wins. If `marks >= 50` comes before `marks >= 90`, a mark of 95 gets the lower grade, so check the highest or most specific range first.
 
-Example:
+### 9. What is the difference between several `if`s and an `if / elif` chain?
+Separate `if`s are all checked, so several blocks can run. In an `if / elif` chain only the first true block runs.
 
-```python
-age = 20
+### 10. When would you use `and` instead of a nested `if`?
+When both conditions only decide the same outcome and there is no `else` for the inner one: `if username == "admin" and password == "1234":`. It is shorter and flatter.
 
-if age >= 18:
-    print("Eligible")
-```
+### 11. What is a guard clause?
+A check at the start of a function that rejects invalid input right away with `return` (or `raise`), so the main logic is not nested inside several `if`s.
 
----
+### 12. Why are guard clauses better than deep nesting?
+The "normal" path stays at the left margin, each rule is separate and easy to read, and adding a rule does not add another indentation level.
 
-## 2. What is a condition?
+### 13. Why are the "guard clause" scripts in this folder `if / elif / else` chains?
+Scripts have no function to `return` from, so they check the invalid cases first and put the success message in `else`. Wrapped in a function, each check can use an early `return`.
 
-### Answer
+### 14. What is the conditional expression?
+`status = "Passed" if marks >= 50 else "Failed"`. It chooses between two values in one line.
 
-A condition is an expression that evaluates to either:
+### 15. Why is `if flag == False:` discouraged?
+It is redundant. Write `if not flag:`. Comparing to `True` / `False` also fails for other truthy or falsy values.
 
-```
-True
+### 16. What is the difference between `>` and `>=` in a rule like "age 18 or above"?
+`age >= 18` includes 18. `age > 18` excludes it. Boundary values are where most decision bugs hide, so test 17, 18 and 19.
 
-or
+## Advanced
 
-False
-```
+### 17. How do you test an `if / elif / else` function?
+Give at least one input for every branch, test every boundary value (49, 50, 51), and test invalid and empty input.
 
-Example:
+### 18. How can you replace a long `elif` chain?
+For exact matches use a dictionary (`{"gold": 20, "silver": 10}` with `.get(key, 0)`) or `match` / `case` (Python 3.10+). For ranges keep `if / elif` or use `bisect` on a sorted list of limits.
 
-```python
-10 > 5
-```
+### 19. How do you avoid deeply nested conditions?
+Use guard clauses with early `return`, combine conditions with `and` / `or`, or move each check into a small function with a clear name.
 
-Result:
+### 20. What happens with `if a or b == 5`?
+It means `a or (b == 5)`, not `(a or b) == 5`. Use parentheses or write each comparison fully: `if a == 5 or b == 5`.
 
-```
-True
-```
+### 21. How would you validate a username properly?
+Strip it, then check it is not empty, has no spaces and has the required length. A whitespace-only string such as `"   "` is truthy, so check `username.strip()`.
 
----
+### 22. How do you report all validation errors instead of the first one?
+Collect messages in a list (`errors.append("Invalid email")`) while checking each rule with separate `if`s, then return or print the list.
 
-## 3. What is an if statement?
+### 23. Why are plain text passwords in login examples a bad idea in real code?
+Anyone who reads the code or the database sees them. Real programs store a salted hash and compare hashes.
 
-### Answer
+### 24. What is a decision tree in code?
+A series of nested or chained questions where each answer leads to another question or to a final result, such as promotion rules based on experience, rating and attendance. You can often flatten it with guard clauses.
 
-The `if` statement executes a block of code only when the condition is True.
+## Practical Tasks
 
-Syntax:
-
-```python
-if condition:
-    statement
-```
-
----
-
-## 4. When should we use an if statement?
-
-### Answer
-
-Use an `if` statement when only one action needs to be performed if the condition is True.
-
-Examples:
-
-- Positive number
-- Login status
-- Temperature warning
-
----
-
-## 5. What is an if else statement?
-
-### Answer
-
-The `if else` statement provides two possible outcomes.
-
-Example:
-
-```python
-if marks >= 50:
-    print("Pass")
-else:
-    print("Fail")
-```
-
----
-
-## 6. When should we use if else?
-
-### Answer
-
-Use `if else` when there are exactly two possible outcomes.
-
-Examples:
-
-- Pass or Fail
-- Even or Odd
-- Eligible or Not Eligible
-
----
-
-## 7. What is an if elif else statement?
-
-### Answer
-
-It is used when multiple conditions need to be checked.
-
-Example:
-
-```python
-if marks >= 90:
-    print("Grade A")
-
-elif marks >= 75:
-    print("Grade B")
-
-else:
-    print("Grade C")
-```
-
----
-
-## 8. How many else blocks can an if statement have?
-
-### Answer
-
-Only one `else` block is allowed for an `if` statement.
-
----
-
-## 9. How many elif blocks can we use?
-
-### Answer
-
-There is no fixed limit.
-
-You can use as many `elif` blocks as required.
-
----
-
-## 10. What happens if no condition is True and there is no else block?
-
-### Answer
-
-The program skips all the conditional blocks and continues executing the next statement.
-
----
-
-# Nested if
-
-## 11. What is a nested if statement?
-
-### Answer
-
-A nested `if` is an `if` statement inside another `if` statement.
-
-Example:
-
-```python
-if username == "admin":
-
-    if password == "admin123":
-        print("Login Successful")
-```
-
----
-
-## 12. When should nested if be used?
-
-### Answer
-
-Use nested `if` when one condition depends on another condition.
-
-Examples:
-
-- Login systems
-- Bank withdrawal
-- Admission process
-
----
-
-## 13. Can we write multiple nested if statements?
-
-### Answer
-
-Yes.
-
-However, too many nested `if` statements reduce readability.
-
----
-
-# Multiple Conditions
-
-## 14. How do we combine multiple conditions?
-
-### Answer
-
-Using logical operators:
-
-- `and`
-- `or`
-- `not`
-
-Example:
-
-```python
-if age >= 18 and citizen:
-    print("Eligible")
-```
-
----
-
-## 15. What does the and operator do?
-
-### Answer
-
-The `and` operator returns True only if all conditions are True.
-
-Example:
-
-```python
-True and True
-```
-
-Output:
-
-```
-True
-```
-
----
-
-## 16. What does the or operator do?
-
-### Answer
-
-The `or` operator returns True if at least one condition is True.
-
-Example:
-
-```python
-True or False
-```
-
-Output:
-
-```
-True
-```
-
----
-
-## 17. What does the not operator do?
-
-### Answer
-
-The `not` operator reverses the Boolean value.
-
-Example:
-
-```python
-not True
-```
-
-Output:
-
-```
-False
-```
-
----
-
-## 18. Can we combine and and or together?
-
-### Answer
-
-Yes.
-
-Example:
-
-```python
-if age >= 18 and (citizen or permanent_resident):
-    print("Eligible")
-```
-
----
-
-# Guard Clauses
-
-## 19. What is a guard clause?
-
-### Answer
-
-A guard clause checks invalid conditions first and exits early, reducing unnecessary nesting.
-
-Example:
-
-```python
-if age < 18:
-    print("Not Eligible")
-else:
-    print("Eligible")
-```
-
----
-
-## 20. Why are guard clauses useful?
-
-### Answer
-
-Benefits:
-
-- Cleaner code
-- Less nesting
-- Better readability
-- Easier maintenance
-
----
-
-# Decision Patterns
-
-## 21. What is validation?
-
-### Answer
-
-Validation checks whether input data is correct before processing it.
-
-Examples:
-
-- Username validation
-- Password validation
-- Age validation
-
----
-
-## 22. What is range checking?
-
-### Answer
-
-Range checking verifies whether a value falls within a specified range.
-
-Example:
-
-```python
-if marks >= 90:
-```
-
----
-
-## 23. What is category selection?
-
-### Answer
-
-Category selection chooses one option from multiple categories.
-
-Examples:
-
-- Premium
-- Gold
-- Regular
-
----
-
-## 24. What is a decision tree?
-
-### Answer
-
-A decision tree is a sequence of connected decisions where each choice leads to another decision.
-
-Examples:
-
-- Loan approval
-- Login system
-- Insurance approval
-
----
-
-# Comparison Questions
-
-## 25. Difference between if and if else?
-
-### Answer
-
-| if | if else |
-|----|----------|
-| One-way decision | Two-way decision |
-| Executes only when condition is True | Executes one of two blocks |
-
----
-
-## 26. Difference between if else and if elif else?
-
-### Answer
-
-| if else | if elif else |
-|----------|---------------|
-| Two outcomes | Multiple outcomes |
-
----
-
-## 27. Difference between nested if and multiple conditions?
-
-### Answer
-
-Nested `if`
-
-```python
-if condition1:
-
-    if condition2:
-        print("Success")
-```
-
-Multiple conditions
-
-```python
-if condition1 and condition2:
-    print("Success")
-```
-
-Nested `if` is used when one decision depends on another.
-
-Multiple conditions are used when all conditions can be checked together.
-
----
-
-## 28. Which is better: nested if or multiple conditions?
-
-### Answer
-
-Use multiple conditions whenever possible because they are simpler and easier to read.
-
-Use nested `if` only when decisions depend on previous conditions.
-
----
-
-# Common Mistakes
-
-## 29. What happens if the colon (:) is missing?
-
-### Answer
-
-Python raises a `SyntaxError`.
-
-Incorrect:
-
-```python
-if age >= 18
-```
-
-Correct:
-
-```python
-if age >= 18:
-```
-
----
-
-## 30. Why is indentation important in Python?
-
-### Answer
-
-Python uses indentation to define code blocks.
-
-Incorrect indentation results in an `IndentationError`.
-
----
-
-## 31. Can we use assignment (=) inside an if condition?
-
-### Answer
-
-No.
-
-Incorrect:
-
-```python
-if age = 18:
-```
-
-Correct:
-
-```python
-if age == 18:
-```
-
----
-
-# Scenario-Based Questions
-
-## 32. How would you check voting eligibility?
-
-### Answer
-
-Conditions:
-
-- Age ≥ 18
-- Citizen = True
-
----
-
-## 33. How would you design a login system?
-
-### Answer
-
-Steps:
-
-1. Validate username.
-2. Validate password.
-3. Grant or deny access.
-
----
-
-## 34. How would you validate a file upload?
-
-### Answer
-
-Checks:
-
-- File exists
-- Correct file type
-- File size within limit
-
----
-
-## 35. How would you calculate student grades?
-
-### Answer
-
-Use an `if elif else` statement with different mark ranges.
-
----
-
-## 36. How would you approve a bank withdrawal?
-
-### Answer
-
-Check:
-
-- Account is active
-- Balance is sufficient
-- Withdrawal amount is valid
-
----
-
-## 37. How would you approve a job application?
-
-### Answer
-
-Check:
-
-- Experience
-- Required skills
-- Qualification
-
----
-
-## 38. How would you implement a discount system?
-
-### Answer
-
-Check:
-
-- Purchase amount
-- Membership type
-- Offer availability
-
----
-
-# Best Practices
-
-## 39. What are the best practices for writing conditional statements?
-
-### Answer
-
-- Keep conditions simple.
-- Use meaningful variable names.
-- Avoid deep nesting.
-- Use `elif` instead of multiple `if` statements when appropriate.
-- Validate input before processing.
-- Use guard clauses to simplify code.
-
----
-
-## 40. Why is decision making important in programming?
-
-### Answer
-
-Decision making enables programs to:
-
-- Make choices
-- Validate data
-- Handle different situations
-- Solve real-world problems
-- Build interactive applications
-
-Without decision making, programs would execute every statement in sequence without responding to different inputs or conditions.
-
----
-
-# Quick Revision Table
-
-| Topic | Key Point |
-|--------|-----------|
-| if | One-way decision |
-| if else | Two-way decision |
-| if elif else | Multiple choices |
-| Nested if | Decision inside another decision |
-| Multiple Conditions | Use `and`, `or`, `not` |
-| Guard Clauses | Handle invalid cases early |
-| Validation | Check input correctness |
-| Range Checking | Verify value ranges |
-| Category Selection | Choose one category |
-| Decision Tree | Series of connected decisions |
-
----
-
-# Interview Checklist
-
-- [ ] Understand Boolean conditions
-- [ ] Know when to use `if`
-- [ ] Know when to use `if else`
-- [ ] Know when to use `if elif else`
-- [ ] Understand nested `if`
-- [ ] Use logical operators correctly
-- [ ] Explain guard clauses
-- [ ] Explain validation patterns
-- [ ] Explain range checking
-- [ ] Solve basic decision-making problems
+1. Write a grade function with `if / elif / else` and test the boundaries.
+2. Rewrite a nested login check with `and` and with guard clauses.
+3. Write `validate_age(age)` with early returns.
+4. Replace `if ok == True:` with the Pythonic form.
+5. Replace a long `elif` chain of exact values with a dictionary.
+6. Write a list of test inputs that reach every branch of a function.

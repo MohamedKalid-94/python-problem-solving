@@ -1,8 +1,6 @@
 """
 Topic: Strip Methods
-
-Problem:
-Remove unwanted spaces.
+Problem:Remove unwanted spaces.
 """
 
 text = "   Python Programming   "

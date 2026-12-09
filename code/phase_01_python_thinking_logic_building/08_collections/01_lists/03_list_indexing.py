@@ -1,8 +1,6 @@
 """
 Topic: List Indexing
-
-Problem:
-Access list elements using positive and negative indexing.
+Problem:Access list elements using positive and negative indexing.
 """
 
 languages = ["Python", "Java", "C++", "Go", "Rust"]

@@ -1,8 +1,6 @@
 """
 Topic: Email Validator
-
-Problem:
-Perform basic email validation.
+Problem:Perform basic email validation.
 """
 
 email = input("Enter email: ")

@@ -1,8 +1,6 @@
 """
 Topic: continue Statement
-
-Problem:
-Skip negative numbers.
+Problem:Skip negative numbers.
 """
 
 numbers = [10, -5, 25, -8, 40]

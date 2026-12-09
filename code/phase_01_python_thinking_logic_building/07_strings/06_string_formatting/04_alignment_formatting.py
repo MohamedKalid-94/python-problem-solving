@@ -1,8 +1,6 @@
 """
 Topic: Alignment Formatting
-
-Problem:
-Align text.
+Problem:Align text.
 """
 
 name = "Python"

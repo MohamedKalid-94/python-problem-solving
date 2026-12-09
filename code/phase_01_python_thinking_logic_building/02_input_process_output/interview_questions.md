@@ -3,30 +3,30 @@
 ## Beginner
 
 ### 1. What is the Input → Process → Output pattern?
-Every program takes input, processes it and produces output. In these files, the parameters are the input, the calculation is the process, and the returned value is the output.
+Every program takes input, processes it and produces output. In these files the parameters are the input, the calculation is the process, and the returned value is the output.
 
 ### 2. What is the difference between `print` and `return`?
-`return` hands a value back to the caller so it can be stored, reused or tested. `print` only shows text on the screen, and the function returns `None`.
+`return` hands a value back so it can be stored, reused and tested. `print` only shows text on the screen and the function returns `None`.
 
 ### 3. What does `input()` return?
 Always a string. Convert it with `int()` or `float()` before arithmetic.
 
-### 4. What is the difference between `int()` and `float()` for input?
-`int()` is for whole numbers. `float()` also accepts decimals. `int("10.5")` raises `ValueError`, while `float("10")` works.
+### 4. What does `if __name__ == "__main__":` do?
+It runs the code below it only when the file is executed directly, not when it is imported.
 
-### 5. What does `if __name__ == "__main__":` do?
-It runs the code below it only when the file is executed directly, not when it is imported by another file.
-
-### 6. Why is `/` different from `//`?
+### 5. What is the difference between `/` and `//`?
 `/` returns a float (`7 / 2` is `3.5`). `//` is floor division (`7 // 2` is `3`).
 
-### 7. Why does `student_grade` return a dictionary?
-It produces several related results (total, average, percentage). A dictionary labels each value, so the caller reads `result["total"]` instead of remembering positions.
+### 6. Why does `student_grade` return a dictionary?
+It produces several related results. A dictionary labels each value, so the caller reads `result["total"]`.
+
+### 7. How do you calculate a percentage?
+`(obtained / total) * 100`, for example `(420 / 500) * 100` is `84.0`.
 
 ## Intermediate
 
 ### 8. Why should functions return values instead of printing?
-Returned values can be reused, tested and combined. A function that prints is harder to test and cannot be used as part of another calculation.
+Returned values can be reused, tested and combined. A function that prints cannot be used inside another calculation.
 
 ### 9. What happens in `calculate_bmi(70, 0)`?
 `ZeroDivisionError`. Validate first: `if height <= 0: raise ValueError("height must be positive")`.
@@ -34,17 +34,17 @@ Returned values can be reused, tested and combined. A function that prints is ha
 ### 10. Why does `round(100.0, 2)` print `100.0` and not `100.00`?
 `round` returns a float, and Python prints floats without trailing zeros. Use `f"{value:.2f}"` to always show two decimals.
 
-### 11. How do you cover all three outcomes in `profit_loss`?
-Check `>` for profit, `<` for loss, and let the final `return` handle equal prices.
+### 11. How does `profit_loss` cover all three outcomes?
+It checks `>` for profit and `<` for loss, and the final `return` handles equal prices.
 
-### 12. When should you return a tuple vs a dictionary?
-A tuple is fine for two or three obvious values (`return total, average`). A dictionary is better when there are many values or the names matter.
+### 12. When do you return a tuple and when a dictionary?
+A tuple suits two or three obvious values. A dictionary is better when there are several values or the names matter.
 
 ### 13. What is wrong with `"100" + 50`?
-A string cannot be added to an int, so it raises `TypeError`. Convert first: `int("100") + 50`.
+A string cannot be added to an int: `TypeError`. Convert first: `int("100") + 50`.
 
-### 14. Why separate the calculation from the printing?
-The calculation can be imported and tested, while the printing stays in `__main__`. This is the start of clean code.
+### 14. Why separate calculation from printing?
+The calculation can be imported and tested, and the printing stays in `__main__`. It is the start of clean code.
 
 ### 15. How would you test `celsius_to_fahrenheit`?
 ```python
@@ -55,11 +55,11 @@ Later you will do this with `pytest`.
 
 ## Advanced
 
-### 16. Why can floats cause problems in money calculations?
-Floats cannot represent values like `0.1` exactly (`0.1 + 0.2` is `0.30000000000000004`). For real money use `decimal.Decimal` or integer units like paise.
+### 16. Why can floats cause problems with money?
+Floats cannot represent values like `0.1` exactly (`0.1 + 0.2` is `0.30000000000000004`). Use `decimal.Decimal` or integer units like paise.
 
 ### 17. Why is `round(x, 2)` not the same as formatting?
-`round` returns a new float that can still print oddly. Formatting (`f"{x:.2f}"`) returns a string for display and is what you want when showing output.
+`round` returns a number that can still print oddly. `f"{x:.2f}"` returns a string for display with exactly two decimals.
 
 ### 18. How would you make `inr_to_usd` safe?
 ```python
@@ -69,24 +69,16 @@ def inr_to_usd(amount_inr, exchange_rate):
     return round(amount_inr / exchange_rate, 2)
 ```
 
-### 19. What is a pure function, and are these functions pure?
-A pure function depends only on its inputs and has no side effects (no printing, no global changes). All functions in this topic are pure, which is why they are easy to test.
+### 19. What is a pure function and are these pure?
+A pure function depends only on its inputs and has no side effects (no printing, no global changes). All functions here are pure, which is why they are easy to test.
 
-### 20. How would you handle bad user input like `"abc"`?
-Wrap the conversion in `try/except ValueError` and ask again.
-```python
-while True:
-    try:
-        height = float(input("Height (m): "))
-        break
-    except ValueError:
-        print("Please enter a number.")
-```
+### 20. How would you handle a user typing `"abc"` instead of a number?
+Wrap the conversion in `try / except ValueError` and ask again in a loop.
 
 ## Practical Tasks
 
-1. Write a function that takes three marks and returns total, average and percentage.
-2. Convert a temperature and format the result to one decimal.
+1. Write a function that returns total, average and percentage of three marks.
+2. Convert a temperature and format it to one decimal.
 3. Handle division by zero in a percentage function.
 4. Rewrite a function that prints so that it returns instead.
-5. Read a number from the user, validate it, and pass it to a calculation function.
+5. Read a number from the user, validate it and pass it to a calculation function.

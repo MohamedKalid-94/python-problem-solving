@@ -1,8 +1,6 @@
 """
 Topic: format()
-
-Problem:
-Format a string.
+Problem:Format a string.
 """
 
 name = "Kalid"

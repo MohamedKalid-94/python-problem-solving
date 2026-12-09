@@ -1,509 +1,65 @@
-practice.md
-# Phase 1 - Step 3: Expressions & Operators Practice
-
-## Overview
-
-This practice sheet helps you improve Python problem-solving skills using:
-
-- Arithmetic operators
-- Comparison operators
-- Logical operators
-- Membership operators
-- Identity operators
-- Assignment operators
-
-Focus on understanding the logic before writing code.
-
-
----
-
-# Section 1: Arithmetic Operators Practice
-
-
-## Basic Level
-
-
-### 1. Addition Calculator
-
-Create a program to add two numbers.
-
-Example:
-
-
-Input:
-10
-20
-
-Output:
-30
-
-
----
-
-### 2. Simple Calculator
-
-Perform:
-
-- Addition
-- Subtraction
-- Multiplication
-- Division
-
-for two numbers.
-
-
----
-
-### 3. Shopping Bill
-
-Given:
-
-
-Product Price = 500
-Quantity = 3
-
-Calculate total bill.
-
-
----
-
-### 4. Employee Salary
-
-Given:
-
-
-Basic Salary = 40000
-HRA = 10000
-Bonus = 5000
-
-Calculate:
-
-- Gross Salary
-
-
----
-
-### 5. Discount Calculator
-
-Given:
-
-
-Product Price = 2000
-Discount = 15%
-
-Find:
-
-- Discount Amount
-- Final Price
-
-
----
-
-### 6. Student Average
-
-Marks:
-
-
-Math = 90
-Python = 85
-Database = 95
-
-Calculate:
-
-- Total marks
-- Average marks
-
-
-
----
-
-# Section 2: Comparison Operators Practice
-
-
-## Basic Level
-
-
-### 7. Number Comparison
-
-Compare two numbers.
-
-Check:
-
-- Equal
-- Greater
-- Smaller
-
-
----
-
-### 8. Age Verification
-
-Check whether a person can vote.
-
-Condition:
-
-
-Age >= 18
-
-
----
-
-### 9. Password Verification
-
-Compare:
-
-Stored password
-
-and
-
-Entered password
-
-
-Return:
-
-
-True / False
-
-
----
-
-### 10. Marks Comparison
-
-Compare two students' marks.
-
-Find:
-
-- Who scored higher?
-- Are marks equal?
-
-
-
----
-
-# Section 3: Logical Operators Practice
-
-
-### 11. Login System
-
-Conditions:
-
-
-Username correct
-AND
-Password correct
-
-Display:
-
-
-Login Successful
-
-or
-
-
-Login Failed
-
-
----
-
-### 12. Student Eligibility
-
-Conditions:
-
-
-Attendance >= 75
-
-AND
-
-Marks >= 50
-
-Check eligibility.
-
-
----
-
-### 13. Bank Withdrawal
-
-Conditions:
-
-
-Account Active
-
-AND
-
-Balance Available
-
-Allow transaction.
-
-
----
-
-### 14. Permission System
-
-Allow access when:
-
-
-Admin
-OR
-Manager
-
-is True.
-
-
----
-
-# Section 4: Membership Operators Practice
-
-
-### 15. Search Item
-
-List:
-
-
-Laptop
-Mouse
-Keyboard
-
-Check whether:
-
-
-Mouse
-
-exists.
-
-
----
-
-### 16. Character Search
-
-Check whether a character exists in:
-
-
-Python Programming
-
-
----
-
-### 17. Username Availability
-
-Existing users:
-
-
-admin
-john
-kalid
-
-Check new username.
-
-
----
-
-### 18. Product Search
-
-Inventory:
-
-
-Mobile
-Laptop
-Tablet
-
-Search a product.
-
-
----
-
-# Section 5: Identity Operators Practice
-
-
-### 19. Same Object Check
-
-Create two variables pointing to the same list.
-
-Check using:
-
-
-is
-
-
----
-
-### 20. Different Object Check
-
-Create two separate lists with same values.
-
-Compare using:
-
-
-==
-is
-
-
-Observe the difference.
-
-
----
-
-### 21. Object Identity
-
-Use:
-
-
-id()
-
-to check object identity.
-
-
----
-
-# Section 6: Assignment Operators Practice
-
-
-### 22. Counter Update
-
-Start:
-
-
-counter = 0
-
-Increase it five times.
-
-
----
-
-### 23. Bank Balance Update
-
-Initial:
-
-
-balance = 10000
-
-Perform:
-
-Deposit
-
-Withdrawal
-
-
-using assignment operators.
-
-
----
-
-### 24. Shopping Quantity
-
-Increase quantity using:
-
-
-+=
-
-
----
-
-### 25. Salary Increment
-
-Update salary using:
-
-
-+=
-
-
----
-
-# Mini Projects
-
-
-## Project 1: Billing System
-
-
-Features:
-
-- Product price
-- Quantity
-- Discount
-- Final amount
-
-
-Operators Used:
-
-- Arithmetic
-- Assignment
-
-
----
-
-## Project 2: Login System
-
-
-Features:
-
-- Username check
-- Password check
-
-
-Operators Used:
-
-- Comparison
-- Logical
-
-
----
-
-## Project 3: Student Result System
-
-
-Features:
-
-- Total marks
-- Average
-- Pass/Fail
-
-
-Operators Used:
-
-- Arithmetic
-- Comparison
-- Logical
-
-
----
-
-# Challenge Questions
-
-
-### 1.
-
-Predict the output:
-
-```python
-a = 10
-
-b = 20
-
-print(a > b)
-
-2.
-Predict:
-x = [1,2,3]y = xprint(x is y)
-
-
-3.
-Predict:
-x = [1,2,3]y = [1,2,3]print(x == y)print(x is y)
-
-
-4.
-What will be the result?
-10 + 5 * 2
-
-
-Goal
-After completing these exercises, you should be able to:
-
-✅ Write expressions
-
-✅ Use operators confidently
-
-✅ Build simple business logic
-
-✅ Solve beginner programming problems
-
-✅ Prepare for conditional statements
+# Practice - Expressions & Operators
+
+Predict the result **before** you run each snippet. Then write the script.
+
+## Arithmetic
+
+1. Calculate `+`, `-`, `*`, `/`, `//`, `%` and `**` for `20` and `5`. What type is each result?
+2. Calculate `7 / 2`, `7 // 2`, `-7 // 2` and `7 % 2`.
+3. Predict `2 + 3 * 4 ** 2`, then check it. Add parentheses to change the order.
+4. Calculate a gross salary from basic, HRA and bonus.
+5. Calculate the discount amount and the final price for a price of 2000 and 10%, 25% and 50%.
+6. Calculate the average of three marks and print it with one decimal.
+7. Check if a number is even using `%`.
+8. Show that `0.1 + 0.2 == 0.3` is `False`. How would you compare floats safely?
+
+## Comparison
+
+9. Compare two numbers with all six operators and print the results.
+10. Check if an age is 18 or above. Test with 17, 18 and 19.
+11. Compare a stored and an entered password. Test with a different case.
+12. Compare the marks of two students and print who scored higher.
+13. Use a chained comparison: is a score between 40 and 100?
+14. What does `"apple" < "banana"` return? What about `"Zebra" < "apple"`?
+
+## Logical
+
+15. Make `login_success` from `username_correct and password_correct` and test all four combinations.
+16. Check eligibility: attendance at least 75 **and** marks at least 40. Test the boundaries.
+17. Allow access if the user is an admin **or** a manager.
+18. Use `not` to check that an account is not blocked.
+19. Predict: `True or False and False`. Then check with parentheses.
+20. What does `"" or "Guest"` return? What does `"Kalid" and "Admin"` return?
+21. Show short-circuit evaluation with a function that prints when it is called.
+22. Rewrite `if account_active == True:` in the Pythonic way.
+
+## Membership
+
+23. Check whether an item is in a shopping list and not in it.
+24. Check if a letter is in a word.
+25. Check if a username is already taken in a list of usernames.
+26. What does `"th" in "Python"` return? What does `3 in {1: "a", 3: "b"}` check?
+27. Check membership in a list and in a set. Which is faster for 100,000 items?
+28. Search a product name in a list of products, ignoring case.
+
+## Identity
+
+29. Create two equal lists and print `==` and `is`. Explain.
+30. Make a third name for the first list and print `is`.
+31. Use `is not` on two different objects.
+32. Test `a = 256; b = 256; a is b` and `a = 257; b = 257; a is b`. Why is this unreliable?
+33. Write `if value is None:` and explain why `is` is correct here.
+
+## Assignment
+
+34. Use `+=` to add 5000 to a salary.
+35. Write a counter that starts at 0 and increases three times.
+36. Use `-=`, `*=`, `/=`, `//=`, `%=` and `**=` on a number and print each step.
+37. Assign `name`, `age` and `city` in one statement.
+38. What is the difference between `a += [3]` for a list and `a += 3` for an int when another name refers to the same object?
+
+## Challenge
+
+39. Write a login check with three rules (username, password, account active) and print which rule failed.
+40. Write a shopping discount: 10% if the total is over 1000 **and** the customer is a member, 5% if only one of them is true, otherwise 0.
+41. Explain in a comment the precedence of `not`, `and`, `or`.

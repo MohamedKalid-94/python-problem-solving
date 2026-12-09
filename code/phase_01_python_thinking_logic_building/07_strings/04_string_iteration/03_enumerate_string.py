@@ -1,8 +1,6 @@
 """
 Topic: enumerate()
-
-Problem:
-Display index and character.
+Problem:Display index and character.
 """
 
 text = "Python"

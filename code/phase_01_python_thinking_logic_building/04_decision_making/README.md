@@ -1,421 +1,69 @@
-# Phase 1 - Step 4: Decision Making
+# Topic 04 - Decision Making
 
 ## Overview
 
-Decision making is one of the most important concepts in programming. It allows a program to choose different actions based on conditions.
+Decision making lets a program choose what to do. This topic covers `if`, `if / else`, `if / elif / else`, nested `if`, combined conditions, guard clauses and common decision patterns (range checking, category selection, validation, a decision tree). Each script is a small real-world case such as login, voting, grades, tickets, bank withdrawal, admission and promotion.
 
-In Python, decision making is performed using conditional statements such as:
+## What You Will Learn
 
-- `if`
-- `if else`
-- `if elif else`
-- Nested `if`
+- Simple `if` statements and indentation
+- `if / else` for two outcomes
+- `if / elif / else` for several outcomes (and why the order matters)
+- Nested `if` and when to combine conditions with `and` / `or` instead
+- Multiple conditions for eligibility and approval rules
+- Guard clauses: reject invalid input first
+- Patterns: range checking, category selection, validation, decision tree
 
-As programs become more complex, we also use:
-
-- Multiple conditions
-- Guard clauses
-- Decision-making patterns
-
-These concepts are used in almost every real-world application, from login systems to banking software.
-
----
-
-# Learning Objectives
-
-After completing this module, you will be able to:
-
-- Understand Boolean conditions
-- Write simple `if` statements
-- Use `if else` for two-way decisions
-- Use `if elif else` for multiple choices
-- Write nested `if` statements
-- Combine conditions using logical operators
-- Validate user input
-- Apply common decision-making patterns
-- Solve beginner-level programming problems
-
----
-
-# Prerequisites
-
-Before starting this module, you should know:
-
-- Variables
-- Data Types
-- Input and Output
-- Expressions
-- Operators
-
-Previous Module:
-
-```
-Phase 1 – Step 3
-Expressions & Operators
-```
-
----
-
-# Learning Flow
-
-```
-Simple if
-      ↓
-if else
-      ↓
-if elif else
-      ↓
-Nested if
-      ↓
-Multiple Conditions
-      ↓
-Guard Clauses
-      ↓
-Decision Patterns
-      ↓
-Problem Solving
-```
-
----
-
-# Repository Structure
+## Folder Structure
 
 ```
 04_decision_making/
-
-│
+├── 01_simple_if/               (4 scripts)
+├── 02_if_else/                 (4)
+├── 03_if_elif_else/            (4)
+├── 04_nested_if/               (4)
+├── 05_multiple_conditions/     (4)
+├── 06_guard_clauses/           (4)
+├── 07_decision_patterns/       (4)
 ├── README.md
 ├── notes.md
 ├── practice.md
-├── interview_questions.md
-│
-├── 01_simple_if/
-│   ├── 01_check_positive_number.py
-│   ├── 02_check_even_number.py
-│   ├── 03_check_login_status.py
-│   └── 04_check_temperature.py
-│
-├── 02_if_else/
-│   ├── 01_even_or_odd.py
-│   ├── 02_pass_or_fail.py
-│   ├── 03_age_eligibility.py
-│   └── 04_discount_available.py
-│
-├── 03_if_elif_else/
-│   ├── 01_grade_calculation.py
-│   ├── 02_ticket_category.py
-│   ├── 03_salary_bonus.py
-│   └── 04_weather_category.py
-│
-├── 04_nested_if/
-│   ├── 01_login_with_role.py
-│   ├── 02_bank_withdrawal.py
-│   ├── 03_student_admission.py
-│   └── 04_employee_promotion.py
-│
-├── 05_multiple_conditions/
-│   ├── 01_voting_eligibility.py
-│   ├── 02_job_application_check.py
-│   ├── 03_credit_card_approval.py
-│   └── 04_exam_eligibility.py
-│
-├── 06_guard_clauses/
-│   ├── 01_validate_age.py
-│   ├── 02_validate_username.py
-│   ├── 03_validate_payment.py
-│   └── 04_validate_file.py
-│
-└── 07_decision_patterns/
-    ├── 01_range_checking.py
-    ├── 02_category_selection.py
-    ├── 03_validation_pattern.py
-    └── 04_decision_tree.py
+└── interview_questions.md
 ```
 
----
-
-# Topics Covered
-
-## 1. Simple if
-
-Executes code only when a condition is True.
-
-Examples:
-
-- Positive number
-- Even number
-- Login status
-- Temperature check
-
----
-
-## 2. if else
-
-Chooses between two possible outcomes.
-
-Examples:
-
-- Pass or Fail
-- Even or Odd
-- Voting eligibility
-- Discount availability
-
----
-
-## 3. if elif else
-
-Handles multiple possible choices.
-
-Examples:
-
-- Grade calculation
-- Ticket category
-- Salary bonus
-- Weather classification
-
----
-
-## 4. Nested if
-
-Places one `if` statement inside another.
-
-Examples:
-
-- Login with role
-- Bank withdrawal
-- Student admission
-- Employee promotion
-
----
-
-## 5. Multiple Conditions
-
-Combines multiple conditions using:
-
-- `and`
-- `or`
-- `not`
-
-Examples:
-
-- Voting eligibility
-- Job application
-- Credit card approval
-- Exam eligibility
-
----
-
-## 6. Guard Clauses
-
-Handles invalid cases first to keep code simple.
-
-Examples:
-
-- Age validation
-- Username validation
-- Payment validation
-- File validation
-
-Benefits:
-
-- Better readability
-- Less nesting
-- Easier maintenance
-
----
-
-## 7. Decision Patterns
-
-Common programming patterns for solving real-world problems.
-
-Patterns:
-
-- Validation
-- Range Checking
-- Category Selection
-- Decision Tree
-
----
-
-# Skills Developed
-
-After completing this module, you will be able to:
-
-- Write conditional statements confidently
-- Build decision-making logic
-- Validate user input
-- Handle multiple scenarios
-- Reduce unnecessary nesting
-- Combine multiple conditions
-- Apply common logic patterns
-- Solve beginner programming problems
-
----
-
-# Real-World Applications
-
-## Banking
-
-- ATM withdrawal
-- Loan approval
-- Account verification
-
----
-
-## Education
-
-- Student admission
-- Grade calculation
-- Exam eligibility
-
----
-
-## E-Commerce
-
-- Discount calculation
-- Order validation
-- Customer categories
-
----
-
-## Authentication
-
-- Login systems
-- Role-based access
-- Permission checking
-
----
-
-## Human Resources
-
-- Job eligibility
-- Promotion decisions
-- Performance evaluation
-
----
-
-# How to Run
-
-Run any Python file individually.
-
-Example:
-
-```bash
-python 01_simple_if/01_check_positive_number.py
-```
-
----
-
-# Learning Checklist
-
-## Simple if
-
-- [ ] Positive number
-- [ ] Even number
-- [ ] Login status
-- [ ] Temperature check
-
-## if else
-
-- [ ] Even or Odd
-- [ ] Pass or Fail
-- [ ] Age eligibility
-- [ ] Discount availability
-
-## if elif else
-
-- [ ] Grade calculation
-- [ ] Ticket category
-- [ ] Salary bonus
-- [ ] Weather category
-
-## Nested if
-
-- [ ] Login with role
-- [ ] Bank withdrawal
-- [ ] Student admission
-- [ ] Employee promotion
-
-## Multiple Conditions
-
-- [ ] Voting eligibility
-- [ ] Job application
-- [ ] Credit card approval
-- [ ] Exam eligibility
-
-## Guard Clauses
-
-- [ ] Validate age
-- [ ] Validate username
-- [ ] Validate payment
-- [ ] Validate file
-
-## Decision Patterns
-
-- [ ] Range checking
-- [ ] Category selection
-- [ ] Validation
-- [ ] Decision tree
-
----
-
-# Interview Preparation
-
-Important concepts to revise:
-
-- What is decision making?
-- Difference between `if`, `if else`, and `if elif else`
-- When should nested `if` be used?
-- Difference between nested `if` and multiple conditions
-- What are guard clauses?
-- What is range checking?
-- What is a decision tree?
-- Difference between `and`, `or`, and `not`
-- Common validation techniques
-- Best practices for writing conditional statements
-
----
-
-# Module Summary
-
-This module introduced the core concepts of decision making in Python.
-
-You learned how to:
-
-- Execute code based on conditions
-- Choose between multiple outcomes
-- Build nested decisions
-- Validate inputs
-- Combine logical conditions
-- Apply real-world decision-making patterns
-
-These concepts form the foundation for solving programming problems and are widely used in software development.
-
----
-
-# Next Module
+## What Each Subfolder Shows
+
+| Subfolder | Scripts and results |
+|---|---|
+| 01 Simple if | positive number (`Number is positive`), even number, login status (`Welcome User`), temperature (`High temperature warning`) |
+| 02 If / else | even or odd (`Number is odd`), pass or fail (`Student Failed`), age eligibility (`Not eligible for voting`), discount (`Discount available`) |
+| 03 If / elif / else | grade calculation (`Grade B`), ticket category (`Adult Ticket`), salary bonus (`Medium Bonus`), weather (`Cold Weather`) |
+| 04 Nested if | login with role (`Login successful - Manager Access`), bank withdrawal (`Withdrawal Successful`), student admission (`Admission Approved`), promotion (`Promotion Approved`) |
+| 05 Multiple conditions | voting (`Eligible for voting`), job application (`Eligible for interview`), credit card (`Credit Card Approved`), exam (`Allowed for Exam`) |
+| 06 Guard clauses | validate age (`Access denied: Age must be 18 or above`), username (`Username accepted`), payment (`Payment successful`), file (`File uploaded successfully`) |
+| 07 Decision patterns | range checking (`Very Good`), category selection (`Gold Customer`), validation (`Registration successful`), decision tree (`Promotion Recommended`) |
+
+## How to Run
 
 ```
-Phase 1 – Step 5
-
-Loops & Iteration
+cd code/phase_01_python_thinking_logic_building/04_decision_making/03_if_elif_else
+python 01_grade_calculation.py
 ```
 
-Topics:
+## Things to Know About These Files
 
-- for loop
-- while loop
-- nested loops
-- break
-- continue
-- pass
-- loop patterns
-- iteration techniques
+- **Every value is hardcoded, so each file runs exactly one branch.** To see the other branches, change the values (age, marks, balance) and run again.
+- **The "guard clause" files are `if / elif / else` chains.** True guard clauses use an early `return` inside a **function**. As scripts, they check the invalid cases first and put the success message in the final `else`. Wrap them in a function to practice the real pattern.
+- **Some conditions compare a boolean with `False`** (`payment_completed == False`). Write `if not payment_completed:`.
+- **Order matters in `elif` chains.** The first true condition wins, so check the most specific or highest range first.
+- **Boundaries** (`>`, `>=`) decide edge cases such as age exactly 18 or marks exactly 50. Test the boundary values.
+- **Nested `if` can often be flattened** with `and` or with guard clauses to avoid deep indentation.
+- **Plain text passwords in code** (login examples) are for learning only. Real programs compare hashes.
+- Check whether blank and whitespace-only usernames are rejected in the username validation.
 
----
+## Skills After This Topic
 
-# Author
-
-**Mohamed Kalid**
-
-**Python Problem Solving Journey**
+- Write clear `if / elif / else` logic
+- Choose between nested conditions, combined conditions and guard clauses
+- Test the boundaries and every branch
+- Turn a business rule into code

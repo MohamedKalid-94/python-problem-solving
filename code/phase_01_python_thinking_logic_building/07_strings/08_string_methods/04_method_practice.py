@@ -1,8 +1,6 @@
 """
 Topic: String Methods Practice
-
-Problem:
-Apply multiple string methods.
+Problem:Apply multiple string methods.
 """
 
 text = "  python programming  "

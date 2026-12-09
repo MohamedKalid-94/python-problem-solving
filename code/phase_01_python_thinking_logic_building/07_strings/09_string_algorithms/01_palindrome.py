@@ -1,8 +1,6 @@
 """
 Topic: Palindrome
-
-Problem:
-Check whether a string is a palindrome.
+Problem:Check whether a string is a palindrome.
 """
 
 text = input("Enter a word: ")

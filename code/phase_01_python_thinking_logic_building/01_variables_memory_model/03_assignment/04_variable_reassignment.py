@@ -1,31 +1,14 @@
 """
 Topic: Assignment
-
-Concept:
-Variables can be reassigned with new values.
-
-Real-World Example:
-Updating an employee's salary.
+Concept:Variables can be reassigned with new values.
+Real-World Example:Updating an employee's salary.
 """
 
 salary = 50000
-
-print("Initial Salary")
-print("--------------")
-print(salary)
+print("Initial Salary:",salary)
 
 salary = 55000
-
-print()
-
-print("Updated Salary")
-print("--------------")
-print(salary)
+print("Updated Salary:",salary)
 
 salary = 60000
-
-print()
-
-print("Final Salary")
-print("------------")
-print(salary)
+print("Final Salary:",salary)

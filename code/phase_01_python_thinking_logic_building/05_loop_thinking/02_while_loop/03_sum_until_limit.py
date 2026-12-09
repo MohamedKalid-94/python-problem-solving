@@ -1,8 +1,6 @@
 """
 Topic: while Loop
-
-Problem:
-Find the sum of numbers from 1 to 10.
+Problem:Find the sum of numbers from 1 to 10.
 """
 
 number = 1

@@ -1,617 +1,84 @@
-# Phase 1 - Step 6: Functions Practice
+# Practice - Functions
 
-## Overview
+Write functions that **return** results where possible, and test them with at least three inputs.
 
-This practice file helps you strengthen your understanding of Python functions through hands-on exercises. Complete the problems without looking at the solutions whenever possible.
+## Basics
 
-Topics Covered:
+1. Write `greet()` and call it three times.
+2. Write `welcome()` and `goodbye()` and call them in order.
+3. Write `greet(name)` that prints "Hello <name>".
+4. What happens if you call a function before you define it?
+5. What happens if you forget the `()` when calling?
 
-- Function Basics
-- Parameters
-- Arguments
-- Return Values
-- Default Arguments
-- Keyword Arguments
-- Positional Arguments
-- Variable Arguments (`*args`, `**kwargs`)
-- Scope (Local, Global, nonlocal)
-- Lambda Functions
-- Recursion
-- Function Design Patterns
+## Parameters and Arguments
 
----
-
-# Level 1 - Function Basics
-
-## 1. Welcome Function
-
-Create a function that prints:
-
-```
-Welcome to Python Programming
-```
-
----
-
-## 2. Greeting Function
-
-Create a function that displays:
-
-```
-Hello, Student!
-```
-
-Call it three times.
-
----
-
-## 3. Multiple Functions
-
-Create two functions:
-
-- welcome()
-- goodbye()
-
-Call both functions.
-
----
-
-## 4. Function with User Input
-
-Ask the user for their name and display:
-
-```
-Hello <name>
-```
-
----
-
-## 5. Favorite Language
-
-Create a function that prints your favorite programming language.
-
----
-
-# Level 2 - Parameters & Arguments
-
-## 6. Single Parameter
-
-Create a function that accepts a student's name.
-
-Example:
-
-```
-Student: Rahul
-```
-
----
-
-## 7. Two Parameters
-
-Create a function that accepts:
-
-- Name
-- Age
-
-Display both values.
-
----
-
-## 8. Three Parameters
-
-Accept:
-
-- Name
-- City
-- Country
-
-Display all information.
-
----
-
-## 9. Rectangle Area
-
-Create a function that accepts:
-
-- Length
-- Width
-
-Display the area.
-
----
-
-## 10. Employee Details
-
-Accept:
-
-- Employee Name
-- Salary
-
-Display both values.
-
----
-
-# Level 3 - Return Values
-
-## 11. Return a Number
-
-Return the value:
-
-```
-100
-```
-
----
-
-## 12. Return a String
-
-Return:
-
-```
-Python
-```
-
----
-
-## 13. Add Two Numbers
-
-Return the sum of two numbers.
-
----
-
-## 14. Largest Number
-
-Return the larger of two numbers.
-
----
-
-## 15. Return Multiple Values
-
-Return:
-
-- Name
-- Age
-- City
-
----
-
-# Level 4 - Default, Keyword & Positional Arguments
-
-## 16. Default Greeting
-
-Create a function with:
-
-```
-Guest
-```
-
-as the default name.
-
----
-
-## 17. Default Salary
-
-Employee salary should default to:
-
-```
-25000
-```
-
----
-
-## 18. Keyword Arguments
-
-Call a function using keyword arguments only.
-
----
-
-## 19. Positional Arguments
-
-Call a function using positional arguments only.
-
----
-
-## 20. Mixed Arguments
-
-Use both positional and keyword arguments together.
-
----
-
-# Level 5 - Variable Arguments
-
-## 21. Sum Using *args
-
-Accept unlimited numbers.
-
-Return their total.
-
----
-
-## 22. Average Marks
-
-Accept any number of marks.
-
-Return the average.
-
----
-
-## 23. Student Information
-
-Accept unlimited keyword arguments.
-
-Example:
-
-```
-Name
-Age
-City
-Department
-```
-
-Display all values.
-
----
-
-## 24. Product Details
-
-Accept unlimited product information using **kwargs.
-
----
-
-## 25. Combine *args and **kwargs
-
-Display:
-
-- Numbers
-- Student Details
-
-in a single function.
-
----
-
-# Level 6 - Scope
-
-## 26. Local Variable
-
-Create a local variable inside a function.
-
-Print it.
-
----
-
-## 27. Global Variable
-
-Create a global variable.
-
-Access it inside a function.
-
----
-
-## 28. Modify Global Variable
-
-Use the `global` keyword to modify a variable.
-
----
-
-## 29. Local vs Global
-
-Create variables with the same name inside and outside a function.
-
-Observe the output.
-
----
-
-## 30. Scope Practice
-
-Create three functions using different variables.
-
----
-
-# Level 7 - Nonlocal Scope
-
-## 31. Nested Function
-
-Create a function inside another function.
-
----
-
-## 32. nonlocal Keyword
-
-Modify a variable in the enclosing function.
-
----
-
-## 33. Counter Program
-
-Increase a counter using `nonlocal`.
-
----
-
-## 34. Scope Comparison
-
-Compare:
-
-- Local
-- Enclosing
-- Global
-
----
-
-## 35. Greeting System
-
-Use nested functions to display greetings.
-
----
-
-# Level 8 - Lambda Functions
-
-## 36. Square Number
-
-Create a lambda function that returns the square.
-
----
-
-## 37. Multiply Numbers
-
-Create a lambda function that multiplies two numbers.
-
----
-
-## 38. Largest Number
-
-Return the larger of two numbers using lambda.
-
----
-
-## 39. Sort Students
-
-Sort students by age using lambda.
-
----
-
-## 40. Sort Products
-
-Sort products by price.
-
----
-
-# Level 9 - Recursion
-
-## 41. Print Numbers
-
-Print numbers from 1 to 10 using recursion.
-
----
-
-## 42. Countdown
-
-Print numbers from 10 to 1.
-
----
-
-## 43. Factorial
-
-Find the factorial of a number.
-
----
-
-## 44. Sum of Numbers
-
-Find the sum from 1 to N using recursion.
-
----
-
-## 45. Fibonacci (Basic)
-
-Print the first 10 Fibonacci numbers using recursion.
-
----
-
-# Level 10 - Function Design Patterns
-
-## 46. Validation Function
-
-Return True if age is 18 or above.
-
----
-
-## 47. Search Function
-
-Search for a product in a list.
-
-Return:
-
-```
-Found
-```
-
-or
-
-```
-Not Found
-```
-
----
-
-## 48. Conversion Function
-
-Convert:
-
-- Celsius → Fahrenheit
-
----
-
-## 49. Calculation Function
-
-Calculate total and average marks.
-
----
-
-## 50. Menu Function
-
-Create a reusable menu function.
-
-Example:
-
-```
-1. Add
-2. Delete
-3. Update
-4. Exit
-```
-
----
-
-# Challenge Exercises
-
-## Challenge 1
-
-Create a calculator using functions.
-
-Operations:
-
-- Addition
-- Subtraction
-- Multiplication
-- Division
-
----
-
-## Challenge 2
-
-Create a Student Management System.
-
-Functions:
-
-- Add Student
-- View Students
-- Search Student
-- Delete Student
-
----
-
-## Challenge 3
-
-Create a Banking System.
-
-Functions:
-
-- Deposit
-- Withdraw
-- Check Balance
-
----
-
-## Challenge 4
-
-Create a Temperature Converter.
-
-Functions:
-
-- Celsius → Fahrenheit
-- Fahrenheit → Celsius
-
----
-
-## Challenge 5
-
-Build a Library Management System.
-
-Functions:
-
-- Add Book
-- Search Book
-- Remove Book
-- Display Books
-
----
-
-# Self-Assessment Checklist
-
-## Function Basics
-
-- [ ] Define functions
-- [ ] Call functions
-- [ ] Use multiple functions
-
----
-
-## Parameters & Arguments
-
-- [ ] Single parameter
-- [ ] Multiple parameters
-- [ ] Positional arguments
-- [ ] Keyword arguments
-
----
+6. Write `student(name, age)` and call it with positional arguments.
+7. Write `add(a, b)` that prints the sum, then change it to **return** the sum.
+8. Call a function with too few arguments. Write the error.
+9. In `def greet(name)`, which one is the parameter and which is the argument in `greet("Kalid")`?
 
 ## Return Values
 
-- [ ] Return values
-- [ ] Return multiple values
+10. Write `square(n)` that returns the square.
+11. Write `get_student()` that returns a name and an age, and unpack it.
+12. Write `min_max(numbers)` that returns the smallest and the largest.
+13. What does a function return when it has no `return`? Print it.
+14. Write `is_even(n)` that returns `True` or `False` in one line.
+15. Write `total_marks(m1, m2, m3)` and `average_marks(m1, m2, m3)`.
 
----
+## Default and Keyword Arguments
 
-## Default Arguments
+16. Write `greet(name="Guest")` and call it with and without an argument.
+17. Call `student(name, age, city)` with keyword arguments in a different order.
+18. Mix positional and keyword arguments. Why is `student(age=25, "Kalid")` an error?
+19. Write `power(base, exponent=2)`.
+20. Write `def add_item(item, items=[])` and show the problem. Fix it with `None`.
 
-- [ ] Use default arguments
-- [ ] Mix positional and keyword arguments
+## *args and **kwargs
 
----
-
-## Variable Arguments
-
-- [ ] *args
-- [ ] **kwargs
-
----
+21. Write `total(*numbers)` that returns the sum. Test with no arguments.
+22. Write `average(*numbers)` and handle no arguments.
+23. Write `profile(**details)` that prints every key and value.
+24. Make `profile` safe when `"name"` is missing.
+25. Call `total(*[1, 2, 3])` and `profile(**{"name": "A"})`. What do the stars do?
 
 ## Scope
 
-- [ ] Local variables
-- [ ] Global variables
-- [ ] global keyword
-- [ ] nonlocal keyword
-
----
+26. Write a function that creates a local variable. Try to print it outside. What happens?
+27. Read a global variable inside a function.
+28. Change a global variable with `global`. Then rewrite it with a parameter and `return`.
+29. Create a local `name` with the same name as a global. Which is printed inside and outside?
+30. Write `outer()` and `inner()` and change the outer variable with `nonlocal`.
+31. Write `make_counter()` that returns a function that adds 1 each time it is called.
 
 ## Lambda
 
-- [ ] Basic lambda
-- [ ] Lambda with multiple parameters
-- [ ] Sorting using lambda
-
----
+32. Write `square` and `add` as lambdas, then as normal functions. Which is clearer?
+33. Sort a list of `(name, age)` tuples by age with `key=lambda`.
+34. Sort a list of words by length with a lambda.
+35. Use `map` with a lambda to double every number.
+36. Use `filter` with a lambda to keep the even numbers.
 
 ## Recursion
 
-- [ ] Base case
-- [ ] Recursive case
-- [ ] Factorial
-- [ ] Countdown
-
----
+37. Print the numbers from 1 to 5 recursively.
+38. Write `factorial(n)` recursively. What happens with `factorial(0)` and `factorial(-1)`? Fix it.
+39. Write `countdown(n)` recursively.
+40. Write `sum_digits(n)` recursively.
+41. Write `power(base, exponent)` recursively.
+42. Write `fibonacci(n)` recursively. Why is it slow for `n = 35`?
+43. What error do you get for `countdown(5000)`? Why?
 
 ## Function Patterns
 
-- [ ] Validation
-- [ ] Searching
-- [ ] Calculation
-- [ ] Conversion
-- [ ] Menu
+44. Write `is_valid_age(age)` that returns `age >= 18`.
+45. Write `search(numbers, target)` that returns the index or `-1`.
+46. Write `fahrenheit_to_celsius(f)`.
+47. Write `show_menu()` and a second function `get_choice()` that returns the user's choice.
+48. Write `is_palindrome(text)`.
 
----
+## Challenge
 
-# Practice Goal
-
-After completing these exercises, you should be able to:
-
-- Write reusable functions
-- Pass and return data effectively
-- Use different types of arguments
-- Work with variable-length arguments
-- Understand Python variable scope
-- Create nested and recursive functions
-- Use lambda expressions for simple operations
-- Build reusable functions for real-world applications
-- Design clean, modular, and maintainable Python programs
+49. Write a calculator with one function per operation and a menu loop.
+50. Add `assert` checks for three of your functions.
+51. Explain in a comment the difference between `print` and `return`, and between `global` and `nonlocal`.

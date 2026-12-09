@@ -1,8 +1,6 @@
 """
 Topic: Escape Characters
-
-Problem:
-Use common escape characters.
+Problem:Use common escape characters.
 """
 
 print("Hello\nPython")

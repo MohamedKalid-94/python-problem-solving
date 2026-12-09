@@ -1,8 +1,6 @@
 """
 Topic: String Check Methods
-
-Problem:
-Check different string properties.
+Problem:Check different string properties.
 """
 
 text1 = "Python"

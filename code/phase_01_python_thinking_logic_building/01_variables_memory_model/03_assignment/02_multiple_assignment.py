@@ -1,18 +1,10 @@
 """
 Topic: Assignment
-
-Concept:
-Assign multiple values in a single statement.
-
-Real-World Example:
-Store employee information.
+Concept:Assign multiple values in a single statement.
+Real-World Example:Store employee information.
 """
 
-employee_name, employee_age, employee_department = (
-    "Kalid",
-    28,
-    "Artificial Intelligence"
-)
+employee_name, employee_age, employee_department = ("Kalid",28,"AI")
 
 print("Employee Details")
 print("----------------")

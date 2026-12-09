@@ -1,8 +1,6 @@
 """
 Topic: count()
-
-Problem:
-Count occurrences of a character.
+Problem:Count occurrences of a character.
 """
 
 text = "Programming"

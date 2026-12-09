@@ -1,8 +1,6 @@
 """
 Topic: Positive Indexing
-
-Problem:
-Access characters using positive indexes.
+Problem:Access characters using positive indexes.
 """
 
 text = "Python"
