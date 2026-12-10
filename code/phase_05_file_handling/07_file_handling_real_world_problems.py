@@ -53,6 +53,8 @@ ERROR File Processing Failed
     log_count = Counter()
     with open(log_file,"r") as file:
         for line in file:
+            if not line.strip():
+                continue
             level = line.split()[0]
             log_count[level] += 1
     print(dict(log_count))

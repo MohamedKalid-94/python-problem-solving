@@ -1,442 +1,142 @@
 # Python Problem Solving 🚀
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
+![CI](https://github.com/MohamedKalid-94/python-problem-solving/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![Status](https://img.shields.io/badge/Status-Learning%20Portfolio-orange)
 
-A structured Python learning repository covering **Python fundamentals, programming logic, problem-solving skills, and interview preparation**.
+A structured Python repository that takes you from **programming fundamentals to interview-level problem solving**. Every phase has runnable examples, notes, practice problems and interview questions.
 
-This repository is designed to build a strong foundation for becoming a **Python Developer / AI Engineer** by practicing concepts through hands-on coding examples.
-
----
-
-# About This Repository
-
-This repository contains step-by-step Python implementations from beginner to intermediate level.
-
-Each topic includes:
-
-- Python programs
-- Notes
-- Practice problems
-- Interview questions
-- Real-world examples
-- Coding patterns
-
-The goal is to learn Python by **writing code, solving problems, and building programming confidence**.
+The goal is to learn Python by **writing code, solving problems and building confidence**, on the way to becoming a Python Developer / AI Engineer.
 
 ---
 
-# Learning Roadmap
+## Learning Roadmap
 
-```
-Phase 1: Python Fundamentals
-│
-├── Step 1: Variables & Data Types
-│
-├── Step 2: Input, Output & Type Conversion
-│
-├── Step 3: Conditional Statements
-│
-├── Step 4: Loops
-│
-├── Step 5: Functions
-│
-├── Step 6: Strings
-│
-├── Step 7: Collections
-│
-└── Step 8: Advanced Collections
-```
+| Phase | Folder | What you learn |
+|---|---|---|
+| 1 | `phase_01_python_thinking_logic_building` | variables and memory model, input → process → output, operators, decisions, loops, functions, strings, collections |
+| 2 | `phase_02_core_programming_logic_patterns` | 15 basic patterns: counter, accumulator, max / min, search, filter, transform, frequency map, grouping, two pointers, sliding window, prefix sum, hash map, nested loops, state tracking, simulation |
+| 3 | `phase_03_data_structures_python_builtins` | lists, tuples, dictionaries, sets, `collections` (`Counter`, `defaultdict`, `deque`, `namedtuple`) |
+| 4 | `phase_04_comprehensions` | list, dictionary, set, nested and conditional comprehensions |
+| 5 | `phase_05_file_handling` | text files, append, CSV, JSON, context managers, `pathlib` |
+| 6 | `phase_06_exception_handling` | `try / except / else / finally`, `raise`, custom exceptions, logging |
+| 7 | `phase_07_modules_packages` | imports, custom modules, packages, `__main__`, pip, venv, `requirements.txt` |
+| 8 | `phase_08_object_oriented_programming` | classes, inheritance, polymorphism, encapsulation, abstraction, magic methods, dataclasses |
+| 9 | `phase_09_iterators_generators` | iterator protocol, `yield`, generator expressions, lazy evaluation |
+| 10 | `phase_10_functional_programming` | `map`, `filter`, `reduce`, `zip`, `enumerate`, `any`, `all`, `sorted`, higher-order functions |
+| 11 | `phase_11_python_internals` | memory model, references, copy, mutability, hashing, identity, namespaces |
+| 12 | `phase_12_problem_solving_patterns` | 21 problem-solving patterns as functions with checks (two pointers, sliding window, binary search, stack, recursion, greedy, dynamic programming, graphs, trees) |
+| 13 | `phase_13_writing_clean_python` | naming, PEP 8, docstrings, type hints, logging, assertions, refactoring |
+| 14 | `phase_14_real_world_python` | 10 console projects (calculator, expense tracker, student system, banking, inventory, library, file organizer, password manager, employee system, contact book) |
+| 15 | `phase_15_interview_level_python` | strings, lists, dictionaries, sets, matrices, searching, sorting, recursion, files, OOP, coding patterns |
 
 ---
 
-# Repository Structure
+## Repository Structure
 
 ```
 python-problem-solving/
-
-│
-├── 01_variables/
-│
-├── 02_input_output/
-│
-├── 03_conditionals/
-│
-├── 04_loops/
-│
-├── 05_functions/
-│
-├── 06_strings/
-│
-├── 07_collections/
-│
-├── 08_collections_advanced/
-│
+├── code/
+│   ├── phase_01_python_thinking_logic_building/
+│   ├── phase_02_core_programming_logic_patterns/
+│   ├── ...
+│   └── phase_15_interview_level_python/
+├── scripts/
+│   └── run_examples.py
+├── .github/workflows/ci.yml
 ├── README.md
-├── notes.md
-├── practice.md
-├── interview_questions.md
 ├── requirements.txt
+├── requirements-dev.txt
 ├── LICENSE
 └── .gitignore
 ```
 
----
+Each phase folder contains the example scripts and four study files:
 
-# Topics Covered
-
-## 1. Variables & Data Types
-
-Learn:
-
-- Variables
-- Memory concepts
-- Data types
-- Type conversion
-- Object identity
-- Garbage collection basics
-
-Examples:
-
-```python
-name = "Python"
-
-age = 30
-```
+| File | Purpose |
+|---|---|
+| `README.md` | overview, folder structure, expected results, things to know |
+| `notes.md` | concise explanations with code |
+| `practice.md` | exercises to solve yourself |
+| `interview_qanda.md` | interview questions with answers |
 
 ---
 
-# 2. Input and Output
+## How to Study
 
-Learn:
-
-- User input
-- Printing output
-- Formatting output
-- Type conversion
-
-Example:
-
-```python
-name = input("Enter name: ")
-
-print(name)
-```
+1. Read the phase `README.md`.
+2. Run the example scripts and **predict the output first**.
+3. Read `notes.md`.
+4. Solve `practice.md` without looking at the solutions.
+5. Answer the interview questions out loud.
+6. Move to the next phase.
 
 ---
 
-# 3. Conditional Statements
-
-Learn:
-
-- if statement
-- if-else
-- elif
-- Nested conditions
-- Multiple conditions
-- Logical operators
-
-Example:
-
-```python
-if age >= 18:
-    print("Eligible")
-else:
-    print("Not Eligible")
-```
-
----
-
-# 4. Loops
-
-Learn:
-
-- for loop
-- while loop
-- Nested loops
-- break
-- continue
-- pass
-- loop else
-- Infinite loops
-- Sentinel loops
-- Pattern programs
-
-Examples:
-
-- Number patterns
-- Star patterns
-- Searching logic
-- Simulation programs
-
----
-
-# 5. Functions
-
-Learn:
-
-- Function creation
-- Parameters
-- Arguments
-- Return values
-- Default arguments
-- Keyword arguments
-- Positional arguments
-- Variable arguments
-- Lambda functions
-- Scope
-- Global variables
-- Local variables
-- Nonlocal scope
-- Recursion
-
-Example:
-
-```python
-def add(a,b):
-    return a+b
-```
-
----
-
-# 6. Strings
-
-Learn:
-
-- String creation
-- Indexing
-- Slicing
-- Iteration
-- Searching
-- Replacing
-- Formatting
-- Splitting
-- Joining
-- String methods
-- String algorithms
-
-Practice problems:
-
-- Palindrome
-- Anagram
-- Character frequency
-- Word reversal
-- String compression
-
----
-
-# 7. Collections
-
-Learn Python's built-in collections:
-
-## Lists
-
-- Creating lists
-- Indexing
-- Slicing
-- Updating
-- Searching
-- Sorting
-- Copying
-
-## Tuples
-
-- Immutable collections
-- Tuple unpacking
-- Tuple methods
-
-## Sets
-
-- Unique values
-- Set operations
-- Union
-- Intersection
-- Difference
-
-## Dictionaries
-
-- Key-value pairs
-- Accessing values
-- Updating data
-- Dictionary methods
-
----
-
-# 8. Advanced Collections
-
-Learn:
-
-- Nested lists
-- List of dictionaries
-- Dictionary of lists
-- Nested dictionaries
-- Collection algorithms
-
-Real-world patterns:
-
-- Frequency counter
-- Duplicate removal
-- Student record system
-- Inventory management
-- Contact book
-
----
-
-# Project Features
-
-This repository includes:
-
-✅ Beginner-friendly examples  
-✅ Clean folder structure  
-✅ Real-world programming patterns  
-✅ Interview preparation material  
-✅ Practice exercises  
-✅ GitHub-ready structure  
-✅ CI/CD workflow  
-
----
-
-# How to Run
-
-## Clone Repository
+## How to Run
 
 ```bash
 git clone https://github.com/MohamedKalid-94/python-problem-solving.git
-```
-
----
-
-## Create Virtual Environment
-
-```bash
+cd python-problem-solving
 python -m venv venv
 ```
 
-Activate:
-
-Windows:
+Activate the environment:
 
 ```bash
-venv\Scripts\activate
+venv\Scripts\activate          # Windows
+source venv/bin/activate       # Linux / Mac
 ```
 
-Linux/Mac:
+Run one example (from its own folder, because some use local imports):
 
 ```bash
-source venv/bin/activate
+cd code/phase_12_problem_solving_patterns/02_optimization_patterns
+python 10_sliding_window_complete.py
 ```
+
+Run **all** examples (the same check that CI uses):
+
+```bash
+pip install -r requirements-dev.txt
+python scripts/run_examples.py
+```
+
+The examples use only the Python standard library (Python 3.10 or newer). Scripts that wait for keyboard input are skipped by the runner.
 
 ---
 
-## Install Dependencies
+## Continuous Integration
 
-```bash
-pip install -r requirements.txt
-```
+On every push and pull request, GitHub Actions:
 
----
-
-## Run Python Programs
-
-Example:
-
-```bash
-python 05_functions/01_function_basics/01_define_function.py
-```
+1. checks the syntax of all Python files,
+2. runs every example script (skipping interactive ones),
+3. runs `pytest` when tests exist.
 
 ---
 
-# Development Tools
-
-Used tools:
+## Tools
 
 | Tool | Purpose |
-|-|-|
-| Python | Programming language |
-| VS Code | Code editor |
-| Git | Version control |
-| GitHub | Repository hosting |
-| GitHub Actions | CI/CD |
-| pytest | Testing |
+|---|---|
+| Python 3.12 | language |
+| VS Code | editor |
+| Git and GitHub | version control and hosting |
+| GitHub Actions | CI |
+| pytest | testing |
+| ruff | linting and formatting |
 
 ---
 
-# Interview Preparation
-
-This repository prepares for questions related to:
-
-- Python fundamentals
-- Data types
-- Memory management
-- Control flow
-- Functions
-- String manipulation
-- Collections
-- Problem-solving patterns
-
----
-
-# Future Roadmap
-
-Upcoming phases:
-
-## Phase 2: Advanced Python
-
-Topics:
-
-- File handling
-- Exception handling
-- Modules
-- Packages
-- Object-Oriented Programming
-- Dataclasses
-- Type hints
-
----
-
-## Phase 3: Python Developer Skills
-
-Topics:
-
-- Testing
-- Logging
-- SQL
-- APIs
-- FastAPI
-- Database integration
-
----
-
-## Phase 4: AI Engineering Preparation
-
-Topics:
-
-- NumPy
-- Pandas
-- Machine Learning basics
-- LLM APIs
-- LangChain
-- LangGraph
-- RAG Systems
-- AI Agents
-
----
-
-# Learning Philosophy
+## Learning Philosophy
 
 > "Consistency beats motivation. Small improvements every day create long-term expertise."
 
-This repository represents continuous learning through:
-
-- Practice
-- Implementation
-- Documentation
-- Problem solving
-
 ---
 
-# Author
+## Author
 
 **Mohamed Kalid**
 
@@ -444,6 +144,6 @@ Python Developer | Embedded Systems Engineer | Aspiring AI Engineer
 
 ---
 
-# License
+## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License. See the `LICENSE` file.

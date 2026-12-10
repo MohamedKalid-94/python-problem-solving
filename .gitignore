@@ -1,13 +1,40 @@
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Pytest
+# Test, coverage and tool caches
 .pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
 
-# Virtual Environment
+# Virtual environments
 venv/
 .venv/
 
-# VS Code
+# Editors and OS files
 .vscode/
+.idea/
+.DS_Store
+
+# Log files created by the examples
+*.log
+
+# Files and folders created when you RUN the examples
+# (phase 5: file handling)
+code/phase_05_file_handling/*.txt
+code/phase_05_file_handling/*.csv
+code/phase_05_file_handling/*.json
+code/phase_05_file_handling/documents/
+code/phase_05_file_handling/backup/
+code/phase_05_file_handling/ai_documents/
+code/phase_05_file_handling/duplicate_check/
+code/phase_05_file_handling/knowledge_base/
+# (phase 6: exception handling)
+code/phase_06_exception_handling/*.txt
+# (phase 7: modules and packages)
+code/phase_07_modules_packages/**/sample_requirements.txt
+code/phase_07_modules_packages/**/report.txt
+# (phase 14: data saved by the projects)
+code/phase_14_real_world_python/*.json
