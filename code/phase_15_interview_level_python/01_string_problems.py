@@ -58,7 +58,10 @@ def main():
 
     print("Reverse:", reverse_string(text))
     print("Palindrome:", is_palindrome("madam"))
-    print("Palindrome (sentence):", is_palindrome("A man, a plan, a canal: Panama"))
+    print(
+        "Palindrome (sentence):",
+        is_palindrome("A man, a plan, a canal: Panama")
+    )
     print("Frequency:", character_frequency(text))
     print("Remove Duplicates:", remove_duplicates("programming"))
     print("Anagram:", check_anagram("listen", "silent"))

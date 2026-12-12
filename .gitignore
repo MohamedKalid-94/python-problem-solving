@@ -1,28 +1,61 @@
+# =========================================================
 # Python cache
+# =========================================================
 __pycache__/
 *.py[cod]
+*$py.class
 
+# =========================================================
 # Test, coverage and tool caches
+# =========================================================
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+.tox/
+.nox/
 .mypy_cache/
 .ruff_cache/
+.pytype/
 
+# =========================================================
 # Virtual environments
+# =========================================================
 venv/
 .venv/
+env/
+ENV/
 
+# =========================================================
+# Environment variables and secrets
+# =========================================================
+.env
+.env.*
+!.env.example
+
+# =========================================================
 # Editors and OS files
+# =========================================================
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 
-# Log files created by the examples
+# =========================================================
+# Python build artifacts
+# =========================================================
+build/
+dist/
+*.egg-info/
+
+# =========================================================
+# Log files created by examples
+# =========================================================
 *.log
 
-# Files and folders created when you RUN the examples
-# (phase 5: file handling)
+# =========================================================
+# Generated files - Phase 5: File Handling
+# =========================================================
 code/phase_05_file_handling/*.txt
 code/phase_05_file_handling/*.csv
 code/phase_05_file_handling/*.json
@@ -31,10 +64,19 @@ code/phase_05_file_handling/backup/
 code/phase_05_file_handling/ai_documents/
 code/phase_05_file_handling/duplicate_check/
 code/phase_05_file_handling/knowledge_base/
-# (phase 6: exception handling)
+
+# =========================================================
+# Generated files - Phase 6: Exception Handling
+# =========================================================
 code/phase_06_exception_handling/*.txt
-# (phase 7: modules and packages)
+
+# =========================================================
+# Generated files - Phase 7: Modules and Packages
+# =========================================================
 code/phase_07_modules_packages/**/sample_requirements.txt
 code/phase_07_modules_packages/**/report.txt
-# (phase 14: data saved by the projects)
+
+# =========================================================
+# Generated files - Phase 14: Real-World Projects
+# =========================================================
 code/phase_14_real_world_python/*.json
