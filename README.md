@@ -1,9 +1,18 @@
 # Python Problem Solving 🚀
 
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![CI](https://github.com/MohamedKalid-94/python-problem-solving/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-Learning%20Portfolio-orange)
+## Table of Contents
+
+- [Learning Roadmap](#learning-roadmap)
+- [Repository Structure](#repository-structure)
+- [How to Study](#how-to-study)
+- [How to Run](#how-to-run)
+- [Automated Tests](#automated-tests)
+- [Continuous Integration](#continuous-integration)
+- [Tools](#tools)
+- [Learning Philosophy](#learning-philosophy)
+- [Contributing](#contributing)
+- [Author](#author)
+- [License](#license)
 
 A structured Python repository that takes you from **programming fundamentals to interview-level problem solving**. Every phase has runnable examples, notes, practice problems and interview questions.
 
