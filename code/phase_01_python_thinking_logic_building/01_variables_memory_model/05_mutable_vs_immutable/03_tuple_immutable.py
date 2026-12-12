@@ -7,7 +7,8 @@ Immutable Object:Tuple
 coordinates = (10, 20)
 print("Original Tuple",coordinates)
 
-# This will create an error
-#coordinates[0] = 50
-print()
-print("Tuple cannot be modified")
+# Tuples cannot be changed, so this line raises an error
+try:
+    coordinates[0] = 50
+except TypeError as error:
+    print("Error:", error)
