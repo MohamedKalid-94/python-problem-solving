@@ -147,3 +147,34 @@ Python Developer | Embedded Systems Engineer | Aspiring AI Engineer
 ## License
 
 This project is licensed under the MIT License. See the `LICENSE` file.
+
+---
+
+## Automated Tests
+
+The repository includes a pytest suite for selected interview-level functions.
+
+Run the tests locally:
+
+```bash
+pip install -r requirements-dev.txt
+pytest -q
+```
+
+Run syntax validation and the runnable learning examples:
+
+```bash
+python -m compileall -q code scripts tests
+python scripts/run_examples.py
+```
+
+GitHub Actions runs syntax validation, the example runner and pytest on pushes and pull requests targeting `main`. The test suite is intentionally expanded phase by phase; a green test run validates the tests that currently exist, not every possible behavior in every example.
+
+## Contributing and Improving
+
+- Keep examples focused on one concept or problem.
+- Prefer functions that return values so they can be tested.
+- Include normal cases, boundary cases and invalid-input cases where relevant.
+- Document time and space complexity for algorithmic solutions.
+- Avoid committing generated files, credentials, virtual environments or personal data.
+
