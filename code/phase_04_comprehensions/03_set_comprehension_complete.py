@@ -140,8 +140,9 @@ def main():
     # 11. Data Cleaning Example
     # =====================================================
     separator("11. Data Cleaning")
-    emails = ["user@gmail.com","admin@gmail.com","user@gmail.com","test@yahoo.com"]
-    unique_emails = {emailf or email in emails}
+    emails = ["User@gmail.com ","admin@gmail.com",
+            "user@gmail.com","test@yahoo.com "]
+    unique_emails = {email.strip().lower() for email in emails}
     print(unique_emails)
 
     # =====================================================
